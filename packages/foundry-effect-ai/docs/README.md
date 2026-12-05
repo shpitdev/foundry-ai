@@ -303,7 +303,7 @@ LIVE_MODELS=all pnpm run test:live:effect                   # catalog sweep
 FOUNDRY_RECORD=1 pnpm run test:live:effect                  # re-record the default fixtures
 ```
 
-The defaults are the models in each row of `test/matrix.ts`: `gpt-6-luna` for the OpenAI modules and decisions, `claude-haiku-4.5` plus `claude-sonnet-5.5` for native JSON, `gemini-3.1-flash-lite`, `grok-4-6`, `deepseek-v3.2`, `nemotron-3-super-120b`, `qwen3-32b`, `kimi-k3.1-pro-highspeed`, `glm-5`, `gemma-4-31b`, all three embeddings, `gpt-realtime-2.1`, and one bad-token and one unknown-model request per vendor route and for realtime. `LIVE_MODELS` takes a comma list of `all`, provider names (`openai`, `anthropic`, `google`, `xai`, `deepseek`, `nvidia`, `qwen`, `moonshot`, `zai`, `gemma`) or catalog model IDs; an unknown token fails the run. A sweep never records fixtures.
+The defaults are the models in each row of `test/matrix.ts`: `gpt-6-luna` for the OpenAI modules and decisions, `claude-haiku-4.5` plus `claude-sonnet-5.5` for native JSON, `gemini-3.1-flash-lite`, `grok-4-6`, `deepseek-v3.2`, `nemotron-3-ultra-550b`, `qwen3-32b`, `kimi-k3.1-pro-highspeed`, `glm-5`, `gemma-4-31b`, all three embeddings, `gpt-realtime-2.1`, and one bad-token and one unknown-model request per vendor route and for realtime. `LIVE_MODELS` takes a comma list of `all`, provider names (`openai`, `anthropic`, `google`, `xai`, `deepseek`, `nvidia`, `qwen`, `moonshot`, `zai`, `gemma`) or catalog model IDs; an unknown token fails the run. A sweep never records fixtures.
 
 Test names are `<Module> live (<model>) > <cell>`. To run one cell, call Vitest directly so the pattern reaches it unchanged, and match the `>` separator:
 

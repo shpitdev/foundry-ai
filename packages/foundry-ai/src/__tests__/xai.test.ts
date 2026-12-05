@@ -28,8 +28,7 @@ describe('xAI catalog identity', () => {
       supportsResponses: true,
       supportsVision: true,
     });
-    // The listing publishes no cost or speed for this model, so neither is invented.
-    expect(XAI_MODELS['grok-4-7'].performance.cost).toBeUndefined();
+    // The listing publishes no speed for this model, so none is invented.
     expect(XAI_MODELS['grok-4-7'].performance.speed).toBeUndefined();
     expect(XAI_MODELS['grok-4-7'].externalUrl).toBeUndefined();
   });

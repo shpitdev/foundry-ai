@@ -51,10 +51,7 @@ const XAI_MODEL_DEFINITIONS = {
     displayName: 'Grok 4.7',
     lifecycle: 'ga',
     inputTypes: ['X_AI_RESPONSES', 'GENERIC_VISION_COMPLETION'],
-    performance: {
-      // The listing publishes no cost for this model.
-      modelClass: 'REASONING',
-    },
+    performance: { cost: 'MEDIUM', modelClass: 'REASONING' },
     trainingCutoffDate: '2026-05-01T00:00:00Z',
     modelCreator: 'X_AI',
   },

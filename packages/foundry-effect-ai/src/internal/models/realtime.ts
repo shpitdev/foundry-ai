@@ -5,7 +5,6 @@
 export const models = {
   'gpt-realtime': {},
   'gpt-realtime-1.5': {},
-  'gpt-realtime-2': {},
   'gpt-realtime-2.1': {},
   'gpt-realtime-2.1-mini': {},
 } as const;

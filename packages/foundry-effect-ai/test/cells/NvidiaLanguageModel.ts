@@ -10,6 +10,6 @@ export const cellsFor = (model: string) =>
     replay: expectChatReplay(NvidiaLanguageModel.providerName),
   });
 
-const shared = cellsFor('nemotron-3-super-120b');
+const shared = cellsFor('nemotron-3-ultra-550b');
 
 export const cells = { ...shared, 'stream-truncated': twoCuts(shared['stream-truncated']) };

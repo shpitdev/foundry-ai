@@ -6,7 +6,7 @@ const MOONSHOT_MODEL_DEFINITIONS = {
     rid: 'ri.language-model-service..language-model.kimi-k3-1-pro-highspeed',
     modelIdentifier: 'KIMI_K3_1_PRO_HIGHSPEED',
     displayName: 'Kimi K3.1 Pro - Highspeed',
-    lifecycle: 'experimental',
+    lifecycle: 'ga',
     inputTypes: ['GENERIC_CHAT_COMPLETION', 'GENERIC_VISION_COMPLETION'],
     performance: {
       cost: 'HIGH',

@@ -16,11 +16,7 @@ const OPENAI_MODEL_DEFINITIONS = {
       'OPEN_AI_RESPONSES',
     ],
     trainingCutoffDate: '2024-05-31T00:00:00Z',
-    performance: {
-      cost: 'MEDIUM',
-      modelClass: 'HEAVYWEIGHT',
-      speed: 'HIGH',
-    },
+    performance: { cost: 'MEDIUM', modelClass: 'HEAVYWEIGHT', speed: 'MEDIUM' },
     externalUrl: 'https://platform.openai.com/docs/models/gpt-4.1',
   },
   'gpt-4.1-mini': {
@@ -231,6 +227,22 @@ const OPENAI_MODEL_DEFINITIONS = {
     },
     externalUrl: 'https://platform.openai.com/docs/models/gpt-5.2',
   },
+  'gpt-5.2-pro': {
+    rid: 'ri.language-model-service..language-model.gpt-5-2-pro',
+    modelIdentifier: 'GPT_5_2_PRO',
+    displayName: 'GPT-5.2 Pro',
+    lifecycle: 'ga',
+    inputTypes: [
+      'GENERIC_COMPLETION',
+      'GENERIC_CHAT_COMPLETION',
+      'GENERIC_VISION_COMPLETION',
+      'OPEN_AI_REASONING',
+      'OPEN_AI_RESPONSES',
+    ],
+    trainingCutoffDate: '2025-08-31T00:00:00Z',
+    performance: { cost: 'HIGH', modelClass: 'HEAVYWEIGHT', speed: 'LOW' },
+    externalUrl: 'https://platform.openai.com/docs/models/gpt-5.2-pro',
+  },
   'gpt-5.3-codex': {
     rid: 'ri.language-model-service..language-model.gpt-5-3-codex',
     modelIdentifier: 'GPT_5_3_CODEX',
@@ -243,12 +255,22 @@ const OPENAI_MODEL_DEFINITIONS = {
       'OPEN_AI_RESPONSES',
     ],
     trainingCutoffDate: '2025-08-31T00:00:00Z',
-    performance: {
-      cost: 'MEDIUM',
-      modelClass: 'HEAVYWEIGHT',
-      speed: 'MEDIUM',
-    },
+    performance: { cost: 'MEDIUM', modelClass: 'REASONING', speed: 'MEDIUM' },
     externalUrl: 'https://platform.openai.com/docs/models/gpt-5.3-codex',
+  },
+  'codex-auto-review': {
+    rid: 'ri.language-model-service..language-model.codex-auto-review',
+    modelIdentifier: 'CODEX_AUTO_REVIEW',
+    displayName: 'Codex Auto Review',
+    lifecycle: 'ga',
+    inputTypes: [
+      'GENERIC_COMPLETION',
+      'GENERIC_CHAT_COMPLETION',
+      'GENERIC_VISION_COMPLETION',
+      'OPEN_AI_REASONING',
+      'OPEN_AI_RESPONSES',
+    ],
+    performance: { cost: 'MEDIUM', modelClass: 'HEAVYWEIGHT', speed: 'MEDIUM' },
   },
   'gpt-5.4': {
     rid: 'ri.language-model-service..language-model.gpt-5-4',
@@ -265,12 +287,24 @@ const OPENAI_MODEL_DEFINITIONS = {
       'OPEN_AI_RESPONSES',
     ],
     trainingCutoffDate: '2025-08-31T00:00:00Z',
-    performance: {
-      cost: 'MEDIUM',
-      modelClass: 'HEAVYWEIGHT',
-      speed: 'MEDIUM',
-    },
+    performance: { cost: 'HIGH', modelClass: 'HEAVYWEIGHT', speed: 'MEDIUM' },
     externalUrl: 'https://platform.openai.com/docs/models/gpt-5.4',
+  },
+  'gpt-5.4-pro': {
+    rid: 'ri.language-model-service..language-model.gpt-5-4-pro',
+    modelIdentifier: 'GPT_5_4_PRO',
+    displayName: 'GPT-5.4 Pro',
+    lifecycle: 'ga',
+    inputTypes: [
+      'GENERIC_COMPLETION',
+      'GENERIC_CHAT_COMPLETION',
+      'GENERIC_VISION_COMPLETION',
+      'OPEN_AI_REASONING',
+      'OPEN_AI_RESPONSES',
+    ],
+    trainingCutoffDate: '2025-08-31T00:00:00Z',
+    performance: { cost: 'HIGH', modelClass: 'HEAVYWEIGHT', speed: 'LOW' },
+    externalUrl: 'https://platform.openai.com/docs/models/gpt-5.4-pro',
   },
   'gpt-5.5': {
     rid: 'ri.language-model-service..language-model.gpt-5-5',
@@ -287,11 +321,7 @@ const OPENAI_MODEL_DEFINITIONS = {
       'OPEN_AI_RESPONSES',
     ],
     trainingCutoffDate: '2025-12-01T00:00:00Z',
-    performance: {
-      cost: 'MEDIUM',
-      modelClass: 'HEAVYWEIGHT',
-      speed: 'MEDIUM',
-    },
+    performance: { cost: 'HIGH', modelClass: 'HEAVYWEIGHT', speed: 'MEDIUM' },
     externalUrl: 'https://platform.openai.com/docs/models/gpt-5.5',
   },
   'gpt-5.6-sol': {
@@ -309,11 +339,7 @@ const OPENAI_MODEL_DEFINITIONS = {
       'OPEN_AI_RESPONSES',
     ],
     trainingCutoffDate: '2026-02-16T00:00:00Z',
-    performance: {
-      cost: 'MEDIUM',
-      modelClass: 'HEAVYWEIGHT',
-      speed: 'MEDIUM',
-    },
+    performance: { cost: 'HIGH', modelClass: 'HEAVYWEIGHT', speed: 'MEDIUM' },
     externalUrl: 'https://platform.openai.com/docs/models/gpt-5.6-sol',
   },
   'gpt-5.6-terra': {
@@ -331,11 +357,7 @@ const OPENAI_MODEL_DEFINITIONS = {
       'OPEN_AI_RESPONSES',
     ],
     trainingCutoffDate: '2026-02-16T00:00:00Z',
-    performance: {
-      cost: 'MEDIUM',
-      modelClass: 'HEAVYWEIGHT',
-      speed: 'MEDIUM',
-    },
+    performance: { cost: 'MEDIUM', modelClass: 'REASONING', speed: 'MEDIUM' },
     externalUrl: 'https://platform.openai.com/docs/models/gpt-5.6-terra',
   },
   'gpt-5.6-luna': {
@@ -353,11 +375,7 @@ const OPENAI_MODEL_DEFINITIONS = {
       'OPEN_AI_RESPONSES',
     ],
     trainingCutoffDate: '2026-02-16T00:00:00Z',
-    performance: {
-      cost: 'LOW',
-      modelClass: 'HEAVYWEIGHT',
-      speed: 'MEDIUM',
-    },
+    performance: { cost: 'LOW', modelClass: 'LIGHTWEIGHT', speed: 'MEDIUM' },
     externalUrl: 'https://platform.openai.com/docs/models/gpt-5.6-luna',
   },
   'gpt-6-astra': {
@@ -397,11 +415,7 @@ const OPENAI_MODEL_DEFINITIONS = {
       'OPEN_AI_RESPONSES',
     ],
     trainingCutoffDate: '2026-05-18T00:00:00Z',
-    performance: {
-      cost: 'LOW',
-      modelClass: 'HEAVYWEIGHT',
-      speed: 'MEDIUM',
-    },
+    performance: { cost: 'LOW', modelClass: 'LIGHTWEIGHT', speed: 'HIGH' },
     externalUrl: 'https://developers.openai.com/api/docs/models/gpt-6-luna',
   },
   'gpt-6-sol': {
@@ -419,11 +433,7 @@ const OPENAI_MODEL_DEFINITIONS = {
       'OPEN_AI_RESPONSES',
     ],
     trainingCutoffDate: '2026-04-20T00:00:00Z',
-    performance: {
-      cost: 'MEDIUM',
-      modelClass: 'HEAVYWEIGHT',
-      speed: 'MEDIUM',
-    },
+    performance: { cost: 'MEDIUM', modelClass: 'REASONING', speed: 'MEDIUM' },
     externalUrl: 'https://developers.openai.com/api/docs/models/gpt-6-sol',
   },
   'gpt-6.1-sol': {
@@ -440,7 +450,7 @@ const OPENAI_MODEL_DEFINITIONS = {
       'OPEN_AI_REASONING',
       'OPEN_AI_RESPONSES',
     ],
-    performance: { cost: 'MEDIUM', modelClass: 'HEAVYWEIGHT', speed: 'MEDIUM' },
+    performance: { cost: 'MEDIUM', modelClass: 'REASONING', speed: 'MEDIUM' },
     externalUrl: 'https://developers.openai.com/api/docs/models/gpt-6.1-sol',
   },
   'gpt-6.1-terra': {
@@ -458,14 +468,14 @@ const OPENAI_MODEL_DEFINITIONS = {
       'OPEN_AI_RESPONSES',
     ],
     trainingCutoffDate: '2026-06-01T00:00:00Z',
-    performance: { cost: 'LOW', modelClass: 'HEAVYWEIGHT', speed: 'HIGH' },
+    performance: { cost: 'MEDIUM', modelClass: 'REASONING', speed: 'HIGH' },
     externalUrl: 'https://developers.openai.com/api/docs/models/gpt-6.1-terra',
   },
   'gpt-6.2-sol': {
     rid: 'ri.language-model-service..language-model.gpt-6-2-sol',
     modelIdentifier: 'GPT_6_2_SOL',
     displayName: 'GPT-6.2 Sol',
-    lifecycle: 'experimental',
+    lifecycle: 'ga',
     inputTypes: [
       'GENERIC_COMPLETION',
       'GENERIC_CHAT_COMPLETION',
@@ -476,14 +486,14 @@ const OPENAI_MODEL_DEFINITIONS = {
       'OPEN_AI_RESPONSES',
     ],
     trainingCutoffDate: '2026-06-01T00:00:00Z',
-    performance: { cost: 'MEDIUM' },
+    performance: { cost: 'MEDIUM', modelClass: 'REASONING' },
     externalUrl: 'https://developers.openai.com/api/docs/models/gpt-6.2-sol',
   },
   'gpt-6.2-astra': {
     rid: 'ri.language-model-service..language-model.gpt-6-2-astra',
     modelIdentifier: 'GPT_6_2_ASTRA',
     displayName: 'GPT-6.2 Astra',
-    lifecycle: 'experimental',
+    lifecycle: 'ga',
     inputTypes: [
       'GENERIC_COMPLETION',
       'GENERIC_CHAT_COMPLETION',
@@ -512,11 +522,7 @@ const OPENAI_MODEL_DEFINITIONS = {
       'OPEN_AI_RESPONSES',
     ],
     trainingCutoffDate: '2025-08-31T00:00:00Z',
-    performance: {
-      cost: 'LOW',
-      modelClass: 'LIGHTWEIGHT',
-      speed: 'HIGH',
-    },
+    performance: { cost: 'MEDIUM', modelClass: 'LIGHTWEIGHT', speed: 'HIGH' },
     externalUrl: 'https://platform.openai.com/docs/models/gpt-5.4-mini',
   },
   'gpt-5.4-nano': {

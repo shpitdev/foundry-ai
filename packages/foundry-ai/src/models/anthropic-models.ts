@@ -182,11 +182,7 @@ const ANTHROPIC_MODEL_DEFINITIONS = {
       'CLAUDE_CHAT',
     ],
     trainingCutoffDate: '2025-08-01T00:00:00Z',
-    performance: {
-      cost: 'MEDIUM',
-      modelClass: 'HEAVYWEIGHT',
-      speed: 'MEDIUM',
-    },
+    performance: { cost: 'HIGH', modelClass: 'HEAVYWEIGHT', speed: 'MEDIUM' },
     externalUrl: 'https://www.anthropic.com/news/claude-sonnet-4-6',
   },
   'claude-sonnet-5': {

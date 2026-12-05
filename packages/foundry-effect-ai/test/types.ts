@@ -47,7 +47,7 @@ export const languageModels: readonly [
   GoogleLanguageModel.model('gemini-3.1-pro'),
   XaiLanguageModel.model('grok-4-6'),
   DeepSeekLanguageModel.model('deepseek-v3.2', { reasoning_effort: 'high' }),
-  NvidiaLanguageModel.model('nemotron-3-super-120b'),
+  NvidiaLanguageModel.model('nemotron-3-ultra-550b'),
   QwenLanguageModel.model('qwen3-32b'),
   MoonshotLanguageModel.model('kimi-k3.1-pro-highspeed', { reasoning_effort: 'none' }),
   ZaiLanguageModel.model('glm-5.3', { reasoning_effort: 'max' }),
