@@ -19,7 +19,7 @@ import type { ModelProvider } from '../types.js';
 import {
   EMBEDDING_DIMENSIONS,
   expectedSignal,
-  liveMaxOutputTokens,
+  LIVE_MAX_OUTPUT_TOKENS,
   liveModels,
   loadLiveFoundryConfig,
   prompts,
@@ -74,7 +74,7 @@ const executedTool = expect.arrayContaining([
 describe.skipIf(languageModels.length === 0)('language', () => {
   for (const modelId of languageModels) {
     const { provider, supportsVision } = resolveKnownModelMetadata(modelId);
-    const maxOutputTokens = liveMaxOutputTokens(modelId);
+    const maxOutputTokens = LIVE_MAX_OUTPUT_TOKENS;
     const chatOpenWeight =
       provider === 'deepseek' ||
       provider === 'nvidia' ||

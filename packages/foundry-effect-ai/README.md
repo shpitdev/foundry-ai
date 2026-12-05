@@ -204,7 +204,7 @@ const vectors = EmbeddingModel.EmbeddingModel.use((model) =>
 
 ### Realtime
 
-`OpenAiRealtime.connect` opens a scoped WebSocket session on `gpt-realtime`, `gpt-realtime-1.5`, `gpt-realtime-2`, `gpt-realtime-2.1` or `gpt-realtime-2.1-mini`. It does not use `FoundryClient`: pass the current user's own Foundry token, never a shared server token in a browser. Provide a `Socket.WebSocketConstructor`; `Socket.layerWebSocketConstructorGlobal` works in browsers, Node 22 and later, Deno and Bun.
+`OpenAiRealtime.connect` opens a scoped WebSocket session on `gpt-realtime`, `gpt-realtime-1.5`, `gpt-realtime-2.1` or `gpt-realtime-2.1-mini`. It does not use `FoundryClient`: pass the current user's own Foundry token, never a shared server token in a browser. Provide a `Socket.WebSocketConstructor`; `Socket.layerWebSocketConstructorGlobal` works in browsers, Node 22 and later, Deno and Bun.
 
 ```ts
 import * as OpenAiRealtime from '@shpitdev/foundry-effect-ai/OpenAiRealtime';

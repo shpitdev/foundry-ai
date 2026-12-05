@@ -95,6 +95,7 @@ const languageCells = [
 // usually answer without calling it, so a sweep probes those cells without the row claiming them.
 const taggedChatCells = languageCells.filter((cell) => cell !== 'image' && cell !== 'json-tools');
 const taggedChatSweepOnly = ['json-tools', 'image'];
+const nemotronUltraFails = ['json', 'stream-tools', 'reasoning'];
 
 export const rows: ReadonlyArray<Row> = [
   {
@@ -164,10 +165,13 @@ export const rows: ReadonlyArray<Row> = [
   {
     module: 'NvidiaLanguageModel',
     phase: 10,
-    liveModels: ['nemotron-3-super-120b'],
+    liveModels: ['nemotron-3-ultra-550b'],
     sweep: vendors.nvidia,
-    cells: taggedChatCells,
-    sweepOnly: taggedChatSweepOnly,
+    // Nemotron 3 Ultra, the only Nemotron Foundry still lists, ignores `reasoning_effort` and
+    // `response_format` and streams tool calls without arguments. DeepSeek and Qwen pin the shared
+    // tag parser and structured output.
+    cells: taggedChatCells.filter((cell) => !nemotronUltraFails.includes(cell)),
+    sweepOnly: [...taggedChatSweepOnly, ...nemotronUltraFails],
   },
   {
     module: 'QwenLanguageModel',

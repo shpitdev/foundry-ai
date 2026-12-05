@@ -17,8 +17,14 @@ export const models = {
   'gpt-5.1-codex': { rid: 'ri.language-model-service..language-model.gpt-5-1-codex' },
   'gpt-5.1-codex-mini': { rid: 'ri.language-model-service..language-model.gpt-5-1-codex-mini' },
   'gpt-5.2': { rid: 'ri.language-model-service..language-model.gpt-5-2', reasoning: true },
+  'gpt-5.2-pro': { rid: 'ri.language-model-service..language-model.gpt-5-2-pro', reasoning: true },
   'gpt-5.3-codex': { rid: 'ri.language-model-service..language-model.gpt-5-3-codex' },
+  'codex-auto-review': {
+    rid: 'ri.language-model-service..language-model.codex-auto-review',
+    reasoning: true,
+  },
   'gpt-5.4': { rid: 'ri.language-model-service..language-model.gpt-5-4', reasoning: true },
+  'gpt-5.4-pro': { rid: 'ri.language-model-service..language-model.gpt-5-4-pro', reasoning: true },
   'gpt-5.5': { rid: 'ri.language-model-service..language-model.gpt-5-5', reasoning: true },
   'gpt-5.6-sol': { rid: 'ri.language-model-service..language-model.gpt-5-6-sol', reasoning: true },
   'gpt-5.6-terra': {

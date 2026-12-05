@@ -6,7 +6,7 @@
     "request": {
       "path": "/openai/v1/chat/completions",
       "body": {
-        "model": "ri.language-model-service..language-model.nemotron-3-super-120b",
+        "model": "ri.language-model-service..language-model.nemotron-3-ultra-550b-a55b-nvfp4",
         "messages": [
           {
             "role": "user",

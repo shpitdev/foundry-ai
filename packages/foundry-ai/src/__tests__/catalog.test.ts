@@ -147,11 +147,6 @@ describe('model catalog', () => {
       provider: 'openai',
       trainingCutoffDate: '2026-02-16T00:00:00Z',
       inputTypes: expect.arrayContaining(['OPEN_AI_REASONING', 'OPEN_AI_RESPONSES']),
-      performance: {
-        cost: 'MEDIUM',
-        modelClass: 'HEAVYWEIGHT',
-        speed: 'MEDIUM',
-      },
       supportsResponses: true,
       supportsVision: true,
     });
@@ -182,7 +177,6 @@ describe('model catalog', () => {
       lifecycle: 'ga',
       modelIdentifier: 'GPT_6_LUNA',
       trainingCutoffDate: '2026-05-18T00:00:00Z',
-      performance: { cost: 'LOW', modelClass: 'HEAVYWEIGHT', speed: 'MEDIUM' },
     });
     expect(getModelMetadata('gpt-6-sol')).toMatchObject({
       displayName: 'GPT-6 Sol',
@@ -314,11 +308,6 @@ describe('model catalog', () => {
       modelIdentifier: 'GEMINI_3_5_FLASH',
       provider: 'google',
       inputTypes: expect.arrayContaining(['GEMINI_CHAT', 'GENERIC_VISION_COMPLETION']),
-      performance: {
-        cost: 'MEDIUM',
-        modelClass: 'REASONING',
-        speed: 'HIGH',
-      },
       supportsResponses: false,
       supportsVision: true,
     });
@@ -328,11 +317,6 @@ describe('model catalog', () => {
     expect(getModelMetadata('gemini-3.5-flash-lite')).toMatchObject({
       lifecycle: 'ga',
       trainingCutoffDate: '2026-01-01T00:00:00Z',
-      performance: {
-        cost: 'LOW',
-        modelClass: 'LIGHTWEIGHT',
-        speed: 'HIGH',
-      },
     });
     expect(getModelMetadata('gemini-3.8-flash')).toMatchObject({
       displayName: 'Gemini 3.8 Flash',
@@ -347,6 +331,9 @@ describe('model catalog', () => {
     ['gpt-6.1-terra', 'gpt-6-1-terra', 'openai', 'GPT_CHAT_COMPLETION'],
     ['gpt-6.2-sol', 'gpt-6-2-sol', 'openai', 'GPT_CHAT_COMPLETION'],
     ['gpt-6.2-astra', 'gpt-6-2-astra', 'openai', 'GPT_CHAT_COMPLETION'],
+    ['gpt-5.2-pro', 'gpt-5-2-pro', 'openai', 'OPEN_AI_REASONING'],
+    ['gpt-5.4-pro', 'gpt-5-4-pro', 'openai', 'OPEN_AI_REASONING'],
+    ['codex-auto-review', 'codex-auto-review', 'openai', 'OPEN_AI_REASONING'],
     ['claude-haiku-5.5', 'anthropic-claude-5-5-haiku', 'anthropic', 'CLAUDE_CHAT'],
     ['claude-sonnet-5.5', 'anthropic-claude-5-5-sonnet', 'anthropic', 'CLAUDE_CHAT'],
     ['gemini-4-argon', 'gemini-4-argon', 'google', 'GEMINI_CHAT'],

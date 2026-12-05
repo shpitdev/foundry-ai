@@ -16,8 +16,8 @@ const GOOGLE_MODEL_DEFINITIONS = {
   'gemini-4-carbon': {
     rid: 'ri.language-model-service..language-model.gemini-4-carbon',
     modelIdentifier: 'GEMINI_4_CARBON',
-    displayName: 'Gemini 4 Carbon (Experimental)',
-    lifecycle: 'experimental',
+    displayName: 'Gemini 4 Carbon',
+    lifecycle: 'ga',
     inputTypes: ['GEMINI_CHAT', 'GENERIC_VISION_COMPLETION'],
     trainingCutoffDate: '2026-03-01T00:00:00Z',
     performance: { cost: 'MEDIUM', modelClass: 'REASONING', speed: 'MEDIUM' },
@@ -28,7 +28,7 @@ const GOOGLE_MODEL_DEFINITIONS = {
     rid: 'ri.language-model-service..language-model.gemini-4-hydrogen',
     modelIdentifier: 'GEMINI_4_HYDROGEN',
     displayName: 'Gemini 4 Hydrogen',
-    lifecycle: 'experimental',
+    lifecycle: 'ga',
     inputTypes: ['GEMINI_CHAT', 'GENERIC_VISION_COMPLETION'],
     trainingCutoffDate: '2026-03-01T00:00:00Z',
     performance: { cost: 'MEDIUM', modelClass: 'REASONING', speed: 'HIGH' },
@@ -39,7 +39,7 @@ const GOOGLE_MODEL_DEFINITIONS = {
     rid: 'ri.language-model-service..language-model.gemini-4-neon',
     modelIdentifier: 'GEMINI_4_NEON',
     displayName: 'Gemini 4 Neon',
-    lifecycle: 'experimental',
+    lifecycle: 'ga',
     inputTypes: ['GEMINI_CHAT', 'GENERIC_VISION_COMPLETION'],
     trainingCutoffDate: '2026-03-01T00:00:00Z',
     performance: { cost: 'HIGH', modelClass: 'REASONING', speed: 'MEDIUM' },
@@ -52,11 +52,7 @@ const GOOGLE_MODEL_DEFINITIONS = {
     displayName: 'Gemini 3.8 Flash',
     lifecycle: 'ga',
     inputTypes: ['GEMINI_CHAT', 'GENERIC_VISION_COMPLETION'],
-    performance: {
-      cost: 'MEDIUM',
-      modelClass: 'REASONING',
-      speed: 'HIGH',
-    },
+    performance: { cost: 'MEDIUM', modelClass: 'LIGHTWEIGHT', speed: 'HIGH' },
     trainingCutoffDate: '2026-03-01T00:00:00Z',
     externalUrl:
       'https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-8-flash',
@@ -73,11 +69,7 @@ const GOOGLE_MODEL_DEFINITIONS = {
       'GENERIC_VISION_COMPLETION',
     ],
     trainingCutoffDate: '2025-01-01T00:00:00Z',
-    performance: {
-      cost: 'LOW',
-      modelClass: 'LIGHTWEIGHT',
-      speed: 'HIGH',
-    },
+    performance: { cost: 'MEDIUM', modelClass: 'LIGHTWEIGHT', speed: 'HIGH' },
     externalUrl: 'https://cloud.google.com/vertex-ai/generative-ai/docs/models/gemini/3-flash',
   },
   'gemini-3.1-pro': {
@@ -130,11 +122,7 @@ const GOOGLE_MODEL_DEFINITIONS = {
       'GENERIC_VISION_COMPLETION',
     ],
     trainingCutoffDate: '2025-01-01T00:00:00Z',
-    performance: {
-      cost: 'MEDIUM',
-      modelClass: 'REASONING',
-      speed: 'HIGH',
-    },
+    performance: { cost: 'MEDIUM', modelClass: 'LIGHTWEIGHT', speed: 'HIGH' },
     externalUrl:
       'https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-5-flash',
   },
@@ -150,11 +138,7 @@ const GOOGLE_MODEL_DEFINITIONS = {
       'GENERIC_VISION_COMPLETION',
     ],
     trainingCutoffDate: '2026-01-01T00:00:00Z',
-    performance: {
-      cost: 'LOW',
-      modelClass: 'LIGHTWEIGHT',
-      speed: 'HIGH',
-    },
+    performance: { cost: 'MEDIUM', modelClass: 'LIGHTWEIGHT', speed: 'HIGH' },
     externalUrl:
       'https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-5-flash-lite',
   },
