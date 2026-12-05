@@ -78,7 +78,7 @@ Server environment configuration is the validated runtime path. Palantir TSv1/TS
 
 ## Decisions (GPT-6 Luna)
 
-`openai.decisionModel('gpt-6-luna')` routes AI SDK's `experimental_decide` through Foundry's OpenAI `/decisions` proxy. Verified with `ai` 7.0.176 and `@ai-sdk/openai` 4.0.121; earlier SDK 7 releases had incompatible experimental decision contracts, and an `@ai-sdk/openai` without `decisionModel` throws.
+`openai.decisionModel('gpt-6-luna')` routes AI SDK's `experimental_decide` through Foundry's OpenAI `/decisions` proxy. Verified with `ai` 7.1.0 and `@ai-sdk/openai` 4.0.129; earlier SDK 7 releases had incompatible experimental decision contracts, and an `@ai-sdk/openai` without `decisionModel` throws.
 
 ```ts
 import { experimental_decide as decide } from 'ai';

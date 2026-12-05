@@ -1,12 +1,8 @@
 # Models and live test status
 
-**Catalog as of November 22, 2026 (UTC):** 73 entries — 65 language aliases, three OpenAI embeddings and five realtime models.
+**Catalog as of December 5, 2026 (UTC):** 75 entries — 68 language aliases, three OpenAI embeddings and four realtime models.
 
-**Sweep of November 20, 2026 (UTC):** `effect` 4.1.4, every model then in the package's lists (52 language aliases and three embeddings) through `LIVE_MODELS=all pnpm run test:live:effect`: 600 cases, run serially, followed by isolated reruns of each failure. Anthropic was then swept again, and the Grok 4.20 reasoning cells rerun, with the final settings described below. **539 of 600 cases pass.** Of the 61 failures, 42 are routes or models Foundry refused and 19 are model behavior that failed the same way on rerun; none is an adapter bug. The sweep also found three adapter issues, fixed before these results: xAI error messages were dropped, Grok 4.20 needed `effort` left out, and Anthropic's adaptive thinking needed its `display` option.
-
-**November 22, 2026 follow-up (UTC):** Tested only GPT-6.2 Sol, GPT-6.2 Astra, and Gemini 4 Neon on `effect` 4.1.4.
-
-**November 22, 2026 open-weight sweep (UTC):** `effect` 4.1.4, the 11 DeepSeek, NVIDIA, Qwen, Moonshot and Gemma aliases through `LIVE_MODELS`, with an isolated rerun of each failure. **67 of 85 cases pass.** Of the 18 failures, six are image input Foundry rejected and 12 are model behavior that failed the same way on rerun; none is an adapter bug. Qwen3 235B A22B 2507 was then rerun without `reasoning_effort`, which Foundry never answers for it.
+**Sweep of December 5, 2026 (UTC):** `effect` 4.2.0, every model in the package's lists (68 language aliases, three embeddings and four realtime models) through `LIVE_MODELS=all pnpm run test:live:effect`: 789 cases, run serially, with an isolated rerun of every result that changed since November. **680 of 789 cases pass.** Of the 109 failures, 70 are routes or inputs Foundry refused and 39 are model behavior that matches November's results or failed the same way on rerun; none is an adapter bug.
 
 [Install and use the package](../README.md). Results apply to the tested Foundry enrollment, not to every stack. Each cell is one probe run or its isolated rerun: a pass shows the request worked then, not that it is reliable. Live checks run manually; CI replays recorded fixtures and never calls Foundry.
 
@@ -33,24 +29,27 @@ Every language model runs the same cells from `test/capabilities.ts`. **Text** a
 | `gpt-5.6-sol`        | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ✓         |
 | `gpt-5.6-luna`       | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ✓         |
 | `gpt-5.5`            | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ✓         |
+| `gpt-5.4-pro`        | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ✓         |
 | `gpt-5.4-nano`       | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ✓         |
 | `gpt-5.4-mini`       | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ✓         |
 | `gpt-5.4`            | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ✓         |
+| `codex-auto-review`  | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ✓         |
 | `gpt-5.3-codex`      | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | —         |
+| `gpt-5.2-pro`        | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ✓         |
 | `gpt-5.2`            | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ✓         |
 | `gpt-5.1-codex-mini` | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | —         |
 | `gpt-5.1-codex`      | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | —         |
-| `gpt-5.1`            | ✓    | ✓      | ✓    | ✓     | ×            | ✓            | ✓     | —         |
+| `gpt-5.1`            | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | —         |
 | `gpt-5-nano`         | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ✓         |
 | `gpt-5-mini`         | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ✓         |
 | `gpt-5-codex`        | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | —         |
-| `gpt-5`              | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ✓         |
+| `gpt-5`              | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ×         |
 | `gpt-4.1-nano`       | ✓    | ✓      | ✓    | ×     | ✓            | ×            | ✓     | —         |
 | `gpt-4.1-mini`       | ×    | ×      | ✓    | ✓     | ✓            | ✓            | ✓     | —         |
 | `gpt-4.1`            | ✓    | ✓      | ✓    | ✓     | ✓            | ×            | ✓     | —         |
 
 - GPT-4.1 mini answers "Hi" to the one-word `hello` prompt. GPT-4.1 nano calls the tool twice where the cell expects one call. GPT-4.1 and GPT-5.1 sometimes answer without calling the tool.
-- GPT-6 Astra and GPT-6.1 Sol reason briefly on this puzzle (27 and 14 reasoning tokens in a direct check) and return empty summaries, so the cell sees no reasoning text. GPT-6.2 Sol and GPT-6.2 Astra also returned no visible reasoning text.
+- GPT-6 Astra and GPT-6.1 Sol reason briefly on this puzzle (27 and 14 reasoning tokens in a direct check) and return empty summaries, so the cell sees no reasoning text. GPT-6.2 Sol and GPT-6.2 Astra also returned no visible reasoning text, and so did GPT-5, twice, after passing in November.
 
 ### OpenAI Chat Completions
 
@@ -59,7 +58,7 @@ Every language model runs the same cells from `test/capabilities.ts`. **Text** a
 | Model                | Text | Stream | JSON | Tools | Stream tools | JSON + tools | Image | Reasoning |
 | -------------------- | ---- | ------ | ---- | ----- | ------------ | ------------ | ----- | --------- |
 | `gpt-6.2-sol`        | ✓    | ✓      | ✓    | R     | R            | R            | ✓     | ✓         |
-| `gpt-6.2-astra`      | ✓    | ✓      | ✓    | R     | R            | R            | ✓     | ✓         |
+| `gpt-6.2-astra`      | ✓    | ✓      | ✓    | R     | R            | R            | ✓     | ×         |
 | `gpt-6.1-terra`      | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ✓         |
 | `gpt-6.1-sol`        | ✓    | ✓      | ✓    | R     | R            | R            | ✓     | ✓         |
 | `gpt-6-sol`          | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ✓         |
@@ -69,10 +68,13 @@ Every language model runs the same cells from `test/capabilities.ts`. **Text** a
 | `gpt-5.6-sol`        | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ✓         |
 | `gpt-5.6-luna`       | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ✓         |
 | `gpt-5.5`            | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ✓         |
+| `gpt-5.4-pro`        | R    | R      | R    | R     | R            | R            | R     | R         |
 | `gpt-5.4-nano`       | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ✓         |
 | `gpt-5.4-mini`       | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ✓         |
 | `gpt-5.4`            | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ✓         |
+| `codex-auto-review`  | R    | R      | R    | R     | R            | R            | R     | R         |
 | `gpt-5.3-codex`      | R    | R      | R    | R     | R            | R            | R     | —         |
+| `gpt-5.2-pro`        | R    | R      | R    | R     | R            | R            | R     | R         |
 | `gpt-5.2`            | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ✓         |
 | `gpt-5.1-codex-mini` | R    | R      | R    | R     | R            | R            | R     | —         |
 | `gpt-5.1-codex`      | R    | R      | R    | R     | R            | R            | R     | —         |
@@ -85,9 +87,9 @@ Every language model runs the same cells from `test/capabilities.ts`. **Text** a
 | `gpt-4.1-mini`       | ×    | ×      | ✓    | ✓     | ✓            | ×            | ✓     | —         |
 | `gpt-4.1`            | ×    | ×      | ✓    | ✓     | ✓            | ×            | ✓     | —         |
 
-- The Codex models have no Chat Completions backend ("model backends are not available"); use `OpenAiLanguageModel`.
+- The Codex models, Codex Auto Review, GPT-5.2 Pro and GPT-5.4 Pro have no Chat Completions backend ("model backends are not available"); use `OpenAiLanguageModel`.
 - GPT-6 Astra and GPT-6.1 Sol reject function tools while reasoning, and reject `reasoning_effort: 'none'`, so they cannot take tools on this route. GPT-6 Luna, GPT-6 Sol and GPT-6.1 Terra accept tools with `reasoning_effort: 'none'`, which the adapter sends for them.
-- GPT-6.2 Sol and Astra reject Chat function tools (HTTP 400), including when the request sets `reasoning_effort: 'none'`. Their Responses tool probes pass.
+- GPT-6.2 Sol and Astra reject Chat function tools (HTTP 400), including when the request sets `reasoning_effort: 'none'`. Their Responses tool probes pass. GPT-6.2 Astra reported no reasoning tokens on the puzzle, twice, after passing in November.
 - The GPT-4.1 failures match the Responses route: "Hi" for `hello` (GPT-4.1 too, here), a skipped or doubled tool call, and, for GPT-4.1 mini, the JSON answer in the same turn as the tool call.
 
 ### Anthropic
@@ -164,13 +166,10 @@ Every language model runs the same cells from `test/capabilities.ts`. **Text** a
 
 | Model                   | Text | Stream | JSON | Tools | Stream tools | JSON + tools | Image | Reasoning |
 | ----------------------- | ---- | ------ | ---- | ----- | ------------ | ------------ | ----- | --------- |
-| `nemotron-3-super-120b` | ✓    | ✓      | ✓    | ✓     | ✓            | ×            | R     | ✓         |
-| `nemotron-3-nano-30b`   | ✓    | ✓      | ✓    | ✓     | ✓            | ×            | R     | ✓         |
-| `nemotron-3-ultra-550b` | ✓    | ✓      | ✓    | ✓     | ×            | ×            | R     | ×         |
+| `nemotron-3-ultra-550b` | ✓    | ✓      | ×    | ✓     | ×            | ×            | R     | ×         |
 
-- Nemotron 3 Ultra (RID `nemotron-3-ultra-550b-a55b-nvfp4`) returned no reasoning spans with `'high'` and, in the streamed tool cell, called `GetWeather` without `city`, both twice. Its JSON cell passed on rerun; with JSON and a tool it returned text that is not JSON.
-- Super and Nano answer without calling the tool when JSON output is requested.
-- Image input returns 404 `LanguageModelNotAvailable` for all three.
+- Nemotron 3 Ultra (RID `nemotron-3-ultra-550b-a55b-nvfp4`), the only Nemotron Foundry still lists, ignores `reasoning_effort` and `response_format`: it returned no reasoning spans with `'high'`, and text that is not JSON for JSON and for JSON with a tool. In the streamed tool cell it called `GetWeather` without `city`. Each failed the same way on rerun.
+- Image input returns 404 `LanguageModelNotAvailable`.
 
 ### Qwen
 
@@ -178,11 +177,11 @@ Every language model runs the same cells from `test/capabilities.ts`. **Text** a
 
 | Model                  | Text | Stream | JSON | Tools | Stream tools | JSON + tools | Image | Reasoning |
 | ---------------------- | ---- | ------ | ---- | ----- | ------------ | ------------ | ----- | --------- |
-| `qwen3-32b`            | ✓    | ✓      | ✓    | ✓     | ✓            | ×            | R     | ✓         |
+| `qwen3-32b`            | ✓    | ×      | ✓    | ✓     | ✓            | ×            | R     | ✓         |
 | `qwen3-235b-a22b-2507` | ✓    | ✓      | ✓    | ✓     | ✓            | ×            | R     | —         |
 
 - Qwen3 235B A22B 2507 does not think, and Foundry never answered a request with `reasoning_effort: 'high'` (no response within 90 seconds, twice); without it, or with `'none'`, it answers in under a second. Its cells send no effort and skip Reasoning.
-- Qwen3 32B answered "Hi" to the one-word `hello` prompt once; Text and Stream passed on rerun.
+- Qwen3 32B answers "Hi" to the one-word `hello` prompt: Stream did in the sweep and on rerun; Text passed.
 - Both answer without calling the tool when JSON output is requested, and image input returns 404 `LanguageModelNotAvailable`.
 
 ### Moonshot
@@ -192,16 +191,16 @@ Every language model runs the same cells from `test/capabilities.ts`. **Text** a
 | Model                     | Text | Stream | JSON | Tools | Stream tools | JSON + tools | Image | Reasoning |
 | ------------------------- | ---- | ------ | ---- | ----- | ------------ | ------------ | ----- | --------- |
 | `kimi-k3.1-pro-highspeed` | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ✓         |
-| `kimi-k3`                 | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ✓         |
+| `kimi-k3`                 | ✓    | ✓      | ✓    | ✓     | ✓            | ×            | ✓     | ✓         |
 | `kimi-k2.5`               | ✓    | ✓      | ✓    | ✓     | ✓            | ×            | ✓     | ×         |
 
 - Kimi K3.1 and K3 reason by default into `reasoning_content`, including before tool calls; the tool cells replay those turns without it, which Foundry requires.
 - Kimi K2.5 (RID `kimi-k2-5`) returns no reasoning, and with JSON and a tool it answers without calling the tool.
-- Kimi K3.1 Pro – Highspeed skipped the tool once in JSON + tools in a later default run and passed on rerun.
+- Kimi K3 returned text that is not JSON with JSON and a tool, in the sweep and on rerun; it passed in November. Kimi K3.1 Pro – Highspeed skipped the tool once in JSON + tools in a later default run and passed on rerun.
 
 ### Z.ai GLM
 
-`ZaiLanguageModel`, over Foundry's Chat Completions route. November 22, 2026 (UTC); every sweep failure was rerun in isolation and the result was unchanged.
+`ZaiLanguageModel`, over Foundry's Chat Completions route.
 
 | Model     | Text | Stream | JSON | Tools | Stream tools | JSON + tools | Image | Reasoning |
 | --------- | ---- | ------ | ---- | ----- | ------------ | ------------ | ----- | --------- |
@@ -223,7 +222,6 @@ Every language model runs the same cells from `test/capabilities.ts`. **Text** a
 | `gemma-4-26b-a4b` | ✓    | ✓      | ✓    | ✓     | ✓            | ×            | ✓     | —         |
 
 - With JSON and a tool, both answer in prose after the tool result, twice each.
-- Gemma 4 26B A4B skipped the tool once in Tools and passed on rerun.
 - No reasoning control changes Gemma, so it gets no reasoning settings and is not tested for it.
 
 ### Embeddings
@@ -236,17 +234,16 @@ Every language model runs the same cells from `test/capabilities.ts`. **Text** a
 
 ### Realtime
 
-`OpenAiRealtime`, swept on November 22, 2026 (UTC) with `LIVE_MODELS` set to all five models.
+`OpenAiRealtime`.
 
 | Model                   | Connect | Text | Tool result round-trip | Audio output | Audio input |
 | ----------------------- | ------- | ---- | ---------------------- | ------------ | ----------- |
 | `gpt-realtime`          | ✓       | ✓    | ✓                      | ✓            | ✓           |
 | `gpt-realtime-1.5`      | ✓       | ✓    | ✓                      | ✓            | ✓           |
-| `gpt-realtime-2`        | ✓       | ✓    | ✓                      | ✓            | ✓           |
 | `gpt-realtime-2.1`      | ✓       | ✓    | ✓                      | ✓            | ✓           |
 | `gpt-realtime-2.1-mini` | ✓       | ✓    | ✓                      | ✓            | ✓           |
 
-The cells are the AI SDK realtime suite's probes, one session each. **Connect** waits for `session.created`. **Text** asks for `READY`. **Tool result round-trip** has the model call `lookupCode`; `handleToolCalls` runs the toolkit handler and asks for the answer, which must quote the code. **Audio output** asks for a spoken sentence as 24 kHz PCM and checks the audio and its transcript. **Audio input** sends that audio to a fresh session, which must repeat the phrase. **Input transcription** sends a fixed spoken clip and checks the completed `whisper-1` transcript without asking the model to reply. It passed live on all five models. Voice activity detection, microphone capture, playback, interruptions and long sessions are not tested. See [realtime setup](#realtime-setup).
+The cells are the AI SDK realtime suite's probes, one session each. **Connect** waits for `session.created`. **Text** asks for `READY`. **Tool result round-trip** has the model call `lookupCode`; `handleToolCalls` runs the toolkit handler and asks for the answer, which must quote the code. **Audio output** asks for a spoken sentence as 24 kHz PCM and checks the audio and its transcript. **Audio input** sends that audio to a fresh session, which must repeat the phrase. **Input transcription** sends a fixed spoken clip and checks the completed `whisper-1` transcript without asking the model to reply. It passed live on all four models. Voice activity detection, microphone capture, playback, interruptions and long sessions are not tested. See [realtime setup](#realtime-setup).
 
 ### Transport
 
@@ -260,7 +257,7 @@ The token must be the current user's own Foundry OAuth token with the `language-
 
 Provide a `Socket.WebSocketConstructor`: `Socket.layerWebSocketConstructorGlobal` from `effect/socket/Socket` works in browsers, Node 22 and later, Deno and Bun. The [package README](../README.md#realtime) has an example.
 
-These tests are manual and excluded from CI. The default live run covers `gpt-realtime-2.1`; `LIVE_MODELS=openai` includes all five realtime models.
+These tests are manual and excluded from CI. The default live run covers `gpt-realtime-2.1`; `LIVE_MODELS=openai` includes all four realtime models.
 
 ## Foundry quirks the adapters handle
 
@@ -271,7 +268,7 @@ These tests are manual and excluded from CI. The default live run covers `gpt-re
 - **Anthropic.** Requests send `anthropic-version: 2023-06-01`. Foundry does not support eager tool-input streaming, so tool input is collected and parsed when its block ends. Claude Opus and Sonnet 5.5 reject forced tool use, so structured output uses `output_config.format` instead of a forced JSON tool. Opus 4.7 and later, Claude 5 and the 5.5 models reject budget thinking (`thinking.type.enabled`); use `{ type: 'adaptive' }`.
 - **Gemini.** Foundry rejects lower-case `thinkingLevel` values (HTTP 422). Streams have no terminal event, so the finish comes from `finishReason`, and a stream cut before it fails with `InvalidResponseError`. With tools, structured output is a synthetic `json` function the model is forced to call.
 - **Chat Completions.** OpenAI GPT models take `max_completion_tokens`, not `max_tokens`; streams end without `[DONE]`; OpenAI models return no reasoning text, only reasoning token counts. GPT-6 Luna, GPT-6 Sol and GPT-6.1 Terra accept tools only with `reasoning_effort: 'none'`, which the adapter sends with tools unless `config` sets an effort.
-- **Open-weight Chat models.** DeepSeek, Nemotron and Qwen put reasoning in `<reasoning>…</reasoning>` spans inside `content` when `reasoning_effort` is `'high'`, usually one span per stream delta, and a tag can split across deltas; the adapter parses the spans into reasoning parts. Kimi K3.1 and K3 reason by default into `reasoning_content`; `'none'` turns it off. Foundry rejects `reasoning_content` on a replayed assistant message, `thinking`, `chat_template_kwargs` and `parallel_tool_calls` (HTTP 400), so none is sent. Image input fails for the three Bedrock makers with 404 `LanguageModelNotAvailable`. Streams end without `[DONE]` after a usage chunk with `choices: []`.
+- **Open-weight Chat models.** DeepSeek and Qwen put reasoning in `<reasoning>…</reasoning>` spans inside `content` when `reasoning_effort` is `'high'`, usually one span per stream delta, and a tag can split across deltas; the adapter parses the spans into reasoning parts. Nemotron 3 Ultra ignores `reasoning_effort`. Kimi K3.1 and K3 reason by default into `reasoning_content`; `'none'` turns it off. Foundry rejects `reasoning_content` on a replayed assistant message, `thinking`, `chat_template_kwargs` and `parallel_tool_calls` (HTTP 400), so none is sent. Image input fails for the three Bedrock makers with 404 `LanguageModelNotAvailable`. Streams end without `[DONE]` after a usage chunk with `choices: []`.
 - **Z.ai GLM.** Both GLMs accept `max_tokens` or `max_completion_tokens` on the wire. For `glm-5`, high effort enables `<reasoning>` spans and `'none'` is accepted. `glm-5.3` does not expose reasoning text and rejects `'none'`; the adapter omits it. Both reject `reasoning` and `reasoning_content` on replay and `parallel_tool_calls` on the request.
 - **Gemma.** Served only on the OpenAI Responses route, with `store: false`. No reasoning setting produced reasoning items or tokens, so the adapter sends none.
 - **Decisions.** Foundry rejects image URLs, so URL images fail with `InvalidUserInputError` before sending; base64 and data URLs work. A refusal without a decision name refuses every decision it left unanswered.
