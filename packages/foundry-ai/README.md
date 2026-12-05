@@ -37,7 +37,7 @@ For explicit configuration, pass `{ foundryUrl, token }` to the factory. Other f
 
 ## xAI / Grok
 
-Install `@ai-sdk/xai@4` with AI SDK 7 (or `@ai-sdk/xai@3` with SDK 6). The xAI subpath does not require the OpenAI peer.
+Install `@ai-sdk/xai@5` with AI SDK 7 (or `@ai-sdk/xai@3` with SDK 6). The xAI subpath does not require the OpenAI peer.
 
 ```ts
 import { createFoundryXai } from '@shpitdev/foundry-ai/xai';
