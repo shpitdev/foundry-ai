@@ -1,3 +1,17 @@
+## 0.1.1 (2026-12-05)
+
+### 🚀 Features
+
+- ⚠️  **catalog:** add GPT-5.2 Pro, GPT-5.4 Pro and Codex Auto Review; drop Nemotron 3 Super, Nano and GPT Realtime 2 ([#114](https://github.com/shpitdev/foundry-ai/pull/114))
+
+### ⚠️  Breaking Changes
+
+- **catalog:** add GPT-5.2 Pro, GPT-5.4 Pro and Codex Auto Review; drop Nemotron 3 Super, Nano and GPT Realtime 2  ([#114](https://github.com/shpitdev/foundry-ai/pull/114))
+
+### ❤️ Thank You
+
+- Anand Pant @anandpant
+
 ## 0.1.0 (2026-11-22)
 
 ### 🚀 Features
