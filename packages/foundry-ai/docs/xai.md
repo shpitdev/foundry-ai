@@ -54,6 +54,6 @@ LIVE_MODELS=grok-4-6 pnpm run test:live -- language
 
 ### Live verification
 
-**November 19, 2026:** AI SDK 7.0.176 / `@ai-sdk/xai` 4.0.59 passed 55 of 56 Responses probes across the seven models, after isolated reruns of two JSON + tools cases that failed once. Grok 420 non-reasoning produced no reasoning signal. See the [Grok results](./README.md#xai).
+**December 5, 2026:** AI SDK 7.1.0 / `@ai-sdk/xai` 5.0.57 passed 47 of 48 Responses probes across the six models, after isolated reruns of two JSON + tools cases that failed once. Grok 420 non-reasoning produced no reasoning signal. See the [Grok results](./README.md#xai).
 
-Foundry now sends reasoning-start events before reasoning-summary deltas. On September 24, their absence failed streaming text or streamed tools on six aliases. Grok 4.6 also passes on `main` with 4.0.58, so the fix is on the proxy side. The adapter still does not invent these events.
+Foundry now sends reasoning-start events before reasoning-summary deltas. On September 24, their absence failed streaming text or streamed tools on six aliases. The adapter does not invent these events.

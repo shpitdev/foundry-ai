@@ -1,12 +1,10 @@
 # Models and live test status
 
-**Catalog as of November 22, 2026 (UTC):** 73 entries — 65 language aliases, three OpenAI embeddings, and five realtime models. The listed Snowflake and Llama embeddings do not serve the OpenAI embeddings route; Schematic 7B does not serve either OpenAI language proxy route. Standalone transcription is not exposed.
+**Catalog as of December 5, 2026 (UTC):** 75 entries — 68 language aliases, three OpenAI embeddings, and four realtime models. The listed Snowflake and Llama embeddings do not serve the OpenAI embeddings route; Schematic 7B does not serve either OpenAI language proxy route. Standalone transcription is not exposed.
 
 Llama 3.3 Nemotron Super 49B appears in Foundry’s listing but does not serve either OpenAI language proxy route.
 
-**November 19, 2026 sweep:** AI SDK 7.0.176 with `@ai-sdk/openai` 4.0.121, `@ai-sdk/anthropic` 4.0.106, `@ai-sdk/google` 4.0.122, and `@ai-sdk/xai` 4.0.59, run serially over the full catalog, plus isolated reruns of unexpected outcomes. Basic text passed on all 52 language aliases in that sweep. All three embeddings passed.
-
-**November 22, 2026 follow-up (UTC):** Tested GPT-6.2 Sol, GPT-6.2 Astra, Gemini 4 Neon, and GPT Realtime 2 on AI SDK 7.0.177, with the same provider versions. A separate survey tested 11 open-weight aliases on AI SDK 7.0.177 with `@ai-sdk/openai-compatible` 3.0.94 for Chat and `@ai-sdk/openai` 4.0.121 for Gemma Responses, with one isolated rerun per failed cell.
+**December 5, 2026 sweep (UTC):** AI SDK 7.1.0 with `@ai-sdk/openai` 4.0.129, `@ai-sdk/anthropic` 4.0.114, `@ai-sdk/google` 4.0.132, `@ai-sdk/xai` 5.0.57, and `@ai-sdk/openai-compatible` 3.0.99, run serially over the full catalog, with an isolated rerun of every result that changed since November. 515 of 543 cases pass. Basic text passed on all 68 language aliases, and all three embeddings passed.
 
 [Install and configure](../README.md). Results apply to the tested Foundry account/enrollment, not every stack or production deployment. Each cell is one probe run, or its isolated rerun; a pass shows the request worked then, not that it is reliable. Live checks run manually; CI does not call Foundry. The language-model survey uses an 8,192-token output ceiling, lowered where Foundry lists a smaller limit. Raw reports stay locally under `.memory/`.
 
@@ -32,10 +30,13 @@ JSON means schema-valid output was observed; it does not establish strict server
 | `gpt-5.6-sol`        | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ✓         |
 | `gpt-5.6-luna`       | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ✓         |
 | `gpt-5.5`            | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ✓         |
+| `gpt-5.4-pro`        | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ✓         |
 | `gpt-5.4-nano`       | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ×         |
 | `gpt-5.4-mini`       | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ×         |
 | `gpt-5.4`            | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ×         |
+| `codex-auto-review`  | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ✓         |
 | `gpt-5.3-codex`      | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | —         |
+| `gpt-5.2-pro`        | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ✓         |
 | `gpt-5.2`            | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ×         |
 | `gpt-5.1-codex-mini` | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | —         |
 | `gpt-5.1-codex`      | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | —         |
@@ -44,7 +45,7 @@ JSON means schema-valid output was observed; it does not establish strict server
 | `gpt-5-codex`        | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | —         |
 | `gpt-5`              | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | ×         |
 | `gpt-4.1-nano`       | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | —         |
-| `gpt-4.1-mini`       | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | —         |
+| `gpt-4.1-mini`       | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ×     | —         |
 | `gpt-4.1`            | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | —         |
 
 ### Anthropic
@@ -73,7 +74,7 @@ JSON means schema-valid output was observed; it does not establish strict server
 | `gemini-4-hydrogen`     | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | —         |
 | `gemini-4-carbon`       | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | —         |
 | `gemini-4-argon`        | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | —         |
-| `gemini-3.8-flash`      | ✓    | ✓      | ✓    | ✓     | ✓            | ×            | ✓     | —         |
+| `gemini-3.8-flash`      | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | —         |
 | `gemini-3.5-flash-lite` | ✓    | ✓      | ✓    | ✓     | ✓            | ×            | ✓     | —         |
 | `gemini-3.5-flash`      | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | —         |
 | `gemini-3.1-pro`        | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | ✓     | —         |
@@ -81,7 +82,7 @@ JSON means schema-valid output was observed; it does not establish strict server
 
 ### xAI
 
-Uses `createFoundryXai` with native `@ai-sdk/xai` 4.0.59 on Responses. The adapter does not expose Chat Completions because Foundry rejected valid text probes with HTTP 400. See [xAI setup](./xai.md).
+Uses `createFoundryXai` with native `@ai-sdk/xai` 5.0.57 on Responses. The adapter does not expose Chat Completions because Foundry rejected valid text probes with HTTP 400. See [xAI setup](./xai.md).
 
 | Model                           | Text | Stream | JSON | Tools | Stream tools | JSON + tools | Image | Reasoning |
 | ------------------------------- | ---- | ------ | ---- | ----- | ------------ | ------------ | ----- | --------- |
@@ -102,8 +103,6 @@ Uses `createFoundryXai` with native `@ai-sdk/xai` 4.0.59 on Responses. The adapt
 
 | Model                   | Text | Stream | JSON | Tools | Stream tools | JSON + tools | Image | Reasoning |
 | ----------------------- | ---- | ------ | ---- | ----- | ------------ | ------------ | ----- | --------- |
-| `nemotron-3-super-120b` | ✓    | ✓      | ✓    | ✓     | ✓            | ×            | R     | ✓         |
-| `nemotron-3-nano-30b`   | ✓    | ✓      | ✓    | ✓     | ✓            | ×            | R     | ✓         |
 | `nemotron-3-ultra-550b` | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | R     | ×         |
 
 ### Qwen
@@ -123,7 +122,7 @@ Uses `createFoundryXai` with native `@ai-sdk/xai` 4.0.59 on Responses. The adapt
 
 ### Z.ai GLM
 
-November 22, 2026 (UTC), on Foundry's Chat Completions route. Every failure was rerun in isolation and the result was unchanged.
+December 5, 2026 (UTC), on Foundry's Chat Completions route. Every failure was rerun in isolation and the result was unchanged.
 
 | Model     | Text | Stream | JSON | Tools | Stream tools | JSON + tools | Image | Reasoning |
 | --------- | ---- | ------ | ---- | ----- | ------------ | ------------ | ----- | --------- |
@@ -149,11 +148,10 @@ Requires `ai@7` and `@ai-sdk/openai@4`. The SDK realtime interface remains exper
 | ----------------------- | ------- | ---- | ---------------------- | ------------ | ----------- |
 | `gpt-realtime`          | ✓       | ✓    | ✓                      | ✓            | ✓           |
 | `gpt-realtime-1.5`      | ✓       | ✓    | ✓                      | ✓            | ✓           |
-| `gpt-realtime-2`        | ✓       | ✓    | ✓                      | ✓            | ✓           |
 | `gpt-realtime-2.1`      | ✓       | ✓    | ✓                      | ✓            | ✓           |
 | `gpt-realtime-2.1-mini` | ✓       | ✓    | ✓                      | ✓            | ✓           |
 
-Live probes use SDK 7.0.176 (7.0.177 for GPT Realtime 2) and OpenAI 4.0.121 event serialization and parsing over Foundry WebSockets. Audio is generated 24 kHz PCM, then sent to a fresh session which must recognize the spoken phrase without its text history. Browser microphone capture, speaker playback, interruptions, and long-running sessions were not tested.
+Live probes use SDK 7.1.0 and OpenAI 4.0.129 event serialization and parsing over Foundry WebSockets. Audio is generated 24 kHz PCM, then sent to a fresh session which must recognize the spoken phrase without its text history. GPT Realtime 1.5 closed the socket with code 1011 (server error) in the sweep and the first rerun, and on the previous SDK versions, then passed twice. Browser microphone capture, speaker playback, interruptions, and long-running sessions were not tested.
 
 See [realtime setup](#realtime-setup) for authentication, examples, and the manual test command.
 
@@ -167,7 +165,7 @@ See [realtime setup](#realtime-setup) for authentication, examples, and the manu
 
 ### Decisions
 
-November 19, 2026 (UTC), on `ai` 7.0.176 and `@ai-sdk/openai` 4.0.121 through `experimental_decide`. GPT-6 Luna serves Foundry's `/decisions` route by RID or the `gpt-6-luna` alias. GPT-6 Sol, GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, and GPT-5.6 Luna return `LanguageModelNotAvailable` (HTTP 404). Refusals were observed once, on a CBRN prompt, and surface as `Experimental_DecisionRefusalError`; the repeatable suite does not send such prompts. In the November 22 follow-up, direct requests to `/decisions` also returned HTTP 404 for GPT-6.2 Sol and GPT-6.2 Astra.
+December 5, 2026 (UTC), on `ai` 7.1.0 and `@ai-sdk/openai` 4.0.129 through `experimental_decide`. GPT-6 Luna serves Foundry's `/decisions` route by RID or the `gpt-6-luna` alias. GPT-6 Sol, GPT-6 Astra, GPT-6.1 Sol, GPT-6.1 Terra, and GPT-5.6 Luna return `LanguageModelNotAvailable` (HTTP 404). Refusals were observed once, on a CBRN prompt, and surface as `Experimental_DecisionRefusalError`; the repeatable suite does not send such prompts. In the November 22 follow-up, direct requests to `/decisions` also returned HTTP 404 for GPT-6.2 Sol and GPT-6.2 Astra.
 
 | Probe                                            | Result         |
 | ------------------------------------------------ | -------------- |
@@ -186,12 +184,13 @@ November 19, 2026 (UTC), on `ai` 7.0.176 and `@ai-sdk/openai` 4.0.121 through `e
 ## Findings
 
 - **Rate limits:** no case returned HTTP 429 in this serial sweep. Earlier sweeps were throttled; rerun 429s in isolation.
-- **Flaky cases:** three sweep failures passed on isolated rerun, and the tables use the reruns: GPT-5.1 Codex text (the model refused the prompt), and JSON + tools on Grok 4.7 and Grok 420 non-reasoning.
-- **OpenAI reasoning streams:** the SDK rejects `response.reasoning_summary_part.added` events from the proxy with a type-validation error, so these probes fail even where text streaming passes. GPT-5 Nano is intermittent: it passed in the sweep and failed both isolated reruns. GPT-5 Nano and GPT-5.4 Mini, which passed on September 25, fail the same way on `main`, so this refresh did not cause them.
-- **xAI streaming:** Foundry now sends the reasoning-start events the native parser needs. Streaming text, streamed tools, and reasoning passed on every Grok alias except Grok 420 non-reasoning, which produced no reasoning signal. Grok 4.6 also passes on `main` with `@ai-sdk/xai` 4.0.58, so the change is on the proxy side, not the SDK bump.
-- **JSON + tools:** the two Gemini failures return no output; Gemini 3.5 Flash-Lite passed on September 25 and fails the same way on `main`.
+- **Flaky cases:** four sweep failures passed on isolated rerun, and the tables use the reruns: JSON + tools on Grok 4.5, Grok 4.7, and Gemma 4 26B A4B, and GPT Realtime 1.5.
+- **OpenAI reasoning streams:** on GPT-5, GPT-5 Mini, GPT-5 Nano, GPT-5.2, GPT-5.4, GPT-5.4 Mini, and GPT-5.4 Nano, the SDK rejects the proxy's `response.reasoning_summary_part.added` events with a type-validation error, so these probes fail even where text streaming passes. GPT-5.2 Pro, GPT-5.4 Pro, Codex Auto Review, and the GPT-5.5 and later models pass.
+- **GPT-4.1 Mini image:** it named a different subject, not the color red, in the sweep and on rerun; the Effect probe passed.
+- **xAI streaming:** Foundry sends the reasoning-start events the native parser needs. With `@ai-sdk/xai` 5.0.57, streaming text, streamed tools, and reasoning passed on every Grok alias except Grok 420 non-reasoning, which produced no reasoning signal.
+- **JSON + tools:** Gemini 3.5 Flash-Lite returns no output. Gemini 3.8 Flash, which failed the same way in November, passed.
 - **Thinking:** use adaptive thinking for Opus 4.7/4.8, Claude 5, and the Claude 5.5 models; the proxy rejects budget-based thinking for Claude 5.5 with HTTP 400.
-- **Open-weight models:** Foundry rejected image input on every DeepSeek, Nemotron, and Qwen alias. Nemotron 3 Ultra streamed tools, Qwen3 32B tools, and Gemma 4 26B JSON + tools passed only on isolated rerun. Standalone JSON used default reasoning; JSON with tools is not consistently supported. The reasoning column uses high effort for DeepSeek, Nemotron, and Qwen, with defaults for Kimi and Gemma. Qwen3 235B reasoning passed once, then timed out in the follow-up and its isolated rerun.
+- **Open-weight models:** Foundry rejected image input on every DeepSeek, Nemotron, Qwen, and GLM alias with HTTP 404. Standalone JSON used default reasoning; JSON with tools is not consistently supported. The reasoning column uses high effort for DeepSeek, Nemotron, and Qwen, with defaults for Kimi and Gemma. Qwen3 235B reasoning timed out, as in November.
 - **Not proven:** missing reasoning events or token usage do not show that a model cannot reason.
 
 ## Model routing
@@ -260,8 +259,8 @@ For server-side use, [the realtime example](https://github.com/shpitdev/foundry-
 ```sh
 pnpm run example realtime gpt-realtime-2.1
 pnpm run test:live -- realtime
-LIVE_MODELS=gpt-realtime-2 pnpm run test:live -- realtime
-# All five realtime models:
+LIVE_MODELS=gpt-realtime-1.5 pnpm run test:live -- realtime
+# All four realtime models:
 LIVE_MODELS=openai pnpm run test:live -- realtime
 ```
 
@@ -282,4 +281,4 @@ pnpm run test:live -- -t 'openai:gpt-6-luna: JSON \+ tools$'
 
 The defaults are `gpt-6-luna`, `claude-haiku-4.5`, `gemini-3.1-flash-lite`, `grok-4-6`, `text-embedding-3-small`, `gpt-realtime-2.1`, and decisions on `gpt-6-luna`. `LIVE_MODELS` takes a comma list of `all`, provider names, or catalog model IDs; an unknown token fails the run. Test names are `provider:model: column`, using the column names above, so `-t` selects a capability. Do not anchor `-t` with `^`: the suite name comes first.
 
-Every case is a hard assertion and runs serially. The default run must pass. A catalog sweep exits 1 on the known failures above; compare its failing test names with these tables. The Image case now sends an inline red PNG and requires the reply to name the color, which is stricter than the November 19 check. Each run writes Vitest's JSON report to `.memory/live/<timestamp>.json`. Update this overview from reviewed results; do not replace it with raw reports.
+Every case is a hard assertion and runs serially. The default run must pass. A catalog sweep exits 1 on the known failures above; compare its failing test names with these tables. The Image case sends an inline red PNG and requires the reply to name the color. Each run writes Vitest's JSON report to `.memory/live/<timestamp>.json`. Update this overview from reviewed results; do not replace it with raw reports.
