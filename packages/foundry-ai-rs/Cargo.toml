@@ -1,0 +1,13 @@
+[package]
+name = "foundry-ai"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Palantir Foundry LLM proxy config, routes and model catalog for Rust clients."
+license = "Apache-2.0"
+repository = "https://github.com/shpitdev/foundry-ai"
+publish = false
+
+[workspace]
+
+[dependencies]

@@ -1,0 +1,37 @@
+{
+  "name": "foundry-ai-rs",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/foundry-ai-rs/src",
+  "projectType": "library",
+  "implicitDependencies": ["foundry-ai"],
+  "targets": {
+    "generate-catalog": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "options": {
+        "command": "pnpm exec tsx scripts/generate-rust-catalog.mjs",
+        "cwd": "{workspaceRoot}"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "pnpm exec tsx ../../scripts/generate-rust-catalog.mjs --check",
+          "cargo fmt --check",
+          "cargo clippy --locked --all-targets -- -D warnings"
+        ],
+        "parallel": false,
+        "cwd": "{projectRoot}"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cargo test --locked",
+        "cwd": "{projectRoot}"
+      }
+    }
+  },
+  "tags": []
+}

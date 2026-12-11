@@ -4,6 +4,7 @@ const generatedPaths = [
   'packages/foundry-ai/dist',
   'packages/foundry-ai/dist-types',
   'packages/foundry-effect-ai/dist',
+  'packages/foundry-ai-rs/target',
   'out-tsc',
   'tsconfig.tsbuildinfo',
 ];

@@ -11,6 +11,7 @@ Thin Palantir Foundry adapters and model catalog for the Vercel AI SDK and Effec
 - [Foundry LLM proxy reference](./docs/foundry-llm-proxy.md)
 - [Runnable examples](./examples/README.md)
 - [Effect AI adapters](./packages/foundry-effect-ai/README.md) (`@shpitdev/foundry-effect-ai`) and their [models and test status](./packages/foundry-effect-ai/docs/README.md)
+- [Rust crate](./packages/foundry-ai-rs/README.md) (`foundry-ai`): proxy config, routes and catalog for Rust clients, pinned by git tag
 - [Release process](./docs/RELEASING.md)
 
 ## Development
