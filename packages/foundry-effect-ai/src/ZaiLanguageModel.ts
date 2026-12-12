@@ -15,8 +15,8 @@ export type ModelId = keyof typeof models | (string & Record<never, never>);
 
 export interface Config {
   /**
-   * GLM-5 exposes `<reasoning>` spans at `'high'`. GLM-5.3 only reports reasoning token usage.
-   * `'none'` is sent only to GLM-5; `'xhigh'` and `'max'` only to GLM-5.3. Otherwise those
+   * GLM-5 exposes `<reasoning>` spans at `'high'`. GLM-5.3 and 5.4 only report reasoning token usage.
+   * `'none'` is sent only to GLM-5; `'xhigh'` and `'max'` only to GLM-5.3 and 5.4. Otherwise those
    * values are omitted, so Foundry uses the model's default.
    */
   readonly reasoning_effort?: 'none' | 'low' | 'medium' | 'high' | 'xhigh' | 'max' | undefined;
@@ -37,14 +37,14 @@ export const make = (options: {
 }): Effect.Effect<LanguageModel.LanguageModel, never, FoundryClient> => {
   const rid = known[options.model]?.rid ?? options.model;
   const isGlm5 = rid === models['glm-5'].rid;
-  const isGlm53 = rid === models['glm-5.3'].rid;
+  const supportsMax = rid === models['glm-5.3'].rid || rid === models['glm-5.4'].rid;
   const effort = options.config?.reasoning_effort;
   const accepted =
     effort === 'low' ||
     effort === 'medium' ||
     effort === 'high' ||
     (effort === 'none' && isGlm5) ||
-    ((effort === 'xhigh' || effort === 'max') && isGlm53);
+    ((effort === 'xhigh' || effort === 'max') && supportsMax);
   return ChatModel.make({
     module: 'ZaiLanguageModel',
     metadataKey: providerName,

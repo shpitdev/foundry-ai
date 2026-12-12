@@ -4,6 +4,7 @@ import { ANTHROPIC_MODELS, type KnownAnthropicModelId } from './anthropic-models
 import { DEEPSEEK_MODELS, type KnownDeepSeekModelId } from './deepseek-models.js';
 import { GEMMA_MODELS, type KnownGemmaModelId } from './gemma-models.js';
 import { GOOGLE_MODELS, type KnownGoogleModelId } from './google-models.js';
+import { INKLING_MODELS, type KnownInklingModelId } from './inkling-models.js';
 import { MOONSHOT_MODELS, type KnownMoonshotModelId } from './moonshot-models.js';
 import { NVIDIA_MODELS, type KnownNvidiaModelId } from './nvidia-models.js';
 import {
@@ -26,6 +27,7 @@ export type KnownModelId =
   | KnownXaiModelId
   | KnownDeepSeekModelId
   | KnownGemmaModelId
+  | KnownInklingModelId
   | KnownMoonshotModelId
   | KnownNvidiaModelId
   | KnownQwenModelId
@@ -40,6 +42,7 @@ export const MODEL_CATALOG = {
   ...XAI_MODELS,
   ...DEEPSEEK_MODELS,
   ...GEMMA_MODELS,
+  ...INKLING_MODELS,
   ...MOONSHOT_MODELS,
   ...NVIDIA_MODELS,
   ...QWEN_MODELS,

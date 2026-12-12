@@ -144,7 +144,7 @@ describe('xAI routing through the real SDK', () => {
       await generateText({ model: xai.responses(id), prompt: 'OK', maxRetries: 0 });
       expect((await readBody(lastRequest(requests))).model).toBe(id);
     }
-    for (const id of ['gpt-5', resolveModelTarget('gpt-5').rid]) {
+    for (const id of ['gpt-5-mini', resolveModelTarget('gpt-5-mini').rid]) {
       expect(() => xai.responses(id)).toThrow(NoSuchModelError);
     }
   });

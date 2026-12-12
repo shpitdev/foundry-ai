@@ -96,6 +96,7 @@ type FoundryErrorKeys = {
   readonly 'foundry-moonshot'?: ResponsesError | null;
   readonly 'foundry-zai'?: ResponsesError | null;
   readonly 'foundry-gemma'?: ResponsesError | null;
+  readonly 'foundry-inkling'?: ResponsesError | null;
   readonly 'foundry-anthropic'?: AnthropicError | null;
   readonly 'foundry-google'?: GoogleError | null;
 };
@@ -110,6 +111,7 @@ type FoundryPartKeys = {
   readonly 'foundry-moonshot'?: ResponsesPart | null;
   readonly 'foundry-zai'?: ResponsesPart | null;
   readonly 'foundry-gemma'?: ResponsesPart | null;
+  readonly 'foundry-inkling'?: ResponsesPart | null;
   readonly 'foundry-anthropic'?: AnthropicPart | null;
   readonly 'foundry-google'?: GooglePart | null;
 };

@@ -6,13 +6,7 @@
  * and flags it reads.
  */
 export const models = {
-  'gpt-4.1': { rid: 'ri.language-model-service..language-model.gpt-4-1' },
-  'gpt-4.1-mini': { rid: 'ri.language-model-service..language-model.gpt-4-1-mini' },
-  'gpt-4.1-nano': { rid: 'ri.language-model-service..language-model.gpt-4-1-nano' },
-  'gpt-5': { rid: 'ri.language-model-service..language-model.gpt-5', reasoning: true },
-  'gpt-5-codex': { rid: 'ri.language-model-service..language-model.gpt-5-codex' },
   'gpt-5-mini': { rid: 'ri.language-model-service..language-model.gpt-5-mini', reasoning: true },
-  'gpt-5-nano': { rid: 'ri.language-model-service..language-model.gpt-5-nano', reasoning: true },
   'gpt-5.1': { rid: 'ri.language-model-service..language-model.gpt-5-1' },
   'gpt-5.1-codex': { rid: 'ri.language-model-service..language-model.gpt-5-1-codex' },
   'gpt-5.1-codex-mini': { rid: 'ri.language-model-service..language-model.gpt-5-1-codex-mini' },
@@ -64,6 +58,10 @@ export const models = {
   },
   'gpt-5.4-nano': {
     rid: 'ri.language-model-service..language-model.gpt-5-4-nano',
+    reasoning: true,
+  },
+  'gpt-6.3-astra': {
+    rid: 'ri.language-model-service..language-model.gpt-6-3-astra',
     reasoning: true,
   },
 } as const;

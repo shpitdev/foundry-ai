@@ -1,0 +1,52 @@
+[
+  {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\"id\":\"redacted-id-1\",\"created_at\":1797107601,\"incomplete_details\":null,\"instructions\":null,\"metadata\":null,\"model\":\"INKLING_2_MINI\",\"object\":\"response\",\"output\":[{\"id\":\"redacted-id-2\",\"summary\":[],\"type\":\"reasoning\",\"content\":[{\"text\":\"redacted\",\"type\":\"reasoning_text\"}],\"encrypted_content\":null,\"status\":null},{\"id\":\"redacted-id-3\",\"content\":[{\"annotations\":[],\"text\":\"{\\\"city\\\":\\\"Paris\\\",\\\"country\\\":\\\"France\\\"}\",\"type\":\"output_text\",\"logprobs\":null}],\"role\":\"assistant\",\"status\":\"completed\",\"type\":\"message\",\"phase\":null}],\"parallel_tool_calls\":true,\"temperature\":1.0,\"tool_choice\":\"none\",\"tools\":[],\"top_p\":1.0,\"background\":false,\"max_output_tokens\":8192,\"max_tool_calls\":null,\"previous_response_id\":null,\"prompt\":null,\"prompt_cache_key\":null,\"prompt_cache_options\":null,\"prompt_cache_retention\":null,\"reasoning\":null,\"safety_identifier\":null,\"service_tier\":\"auto\",\"status\":\"completed\",\"text\":{\"format\":{\"name\":\"generateObject\",\"schema\":{\"additionalProperties\":false,\"properties\":{\"city\":{\"type\":\"string\"},\"country\":{\"type\":\"string\"}},\"required\":[\"city\",\"country\"],\"type\":\"object\"},\"type\":\"json_schema\",\"description\":null,\"strict\":true},\"verbosity\":null},\"top_logprobs\":null,\"truncation\":\"disabled\",\"usage\":{\"input_tokens\":24,\"input_tokens_details\":{\"cache_write_tokens\":0,\"cached_tokens\":0,\"cached_tokens_per_turn\":[],\"input_tokens_per_turn\":[]},\"output_tokens\":139,\"output_tokens_details\":{\"reasoning_tokens\":115,\"tool_output_tokens\":0,\"output_tokens_per_turn\":[],\"tool_output_tokens_per_turn\":[]},\"total_tokens\":163},\"user\":null,\"output_messages\":null,\"input_messages\":null,\"ec_transfer_params\":null,\"kv_transfer_params\":null,\"frequency_penalty\":0.0,\"presence_penalty\":0.0}",
+    "request": {
+      "path": "/openai/v1/responses",
+      "body": {
+        "model": "ri.language-model-service..language-model.inkling-2-mini",
+        "input": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_text",
+                "text": "Name the capital of France and its country."
+              }
+            ]
+          }
+        ],
+        "store": false,
+        "text": {
+          "format": {
+            "type": "json_schema",
+            "name": "generateObject",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                },
+                "country": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city",
+                "country"
+              ],
+              "additionalProperties": false
+            },
+            "strict": true
+          }
+        }
+      },
+      "headers": {
+        "accept": "application/json",
+        "content-type": "application/json"
+      }
+    }
+  }
+]

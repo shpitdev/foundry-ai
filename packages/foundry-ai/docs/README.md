@@ -1,8 +1,21 @@
 # Models and live test status
 
-**Catalog as of December 5, 2026 (UTC):** 75 entries — 68 language aliases, three OpenAI embeddings, and four realtime models. The listed Snowflake and Llama embeddings do not serve the OpenAI embeddings route; Schematic 7B does not serve either OpenAI language proxy route. Standalone transcription is not exposed.
+**December 12, 2026 catalog:** 73 entries: 66 language aliases, three embeddings and four realtime models.
 
-Llama 3.3 Nemotron Super 49B appears in Foundry’s listing but does not serve either OpenAI language proxy route.
+Foundry marked eight aliases for retirement. Replace `gpt-4.1`, `gpt-4.1-mini`, `gpt-4.1-nano`, `gpt-5`, `gpt-5-nano`, `gpt-5-codex`, `claude-opus-4.5` and `claude-sonnet-4.5` before upgrading. They are no longer in the catalog.
+
+### December 12 additions
+
+All six models passed live text, streaming and tool calls on the routes below. Foundry also lists Llama 4 Scout and Maverick, but both returned 404 on Chat Completions and Responses.
+
+| Alias                                          | Route                   | Live limits                                                                            |
+| ---------------------------------------------- | ----------------------- | -------------------------------------------------------------------------------------- |
+| `gpt-6.3-astra`                                | OpenAI Responses        | All eight probes passed.                                                               |
+| `inkling-2-mini`, `inkling-2-small`            | OpenAI Responses        | Images worked. Combined JSON and tools failed.                                         |
+| `glm-5.4`                                      | OpenAI Chat Completions | Images rejected. High effort reported reasoning tokens but no separate reasoning text. |
+| `nemotron-3-nano-30b`, `nemotron-3-super-120b` | OpenAI Chat Completions | Images rejected. Combined JSON and tools failed.                                       |
+
+### December 5 results (historical catalog)
 
 **December 5, 2026 sweep (UTC):** AI SDK 7.1.0 with `@ai-sdk/openai` 4.0.129, `@ai-sdk/anthropic` 4.0.114, `@ai-sdk/google` 4.0.132, `@ai-sdk/xai` 5.0.57, and `@ai-sdk/openai-compatible` 3.0.99, run serially over the full catalog, with an isolated rerun of every result that changed since November. 515 of 543 cases pass. Basic text passed on all 68 language aliases, and all three embeddings passed.
 
@@ -207,16 +220,17 @@ December 5, 2026 (UTC), on `ai` 7.1.0 and `@ai-sdk/openai` 4.0.129 through `expe
 | Moonshot Kimi          | `createFoundryMoonshot` / `moonshot`   | `@ai-sdk/openai-compatible` |
 | Z.ai GLM               | `createFoundryZai` / `zai`             | `@ai-sdk/openai-compatible` |
 | Gemma                  | `createFoundryGemma` / `gemma`         | `@ai-sdk/openai`            |
+| Inkling                | `createFoundryInkling` / `inkling`     | `@ai-sdk/openai`            |
 
-DeepSeek, NVIDIA Nemotron, Qwen, Moonshot Kimi, and Z.ai GLM use `/api/v2/llm/proxy/openai/v1/chat/completions`. Gemma uses `/api/v2/llm/proxy/openai/v1/responses`. These factories accept only their maker's catalog aliases or raw language-model RIDs; a known RID from another maker is rejected. OpenAI, Anthropic, Google, and xAI forward unknown model strings unchanged. Grok uses the xAI Responses route. Foundry supplies upstream credentials; there is no endpoint fallback.
+DeepSeek, NVIDIA Nemotron, Qwen, Moonshot Kimi, and Z.ai GLM use `/api/v2/llm/proxy/openai/v1/chat/completions`. Gemma and Inkling use `/api/v2/llm/proxy/openai/v1/responses`. These factories accept only their maker's catalog aliases or raw language-model RIDs; a known RID from another maker is rejected. OpenAI, Anthropic, Google, and xAI forward unknown model strings unchanged. Grok uses the xAI Responses route. Foundry supplies upstream credentials; there is no endpoint fallback.
 
 Use `MODEL_CATALOG` and `getModelMetadata(id)` from the installed package for IDs and metadata. Metadata such as `supportsVision` is not a live guarantee.
 
 OpenAI rejects `providerOptions.openai.store: true`; xAI rejects `providerOptions.xai.store: true`. Responses sends `store: false`. Anthropic disables eager tool streaming and uses JSON-tool structured output, except for Claude Opus 5.5 and Sonnet 5.5, which reject forced tool use and therefore keep the provider's native structured output; Google rewrites API-key authentication into Foundry bearer authentication.
 
-For reasoning on DeepSeek, Nemotron, or Qwen, set `reasoningEffort: 'high'` under `providerOptions.deepseek`, `providerOptions.nvidia`, or `providerOptions.qwen`. Tagged thinking is returned separately from the answer. Moonshot Kimi can return separate reasoning by default; set `providerOptions.moonshot.reasoningEffort` to `'none'` to turn it off on models that support the switch. Foundry rejects replayed Kimi reasoning, so the adapter removes it from outgoing assistant messages. Chat requests never send `parallel_tool_calls`. Gemma does not send OpenAI-specific or generic reasoning options.
+For reasoning on DeepSeek, Nemotron, or Qwen, set `reasoningEffort: 'high'` under `providerOptions.deepseek`, `providerOptions.nvidia`, or `providerOptions.qwen`. Tagged thinking is returned separately from the answer. Moonshot Kimi can return separate reasoning by default; set `providerOptions.moonshot.reasoningEffort` to `'none'` to turn it off on models that support the switch. Foundry rejects replayed Kimi reasoning, so the adapter removes it from outgoing assistant messages. Chat requests never send `parallel_tool_calls`. Gemma and Inkling do not send OpenAI-specific or generic reasoning options.
 
-For Z.ai, set `providerOptions.zai.reasoningEffort` to `'high'` to see GLM-5's reasoning. Both GLMs accept `'low'`, `'medium'`, and `'high'`; `'none'` works only on GLM-5, and `'xhigh'` and `'max'` only on GLM-5.3. The adapter omits unsupported values so Foundry uses the model's default. GLM-5.3 needs enough `maxOutputTokens` for both reasoning and the visible answer; the live probes use 8,192.
+For Z.ai, set `providerOptions.zai.reasoningEffort` to `'high'` to see GLM-5's reasoning. All three GLMs accept `'low'`, `'medium'`, and `'high'`; `'none'` works only on GLM-5, and `'xhigh'` and `'max'` only on GLM-5.3 and GLM-5.4. The adapter omits unsupported values so Foundry uses the model's default. GLM-5.3 needs enough `maxOutputTokens` for both reasoning and the visible answer; the live probes use 8,192.
 
 Only OpenAI exposes `embeddingModel()`, `embedding()`, and `decisionModel()`. Embedding strings pass through without language-model RID routing; decision aliases resolve to RIDs like language models. Realtime audio uses the separate SDK 7-only `realtime` subpath. Standalone speech/transcription, image generation, video, and reranking are not exposed.
 
@@ -274,7 +288,7 @@ From the repository root, after `infisical login`. The script runs under `infisi
 pnpm run test:live                              # default models
 pnpm run test:live -- realtime                  # one file: language, realtime, or decisions
 LIVE_MODELS=xai pnpm run test:live              # every catalog model of a provider
-LIVE_MODELS=gpt-5-nano,claude-opus-5.5 pnpm run test:live
+LIVE_MODELS=gpt-6.3-astra,claude-opus-5.5 pnpm run test:live
 LIVE_MODELS=all pnpm run test:live              # catalog sweep
 pnpm run test:live -- -t 'openai:gpt-6-luna: JSON \+ tools$'
 ```

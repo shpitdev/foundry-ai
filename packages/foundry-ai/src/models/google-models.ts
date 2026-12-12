@@ -9,7 +9,7 @@ const GOOGLE_MODEL_DEFINITIONS = {
     lifecycle: 'ga',
     inputTypes: ['GEMINI_CHAT', 'GENERIC_VISION_COMPLETION'],
     trainingCutoffDate: '2026-03-01T00:00:00Z',
-    performance: { cost: 'MEDIUM', modelClass: 'REASONING', speed: 'MEDIUM' },
+    performance: { cost: 'HIGH', modelClass: 'REASONING', speed: 'MEDIUM' },
     externalUrl:
       'https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-argon',
   },
@@ -20,7 +20,7 @@ const GOOGLE_MODEL_DEFINITIONS = {
     lifecycle: 'ga',
     inputTypes: ['GEMINI_CHAT', 'GENERIC_VISION_COMPLETION'],
     trainingCutoffDate: '2026-03-01T00:00:00Z',
-    performance: { cost: 'MEDIUM', modelClass: 'REASONING', speed: 'MEDIUM' },
+    performance: { cost: 'HIGH', modelClass: 'REASONING', speed: 'MEDIUM' },
     externalUrl:
       'https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-carbon',
   },
@@ -69,7 +69,7 @@ const GOOGLE_MODEL_DEFINITIONS = {
       'GENERIC_VISION_COMPLETION',
     ],
     trainingCutoffDate: '2025-01-01T00:00:00Z',
-    performance: { cost: 'MEDIUM', modelClass: 'LIGHTWEIGHT', speed: 'HIGH' },
+    performance: { cost: 'LOW', modelClass: 'LIGHTWEIGHT', speed: 'HIGH' },
     externalUrl: 'https://cloud.google.com/vertex-ai/generative-ai/docs/models/gemini/3-flash',
   },
   'gemini-3.1-pro': {
@@ -84,11 +84,7 @@ const GOOGLE_MODEL_DEFINITIONS = {
       'GENERIC_VISION_COMPLETION',
     ],
     trainingCutoffDate: '2025-01-01T00:00:00Z',
-    performance: {
-      cost: 'MEDIUM',
-      modelClass: 'REASONING',
-      speed: 'MEDIUM',
-    },
+    performance: { cost: 'HIGH', modelClass: 'REASONING', speed: 'MEDIUM' },
     externalUrl: 'https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini/3-1-pro',
   },
   'gemini-3.1-flash-lite': {
@@ -138,7 +134,7 @@ const GOOGLE_MODEL_DEFINITIONS = {
       'GENERIC_VISION_COMPLETION',
     ],
     trainingCutoffDate: '2026-01-01T00:00:00Z',
-    performance: { cost: 'MEDIUM', modelClass: 'LIGHTWEIGHT', speed: 'HIGH' },
+    performance: { cost: 'LOW', modelClass: 'LIGHTWEIGHT', speed: 'HIGH' },
     externalUrl:
       'https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-5-flash-lite',
   },

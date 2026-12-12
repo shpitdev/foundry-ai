@@ -30,6 +30,12 @@ export {
   type KnownGemmaModelId,
 } from './models/gemma-models.js';
 export {
+  INKLING_MODEL_IDS,
+  INKLING_MODELS,
+  type InklingModelId,
+  type KnownInklingModelId,
+} from './models/inkling-models.js';
+export {
   GOOGLE_MODEL_IDS,
   GOOGLE_MODELS,
   type GoogleModelId,

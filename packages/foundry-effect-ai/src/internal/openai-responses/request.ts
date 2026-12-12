@@ -136,7 +136,9 @@ const encodePrompt = Effect.fnUntraced(function* (prompt: Prompt.Prompt, dialect
             const encrypted = option(dialect, part.options, 'encryptedContent');
             const item = reasoning.get(itemId);
             const summary =
-              part.text === '' ? [] : [{ type: 'summary_text' as const, text: part.text }];
+              !dialect.encryptedReasoning || part.text === ''
+                ? []
+                : [{ type: 'summary_text' as const, text: part.text }];
             if (item === undefined) {
               const created: Extract<Wire.InputItem, { type: 'reasoning' }> = {
                 type: 'reasoning',

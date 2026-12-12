@@ -1,6 +1,21 @@
 # Models and live test status
 
-**Catalog as of December 5, 2026 (UTC):** 75 entries — 68 language aliases, three OpenAI embeddings and four realtime models.
+**December 12, 2026 catalog:** 73 entries: 66 language aliases, three embeddings and four realtime models.
+
+Foundry marked eight aliases for retirement. Replace `gpt-4.1`, `gpt-4.1-mini`, `gpt-4.1-nano`, `gpt-5`, `gpt-5-nano`, `gpt-5-codex`, `claude-opus-4.5` and `claude-sonnet-4.5` before upgrading. They are no longer in the catalog.
+
+### December 12 additions
+
+All six models passed live text, streaming and tool calls on the routes below. Foundry also lists Llama 4 Scout and Maverick, but both returned 404 on Chat Completions and Responses.
+
+| Alias                                          | Route                   | Live limits                                                                                                            |
+| ---------------------------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `gpt-6.3-astra`                                | OpenAI Responses        | Chat Completions rejected tools even with reasoning disabled. The reasoning probes failed on both routes.              |
+| `inkling-2-mini`, `inkling-2-small`            | OpenAI Responses        | Images worked. Combined JSON and tools failed. Small gave inconsistent standalone JSON results.                        |
+| `glm-5.4`                                      | OpenAI Chat Completions | Images rejected. High effort reported reasoning tokens but no separate reasoning text. Combined JSON and tools failed. |
+| `nemotron-3-nano-30b`, `nemotron-3-super-120b` | OpenAI Chat Completions | Images rejected. Combined JSON and tools failed.                                                                       |
+
+### December 5 results (historical catalog)
 
 **Sweep of December 5, 2026 (UTC):** `effect` 4.2.0, every model in the package's lists (68 language aliases, three embeddings and four realtime models) through `LIVE_MODELS=all pnpm run test:live:effect`: 789 cases, run serially, with an isolated rerun of every result that changed since November. **680 of 789 cases pass.** Of the 109 failures, 70 are routes or inputs Foundry refused and 39 are model behavior that matches November's results or failed the same way on rerun; none is an adapter bug.
 
@@ -269,7 +284,7 @@ These tests are manual and excluded from CI. The default live run covers `gpt-re
 - **Gemini.** Foundry rejects lower-case `thinkingLevel` values (HTTP 422). Streams have no terminal event, so the finish comes from `finishReason`, and a stream cut before it fails with `InvalidResponseError`. With tools, structured output is a synthetic `json` function the model is forced to call.
 - **Chat Completions.** OpenAI GPT models take `max_completion_tokens`, not `max_tokens`; streams end without `[DONE]`; OpenAI models return no reasoning text, only reasoning token counts. GPT-6 Luna, GPT-6 Sol and GPT-6.1 Terra accept tools only with `reasoning_effort: 'none'`, which the adapter sends with tools unless `config` sets an effort.
 - **Open-weight Chat models.** DeepSeek and Qwen put reasoning in `<reasoning>…</reasoning>` spans inside `content` when `reasoning_effort` is `'high'`, usually one span per stream delta, and a tag can split across deltas; the adapter parses the spans into reasoning parts. Nemotron 3 Ultra ignores `reasoning_effort`. Kimi K3.1 and K3 reason by default into `reasoning_content`; `'none'` turns it off. Foundry rejects `reasoning_content` on a replayed assistant message, `thinking`, `chat_template_kwargs` and `parallel_tool_calls` (HTTP 400), so none is sent. Image input fails for the three Bedrock makers with 404 `LanguageModelNotAvailable`. Streams end without `[DONE]` after a usage chunk with `choices: []`.
-- **Z.ai GLM.** Both GLMs accept `max_tokens` or `max_completion_tokens` on the wire. For `glm-5`, high effort enables `<reasoning>` spans and `'none'` is accepted. `glm-5.3` does not expose reasoning text and rejects `'none'`; the adapter omits it. Both reject `reasoning` and `reasoning_content` on replay and `parallel_tool_calls` on the request.
+- **Z.ai GLM.** GLM-5 and GLM-5.3 accept `max_tokens` or `max_completion_tokens` on the wire. For `glm-5`, high effort enables `<reasoning>` spans and `'none'` is accepted. `glm-5.3` does not expose reasoning text and rejects `'none'`; the adapter omits it. Both reject `reasoning` and `reasoning_content` on replay and `parallel_tool_calls` on the request.
 - **Gemma.** Served only on the OpenAI Responses route, with `store: false`. No reasoning setting produced reasoning items or tokens, so the adapter sends none.
 - **Decisions.** Foundry rejects image URLs, so URL images fail with `InvalidUserInputError` before sending; base64 and data URLs work. A refusal without a decision name refuses every decision it left unanswered.
 - **Embeddings.** Foundry rejects `dimensions` for `text-embedding-ada-002`, even at its native size, so a catalog model's native size is never sent.
@@ -300,7 +315,7 @@ LIVE_MODELS=all pnpm run test:live:effect                   # catalog sweep
 FOUNDRY_RECORD=1 pnpm run test:live:effect                  # re-record the default fixtures
 ```
 
-The defaults are the models in each row of `test/matrix.ts`: `gpt-6-luna` for the OpenAI modules and decisions, `claude-haiku-4.5` plus `claude-sonnet-5.5` for native JSON, `gemini-3.1-flash-lite`, `grok-4-6`, `deepseek-v3.2`, `nemotron-3-ultra-550b`, `qwen3-32b`, `kimi-k3.1-pro-highspeed`, `glm-5`, `gemma-4-31b`, all three embeddings, `gpt-realtime-2.1`, and one bad-token and one unknown-model request per vendor route and for realtime. `LIVE_MODELS` takes a comma list of `all`, provider names (`openai`, `anthropic`, `google`, `xai`, `deepseek`, `nvidia`, `qwen`, `moonshot`, `zai`, `gemma`) or catalog model IDs; an unknown token fails the run. A sweep never records fixtures.
+The defaults are the models in each row of `test/matrix.ts`: `gpt-6-luna` for the OpenAI modules and decisions, `claude-haiku-4.5` plus `claude-sonnet-5.5` for native JSON, `gemini-3.1-flash-lite`, `grok-4-6`, `deepseek-v3.2`, `nemotron-3-ultra-550b`, `qwen3-32b`, `kimi-k3.1-pro-highspeed`, `glm-5`, `gemma-4-31b`, `inkling-2-mini`, all three embeddings, `gpt-realtime-2.1`, and one bad-token and one unknown-model request per vendor route and for realtime. `LIVE_MODELS` takes a comma list of `all`, provider names (`openai`, `anthropic`, `google`, `xai`, `deepseek`, `nvidia`, `qwen`, `moonshot`, `zai`, `gemma`, `inkling`) or catalog model IDs; an unknown token fails the run. A sweep never records fixtures.
 
 Test names are `<Module> live (<model>) > <cell>`. To run one cell, call Vitest directly so the pattern reaches it unchanged, and match the `>` separator:
 

@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { MODEL_CATALOG, resolveModelRid } from '../index.js';
 import { createFoundryDeepSeek } from '../providers/deepseek.js';
 import { createFoundryGemma } from '../providers/gemma.js';
+import { createFoundryInkling } from '../providers/inkling.js';
 import { createFoundryMoonshot } from '../providers/moonshot.js';
 import { createFoundryNvidia } from '../providers/nvidia.js';
 import { createFoundryQwen } from '../providers/qwen.js';
@@ -24,6 +25,7 @@ const makers = [
   ['moonshot', createFoundryMoonshot, 'deepseek-v3.2', 'chat/completions', simpleChatOutput],
   ['zai', createFoundryZai, 'deepseek-v3.2', 'chat/completions', simpleChatOutput],
   ['gemma', createFoundryGemma, 'deepseek-v3.2', 'responses', responsesOutput],
+  ['inkling', createFoundryInkling, 'deepseek-v3.2', 'responses', responsesOutput],
 ] as const;
 
 afterEach(() => vi.unstubAllGlobals());
@@ -127,27 +129,33 @@ describe('open-weight provider routing', () => {
     },
   );
 
-  it('sends Gemma Responses without storing, reasoning or parallel tool controls', async () => {
-    const requests = stubFetch(responsesOutput);
-    await generateText({
-      model: createFoundryGemma(config).responses('gemma-4-31b'),
-      prompt: 'OK',
-      maxOutputTokens: 20,
-      reasoning: 'high',
-      providerOptions: {
-        openai: {
-          store: true,
-          reasoningEffort: 'high',
-          reasoningSummary: 'auto',
-          parallelToolCalls: true,
+  it.each([
+    ['Gemma', createFoundryGemma(config).responses('gemma-4-31b')],
+    ['Inkling', createFoundryInkling(config).responses('inkling-2-mini')],
+  ] as const)(
+    'sends %s Responses without storing, reasoning or parallel tool controls',
+    async (_, model) => {
+      const requests = stubFetch(responsesOutput);
+      await generateText({
+        model,
+        prompt: 'OK',
+        maxOutputTokens: 20,
+        reasoning: 'high',
+        providerOptions: {
+          openai: {
+            store: true,
+            reasoningEffort: 'high',
+            reasoningSummary: 'auto',
+            parallelToolCalls: true,
+          },
         },
-      },
-    });
-    expect(requests[0]?.body).toMatchObject({ store: false, max_output_tokens: 20 });
-    expect(requests[0]?.body).not.toHaveProperty('reasoning');
-    expect(requests[0]?.body).not.toHaveProperty('include');
-    expect(requests[0]?.body).not.toHaveProperty('parallel_tool_calls');
-  });
+      });
+      expect(requests[0]?.body).toMatchObject({ store: false, max_output_tokens: 20 });
+      expect(requests[0]?.body).not.toHaveProperty('reasoning');
+      expect(requests[0]?.body).not.toHaveProperty('include');
+      expect(requests[0]?.body).not.toHaveProperty('parallel_tool_calls');
+    },
+  );
 });
 
 it('extracts tagged reasoning before parsing structured output', async () => {
@@ -254,6 +262,9 @@ it.each([
   ['glm-5.3', 'none', undefined],
   [resolveModelRid('glm-5.3'), 'xhigh', 'xhigh'],
   ['glm-5.3', 'max', 'max'],
+  ['glm-5.4', 'none', undefined],
+  [resolveModelRid('glm-5.4'), 'xhigh', 'xhigh'],
+  ['glm-5.4', 'max', 'max'],
 ] as const)('Z.ai only sends supported effort: %s with %s', async (id, effort, sent) => {
   const requests = stubFetch(simpleChatOutput);
   await generateText({

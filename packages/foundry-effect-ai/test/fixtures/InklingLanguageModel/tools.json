@@ -1,0 +1,115 @@
+[
+  {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\"id\":\"redacted-id-1\",\"created_at\":1797107602,\"incomplete_details\":null,\"instructions\":null,\"metadata\":null,\"model\":\"INKLING_2_MINI\",\"object\":\"response\",\"output\":[{\"id\":\"redacted-id-2\",\"summary\":[],\"type\":\"reasoning\",\"content\":[{\"text\":\"redacted\",\"type\":\"reasoning_text\"}],\"encrypted_content\":null,\"status\":null},{\"arguments\":\"{\\\"city\\\":\\\"Paris\\\"}\",\"call_id\":\"redacted-id-3\",\"name\":\"GetWeather\",\"type\":\"function_call\",\"id\":\"redacted-id-4\",\"async\":null,\"caller\":null,\"namespace\":null,\"status\":\"completed\"}],\"parallel_tool_calls\":true,\"temperature\":1.0,\"tool_choice\":\"auto\",\"tools\":[{\"name\":\"GetWeather\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"city\":{\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"},\"strict\":true,\"type\":\"function\",\"allowed_callers\":null,\"async\":null,\"defer_loading\":null,\"description\":\"Get the current weather in a city\",\"output_schema\":null}],\"top_p\":1.0,\"background\":false,\"max_output_tokens\":8192,\"max_tool_calls\":null,\"previous_response_id\":null,\"prompt\":null,\"prompt_cache_key\":null,\"prompt_cache_options\":null,\"prompt_cache_retention\":null,\"reasoning\":null,\"safety_identifier\":null,\"service_tier\":\"auto\",\"status\":\"completed\",\"text\":null,\"top_logprobs\":null,\"truncation\":\"disabled\",\"usage\":{\"input_tokens\":145,\"input_tokens_details\":{\"cache_write_tokens\":128,\"cached_tokens\":0,\"cached_tokens_per_turn\":[],\"input_tokens_per_turn\":[]},\"output_tokens\":256,\"output_tokens_details\":{\"reasoning_tokens\":223,\"tool_output_tokens\":0,\"output_tokens_per_turn\":[],\"tool_output_tokens_per_turn\":[]},\"total_tokens\":401},\"user\":null,\"output_messages\":null,\"input_messages\":null,\"ec_transfer_params\":null,\"kv_transfer_params\":null,\"frequency_penalty\":0.0,\"presence_penalty\":0.0}",
+    "request": {
+      "path": "/openai/v1/responses",
+      "body": {
+        "model": "ri.language-model-service..language-model.inkling-2-mini",
+        "input": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_text",
+                "text": "Before calling any tool, work out which European capital hosted the Summer Olympics in 1900 and 1924. Then call the GetWeather tool for it and answer in one sentence."
+              }
+            ]
+          }
+        ],
+        "store": false,
+        "tools": [
+          {
+            "type": "function",
+            "name": "GetWeather",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ],
+              "additionalProperties": false
+            },
+            "strict": true,
+            "description": "Get the current weather in a city"
+          }
+        ],
+        "tool_choice": "auto"
+      },
+      "headers": {
+        "accept": "application/json",
+        "content-type": "application/json"
+      }
+    }
+  },
+  {
+    "status": 200,
+    "contentType": "application/json",
+    "body": "{\"id\":\"redacted-id-5\",\"created_at\":1797107603,\"incomplete_details\":null,\"instructions\":null,\"metadata\":null,\"model\":\"INKLING_2_MINI\",\"object\":\"response\",\"output\":[{\"id\":\"redacted-id-6\",\"summary\":[],\"type\":\"reasoning\",\"content\":[{\"text\":\"redacted\",\"type\":\"reasoning_text\"}],\"encrypted_content\":null,\"status\":null},{\"id\":\"redacted-id-7\",\"content\":[{\"annotations\":[],\"text\":\"Paris—hosting both the 1900 and 1924 Summer Olympics—is currently 21°C and sunny.\",\"type\":\"output_text\",\"logprobs\":null}],\"role\":\"assistant\",\"status\":\"completed\",\"type\":\"message\",\"phase\":null}],\"parallel_tool_calls\":true,\"temperature\":1.0,\"tool_choice\":\"auto\",\"tools\":[{\"name\":\"GetWeather\",\"parameters\":{\"additionalProperties\":false,\"properties\":{\"city\":{\"type\":\"string\"}},\"required\":[\"city\"],\"type\":\"object\"},\"strict\":true,\"type\":\"function\",\"allowed_callers\":null,\"async\":null,\"defer_loading\":null,\"description\":\"Get the current weather in a city\",\"output_schema\":null}],\"top_p\":1.0,\"background\":false,\"max_output_tokens\":8192,\"max_tool_calls\":null,\"previous_response_id\":null,\"prompt\":null,\"prompt_cache_key\":null,\"prompt_cache_options\":null,\"prompt_cache_retention\":null,\"reasoning\":null,\"safety_identifier\":null,\"service_tier\":\"auto\",\"status\":\"completed\",\"text\":null,\"top_logprobs\":null,\"truncation\":\"disabled\",\"usage\":{\"input_tokens\":197,\"input_tokens_details\":{\"cache_write_tokens\":192,\"cached_tokens\":0,\"cached_tokens_per_turn\":[],\"input_tokens_per_turn\":[]},\"output_tokens\":396,\"output_tokens_details\":{\"reasoning_tokens\":362,\"tool_output_tokens\":0,\"output_tokens_per_turn\":[],\"tool_output_tokens_per_turn\":[]},\"total_tokens\":593},\"user\":null,\"output_messages\":null,\"input_messages\":null,\"ec_transfer_params\":null,\"kv_transfer_params\":null,\"frequency_penalty\":0.0,\"presence_penalty\":0.0}",
+    "request": {
+      "path": "/openai/v1/responses",
+      "body": {
+        "model": "ri.language-model-service..language-model.inkling-2-mini",
+        "input": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_text",
+                "text": "Before calling any tool, work out which European capital hosted the Summer Olympics in 1900 and 1924. Then call the GetWeather tool for it and answer in one sentence."
+              }
+            ]
+          },
+          {
+            "type": "reasoning",
+            "id": "redacted-id-2",
+            "summary": []
+          },
+          {
+            "type": "function_call",
+            "call_id": "redacted-id-3",
+            "name": "GetWeather",
+            "arguments": "{\"city\":\"Paris\"}",
+            "id": "redacted-id-4"
+          },
+          {
+            "type": "function_call_output",
+            "call_id": "redacted-id-3",
+            "output": "{\"temperatureC\":21,\"conditions\":\"sunny\"}"
+          }
+        ],
+        "store": false,
+        "tools": [
+          {
+            "type": "function",
+            "name": "GetWeather",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ],
+              "additionalProperties": false
+            },
+            "strict": true,
+            "description": "Get the current weather in a city"
+          }
+        ],
+        "tool_choice": "auto"
+      },
+      "headers": {
+        "accept": "application/json",
+        "content-type": "application/json"
+      }
+    }
+  }
+]

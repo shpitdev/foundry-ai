@@ -118,6 +118,11 @@ export const MessageItem = Schema.Struct({
 export const ReasoningItem = Schema.Struct({
   type: Schema.Literal('reasoning'),
   id: Schema.String,
+  content: Schema.optional(
+    Schema.NullOr(
+      Schema.Array(Schema.Struct({ type: Schema.Literal('reasoning_text'), text: Schema.String })),
+    ),
+  ),
   summary: Schema.Array(Schema.Struct({ text: Schema.String })),
   encrypted_content: Schema.optional(Schema.NullOr(Schema.String)),
 });
@@ -183,6 +188,12 @@ export const Event = Schema.Union([
     delta: Schema.String,
   }),
   Schema.Struct({
+    type: Schema.Literal('response.reasoning_text.delta'),
+    item_id: Schema.String,
+    content_index: Schema.Finite,
+    delta: Schema.String,
+  }),
+  Schema.Struct({
     type: Schema.Literal('response.function_call_arguments.delta'),
     output_index: Schema.Finite,
     delta: Schema.String,
@@ -214,6 +225,7 @@ export const eventTypes: ReadonlySet<string> = new Set([
   'response.output_item.added',
   'response.output_item.done',
   'response.output_text.delta',
+  'response.reasoning_text.delta',
   'response.reasoning_summary_text.delta',
   'response.function_call_arguments.delta',
   'response.completed',
