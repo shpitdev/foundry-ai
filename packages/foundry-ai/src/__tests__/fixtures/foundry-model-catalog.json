@@ -19,7 +19,7 @@
     "lifecycle": "ga",
     "trainingCutoffDate": "2025-07-01T00:00:00Z",
     "performance": {
-      "cost": "LOW",
+      "cost": "MEDIUM",
       "modelClass": "LIGHTWEIGHT",
       "speed": "HIGH"
     },
@@ -29,7 +29,7 @@
     "rid": "ri.language-model-service..language-model.anthropic-claude-4-5-opus",
     "modelIdentifier": "ANTHROPIC_CLAUDE_45_OPUS",
     "displayName": "Claude Opus 4.5",
-    "lifecycle": "ga",
+    "lifecycle": "sunset",
     "trainingCutoffDate": "2025-08-01T00:00:00Z",
     "performance": {
       "cost": "HIGH",
@@ -42,10 +42,10 @@
     "rid": "ri.language-model-service..language-model.anthropic-claude-4-5-sonnet",
     "modelIdentifier": "ANTHROPIC_CLAUDE_45_SONNET",
     "displayName": "Claude Sonnet 4.5",
-    "lifecycle": "ga",
+    "lifecycle": "sunset",
     "trainingCutoffDate": "2025-07-01T00:00:00Z",
     "performance": {
-      "cost": "MEDIUM",
+      "cost": "HIGH",
       "modelClass": "HEAVYWEIGHT",
       "speed": "MEDIUM"
     },
@@ -136,7 +136,7 @@
     "lifecycle": "ga",
     "trainingCutoffDate": "2026-06-01T00:00:00Z",
     "performance": {
-      "cost": "MEDIUM",
+      "cost": "HIGH",
       "modelClass": "HEAVYWEIGHT",
       "speed": "MEDIUM"
     },
@@ -162,7 +162,7 @@
     "lifecycle": "ga",
     "trainingCutoffDate": "2026-01-01T00:00:00Z",
     "performance": {
-      "cost": "MEDIUM",
+      "cost": "HIGH",
       "modelClass": "HEAVYWEIGHT",
       "speed": "MEDIUM"
     },
@@ -201,7 +201,7 @@
     "lifecycle": "ga",
     "trainingCutoffDate": "2025-01-01T00:00:00Z",
     "performance": {
-      "cost": "MEDIUM",
+      "cost": "HIGH",
       "modelClass": "REASONING",
       "speed": "MEDIUM"
     },
@@ -227,7 +227,7 @@
     "lifecycle": "ga",
     "trainingCutoffDate": "2026-01-01T00:00:00Z",
     "performance": {
-      "cost": "MEDIUM",
+      "cost": "LOW",
       "modelClass": "LIGHTWEIGHT",
       "speed": "HIGH"
     },
@@ -265,7 +265,7 @@
     "lifecycle": "ga",
     "trainingCutoffDate": "2025-01-01T00:00:00Z",
     "performance": {
-      "cost": "MEDIUM",
+      "cost": "LOW",
       "modelClass": "LIGHTWEIGHT",
       "speed": "HIGH"
     },
@@ -278,7 +278,7 @@
     "lifecycle": "ga",
     "trainingCutoffDate": "2026-03-01T00:00:00Z",
     "performance": {
-      "cost": "MEDIUM",
+      "cost": "HIGH",
       "modelClass": "REASONING",
       "speed": "MEDIUM"
     },
@@ -291,7 +291,7 @@
     "lifecycle": "ga",
     "trainingCutoffDate": "2026-03-01T00:00:00Z",
     "performance": {
-      "cost": "MEDIUM",
+      "cost": "HIGH",
       "modelClass": "REASONING",
       "speed": "MEDIUM"
     },
@@ -365,7 +365,7 @@
     "rid": "ri.language-model-service..language-model.gpt-4-1",
     "modelIdentifier": "GPT_4_1",
     "displayName": "GPT-4.1",
-    "lifecycle": "ga",
+    "lifecycle": "sunset",
     "trainingCutoffDate": "2024-05-31T00:00:00Z",
     "performance": {
       "cost": "MEDIUM",
@@ -378,7 +378,7 @@
     "rid": "ri.language-model-service..language-model.gpt-4-1-mini",
     "modelIdentifier": "GPT_4_1_MINI",
     "displayName": "GPT-4.1 mini",
-    "lifecycle": "ga",
+    "lifecycle": "sunset",
     "trainingCutoffDate": "2024-05-31T00:00:00Z",
     "performance": {
       "cost": "LOW",
@@ -391,7 +391,7 @@
     "rid": "ri.language-model-service..language-model.gpt-4-1-nano",
     "modelIdentifier": "GPT_4_1_NANO",
     "displayName": "GPT-4.1 nano",
-    "lifecycle": "ga",
+    "lifecycle": "sunset",
     "trainingCutoffDate": "2024-05-31T00:00:00Z",
     "performance": {
       "cost": "LOW",
@@ -407,7 +407,7 @@
     "lifecycle": "sunset",
     "trainingCutoffDate": "2023-10-01T00:00:00Z",
     "performance": {
-      "cost": "MEDIUM",
+      "cost": "HIGH",
       "modelClass": "HEAVYWEIGHT",
       "speed": "HIGH"
     },
@@ -417,10 +417,10 @@
     "rid": "ri.language-model-service..language-model.gpt-5",
     "modelIdentifier": "GPT_5",
     "displayName": "GPT-5",
-    "lifecycle": "ga",
+    "lifecycle": "sunset",
     "trainingCutoffDate": "2024-09-30T00:00:00Z",
     "performance": {
-      "cost": "MEDIUM",
+      "cost": "HIGH",
       "modelClass": "HEAVYWEIGHT",
       "speed": "MEDIUM"
     },
@@ -433,7 +433,7 @@
     "lifecycle": "ga",
     "trainingCutoffDate": "2024-09-30T00:00:00Z",
     "performance": {
-      "cost": "MEDIUM",
+      "cost": "HIGH",
       "modelClass": "HEAVYWEIGHT",
       "speed": "MEDIUM"
     },
@@ -446,7 +446,7 @@
     "lifecycle": "ga",
     "trainingCutoffDate": "2024-09-30T00:00:00Z",
     "performance": {
-      "cost": "MEDIUM",
+      "cost": "HIGH",
       "modelClass": "REASONING",
       "speed": "MEDIUM"
     },
@@ -472,7 +472,7 @@
     "lifecycle": "ga",
     "trainingCutoffDate": "2025-08-31T00:00:00Z",
     "performance": {
-      "cost": "MEDIUM",
+      "cost": "HIGH",
       "modelClass": "HEAVYWEIGHT",
       "speed": "MEDIUM"
     },
@@ -485,7 +485,7 @@
     "lifecycle": "ga",
     "trainingCutoffDate": "2025-08-31T00:00:00Z",
     "performance": {
-      "cost": "MEDIUM",
+      "cost": "HIGH",
       "modelClass": "REASONING",
       "speed": "MEDIUM"
     },
@@ -511,7 +511,7 @@
     "lifecycle": "ga",
     "trainingCutoffDate": "2025-08-31T00:00:00Z",
     "performance": {
-      "cost": "MEDIUM",
+      "cost": "LOW",
       "modelClass": "LIGHTWEIGHT",
       "speed": "HIGH"
     },
@@ -576,7 +576,7 @@
     "lifecycle": "ga",
     "trainingCutoffDate": "2026-02-16T00:00:00Z",
     "performance": {
-      "cost": "MEDIUM",
+      "cost": "HIGH",
       "modelClass": "REASONING",
       "speed": "MEDIUM"
     },
@@ -586,10 +586,10 @@
     "rid": "ri.language-model-service..language-model.gpt-5-codex",
     "modelIdentifier": "GPT_5_CODEX",
     "displayName": "GPT-5 Codex",
-    "lifecycle": "ga",
+    "lifecycle": "sunset",
     "trainingCutoffDate": "2024-09-29T00:00:00Z",
     "performance": {
-      "cost": "MEDIUM",
+      "cost": "HIGH",
       "modelClass": "REASONING",
       "speed": "MEDIUM"
     },
@@ -612,7 +612,7 @@
     "rid": "ri.language-model-service..language-model.gpt-5-nano",
     "modelIdentifier": "GPT_5_NANO",
     "displayName": "GPT-5 nano",
-    "lifecycle": "ga",
+    "lifecycle": "sunset",
     "trainingCutoffDate": "2024-05-30T00:00:00Z",
     "performance": {
       "cost": "LOW",
@@ -627,7 +627,7 @@
     "displayName": "GPT-6.1 Sol",
     "lifecycle": "ga",
     "performance": {
-      "cost": "MEDIUM",
+      "cost": "HIGH",
       "modelClass": "REASONING",
       "speed": "MEDIUM"
     },
@@ -665,7 +665,7 @@
     "lifecycle": "ga",
     "trainingCutoffDate": "2026-06-01T00:00:00Z",
     "performance": {
-      "cost": "MEDIUM",
+      "cost": "HIGH",
       "modelClass": "REASONING"
     },
     "externalUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-sol"
@@ -703,7 +703,7 @@
     "lifecycle": "ga",
     "trainingCutoffDate": "2026-04-20T00:00:00Z",
     "performance": {
-      "cost": "MEDIUM",
+      "cost": "HIGH",
       "modelClass": "REASONING",
       "speed": "MEDIUM"
     },
@@ -716,7 +716,7 @@
     "lifecycle": "ga",
     "trainingCutoffDate": "2025-12-01T00:00:00Z",
     "performance": {
-      "cost": "MEDIUM",
+      "cost": "LOW",
       "modelClass": "REASONING"
     },
     "externalUrl": "https://docs.x.ai/developers/models/grok-4.3"
@@ -763,7 +763,7 @@
     "lifecycle": "ga",
     "trainingCutoffDate": "2026-01-01T00:00:00Z",
     "performance": {
-      "cost": "MEDIUM",
+      "cost": "LOW",
       "modelClass": "LIGHTWEIGHT"
     }
   },
@@ -774,7 +774,7 @@
     "lifecycle": "ga",
     "trainingCutoffDate": "2026-01-01T00:00:00Z",
     "performance": {
-      "cost": "MEDIUM",
+      "cost": "LOW",
       "modelClass": "REASONING"
     }
   },
@@ -847,6 +847,7 @@
     "displayName": "Whisper Large V3",
     "lifecycle": "ga",
     "performance": {
+      "cost": "LOW",
       "modelClass": "SPECIALIZED_AUDIO"
     },
     "externalUrl": "https://huggingface.co/openai/whisper-large-v3"
@@ -858,6 +859,7 @@
     "lifecycle": "experimental",
     "trainingCutoffDate": "2024-06-01T00:00:00Z",
     "performance": {
+      "cost": "LOW",
       "modelClass": "SPECIALIZED_AUDIO"
     },
     "externalUrl": "https://platform.openai.com/docs/models/gpt-4o-mini-transcribe"
@@ -869,6 +871,7 @@
     "lifecycle": "experimental",
     "trainingCutoffDate": "2024-06-01T00:00:00Z",
     "performance": {
+      "cost": "LOW",
       "modelClass": "SPECIALIZED_AUDIO"
     },
     "externalUrl": "https://platform.openai.com/docs/models/gpt-4o-transcribe"
@@ -880,6 +883,7 @@
     "lifecycle": "experimental",
     "trainingCutoffDate": "2024-06-01T00:00:00Z",
     "performance": {
+      "cost": "LOW",
       "modelClass": "SPECIALIZED_AUDIO"
     },
     "externalUrl": "https://platform.openai.com/docs/models/gpt-4o-transcribe-diarize"
@@ -890,6 +894,7 @@
     "displayName": "Whisper 1",
     "lifecycle": "ga",
     "performance": {
+      "cost": "LOW",
       "modelClass": "SPECIALIZED_AUDIO"
     },
     "externalUrl": "https://platform.openai.com/docs/models/whisper-1"
@@ -966,7 +971,7 @@
     "lifecycle": "ga",
     "trainingCutoffDate": "2025-03-01T00:00:00Z",
     "performance": {
-      "cost": "MEDIUM",
+      "cost": "LOW",
       "modelClass": "REASONING",
       "speed": "MEDIUM"
     },
@@ -1044,7 +1049,7 @@
     "displayName": "Kimi K2.5",
     "lifecycle": "ga",
     "performance": {
-      "cost": "MEDIUM",
+      "cost": "LOW",
       "modelClass": "REASONING",
       "speed": "MEDIUM"
     },
@@ -1057,7 +1062,7 @@
     "displayName": "Z.ai GLM-5",
     "lifecycle": "ga",
     "performance": {
-      "cost": "MEDIUM",
+      "cost": "LOW",
       "modelClass": "REASONING",
       "speed": "MEDIUM"
     },
@@ -1146,8 +1151,115 @@
     "displayName": "GPT Realtime Whisper",
     "lifecycle": "experimental",
     "performance": {
+      "cost": "LOW",
       "modelClass": "SPECIALIZED_AUDIO"
     },
     "externalUrl": "https://developers.openai.com/api/docs/models/gpt-realtime-whisper"
+  },
+  {
+    "rid": "ri.language-model-service..language-model.llama-4-maverick-17b-128e-instruct",
+    "modelIdentifier": "LLAMA_4_MAVERICK_17B_128E_INSTRUCT",
+    "displayName": "Llama 4 Maverick 17b 128E Instruct",
+    "lifecycle": "ga",
+    "trainingCutoffDate": "2024-08-31T00:00:00Z",
+    "performance": {
+      "cost": "LOW",
+      "modelClass": "LIGHTWEIGHT",
+      "speed": "LOW"
+    },
+    "externalUrl": "https://www.llama.com/docs/model-cards-and-prompt-formats/llama4/",
+    "modelCreator": "META"
+  },
+  {
+    "rid": "ri.language-model-service..language-model.llama-4-scout-17b-16e-instruct",
+    "modelIdentifier": "LLAMA_4_SCOUT_17B_16E_INSTRUCT",
+    "displayName": "Llama 4 Scout 17b 16E Instruct",
+    "lifecycle": "ga",
+    "trainingCutoffDate": "2024-08-31T00:00:00Z",
+    "performance": {
+      "cost": "LOW",
+      "modelClass": "LIGHTWEIGHT",
+      "speed": "HIGH"
+    },
+    "externalUrl": "https://www.llama.com/docs/model-cards-and-prompt-formats/llama4/",
+    "modelCreator": "META"
+  },
+  {
+    "rid": "ri.language-model-service..language-model.nemotron-3-nano-30b",
+    "modelIdentifier": "NEMOTRON_3_NANO_30B",
+    "displayName": "NVIDIA Nemotron 3 Nano 30B",
+    "lifecycle": "ga",
+    "performance": {
+      "cost": "LOW",
+      "modelClass": "REASONING",
+      "speed": "MEDIUM"
+    },
+    "externalUrl": "https://build.nvidia.com/nvidia/nemotron-3-nano-30b-a3b/modelcard",
+    "modelCreator": "NVIDIA"
+  },
+  {
+    "rid": "ri.language-model-service..language-model.nemotron-3-super-120b",
+    "modelIdentifier": "NEMOTRON_3_SUPER_120B",
+    "displayName": "NVIDIA Nemotron 3 Super 120B",
+    "lifecycle": "ga",
+    "trainingCutoffDate": "2025-06-01T00:00:00Z",
+    "performance": {
+      "cost": "LOW",
+      "modelClass": "REASONING",
+      "speed": "MEDIUM"
+    },
+    "externalUrl": "https://build.nvidia.com/nvidia/nemotron-3-super-120b-a12b/modelcard",
+    "modelCreator": "NVIDIA"
+  },
+  {
+    "rid": "ri.language-model-service..language-model.gpt-6-3-astra",
+    "modelIdentifier": "GPT_6_3_ASTRA",
+    "displayName": "GPT-6.3 Astra",
+    "lifecycle": "experimental",
+    "trainingCutoffDate": "2026-05-18T00:00:00Z",
+    "performance": {
+      "cost": "HIGH",
+      "modelClass": "HEAVYWEIGHT"
+    },
+    "externalUrl": "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+  },
+  {
+    "rid": "ri.language-model-service..language-model.inkling-2-mini",
+    "modelIdentifier": "INKLING_2_MINI",
+    "displayName": "Inkling 2 Mini",
+    "lifecycle": "ga",
+    "performance": {
+      "cost": "LOW",
+      "modelClass": "REASONING",
+      "speed": "HIGH"
+    },
+    "externalUrl": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+    "modelCreator": "THINKING_MACHINES"
+  },
+  {
+    "rid": "ri.language-model-service..language-model.inkling-2-small",
+    "modelIdentifier": "INKLING_2_SMALL",
+    "displayName": "Inkling 2 Small",
+    "lifecycle": "ga",
+    "performance": {
+      "cost": "MEDIUM",
+      "modelClass": "REASONING",
+      "speed": "MEDIUM"
+    },
+    "externalUrl": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
+    "modelCreator": "THINKING_MACHINES"
+  },
+  {
+    "rid": "ri.language-model-service..language-model.glm-5-4",
+    "modelIdentifier": "GLM_5_4",
+    "displayName": "Z.ai GLM-5.4",
+    "lifecycle": "experimental",
+    "performance": {
+      "cost": "LOW",
+      "modelClass": "REASONING",
+      "speed": "MEDIUM"
+    },
+    "externalUrl": "https://docs.z.ai/guides/llm/glm-5.4",
+    "modelCreator": "Z_AI"
   }
 ]

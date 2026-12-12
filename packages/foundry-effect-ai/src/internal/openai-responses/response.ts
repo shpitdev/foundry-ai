@@ -264,7 +264,8 @@ export const decodeResponse = Effect.fnUntraced(function* (
           itemId: item.id,
           encryptedContent: item.encrypted_content,
         });
-        for (const summary of item.summary.length === 0 ? [{ text: '' }] : item.summary) {
+        const blocks = item.summary.length > 0 ? item.summary : (item.content ?? []);
+        for (const summary of blocks.length === 0 ? [{ text: '' }] : blocks) {
           parts.push({ type: 'reasoning', text: summary.text, metadata });
         }
         break;

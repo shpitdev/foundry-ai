@@ -12,10 +12,6 @@ export const models = {
     rid: 'ri.language-model-service..language-model.anthropic-claude-5-5-haiku',
     maxOutputTokens: 128_000,
   },
-  'claude-opus-4.5': {
-    rid: 'ri.language-model-service..language-model.anthropic-claude-4-5-opus',
-    maxOutputTokens: 64_000,
-  },
   'claude-opus-4.6': {
     rid: 'ri.language-model-service..language-model.anthropic-claude-4-6-opus',
     maxOutputTokens: 128_000,
@@ -36,10 +32,6 @@ export const models = {
     rid: 'ri.language-model-service..language-model.anthropic-claude-5-5-opus',
     maxOutputTokens: 128_000,
     rejectsForcedToolUse: true,
-  },
-  'claude-sonnet-4.5': {
-    rid: 'ri.language-model-service..language-model.anthropic-claude-4-5-sonnet',
-    maxOutputTokens: 64_000,
   },
   'claude-sonnet-4.6': {
     rid: 'ri.language-model-service..language-model.anthropic-claude-4-6-sonnet',

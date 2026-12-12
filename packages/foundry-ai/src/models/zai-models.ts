@@ -8,7 +8,7 @@ const ZAI_MODEL_DEFINITIONS = {
     displayName: 'Z.ai GLM-5',
     lifecycle: 'ga',
     inputTypes: ['GENERIC_CHAT_COMPLETION'],
-    performance: { cost: 'MEDIUM', modelClass: 'REASONING', speed: 'MEDIUM' },
+    performance: { cost: 'LOW', modelClass: 'REASONING', speed: 'MEDIUM' },
     externalUrl: 'https://z.ai/blog/glm-5',
     modelCreator: 'Z_AI',
   },
@@ -21,6 +21,16 @@ const ZAI_MODEL_DEFINITIONS = {
     performance: { cost: 'MEDIUM', modelClass: 'REASONING', speed: 'MEDIUM' },
     externalUrl: 'https://huggingface.co/zai-org/GLM-5.3',
     modelCreator: 'Z_AI',
+  },
+  'glm-5.4': {
+    rid: 'ri.language-model-service..language-model.glm-5-4',
+    modelIdentifier: 'GLM_5_4',
+    displayName: 'Z.ai GLM-5.4',
+    lifecycle: 'experimental',
+    performance: { cost: 'LOW', modelClass: 'REASONING', speed: 'MEDIUM' },
+    externalUrl: 'https://docs.z.ai/guides/llm/glm-5.4',
+    modelCreator: 'Z_AI',
+    inputTypes: ['GENERIC_CHAT_COMPLETION'],
   },
 } as const satisfies Record<string, ModelDefinition>;
 

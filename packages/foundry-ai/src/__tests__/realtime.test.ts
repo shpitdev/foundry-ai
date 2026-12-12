@@ -56,7 +56,7 @@ describe('Foundry realtime', () => {
       ).toThrow('access token');
     }
     // @ts-expect-error Chat models cannot be used through the realtime factory.
-    expect(() => factory('gpt-5')).toThrow('gpt-5');
+    expect(() => factory('gpt-5-mini')).toThrow('gpt-5-mini');
   });
 
   it('does not pretend to mint a short-lived OpenAI credential', async () => {

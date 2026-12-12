@@ -79,6 +79,8 @@ describe('model catalog', () => {
   it.each([
     'llama-3-3-nemotron-super-49b-v1-5',
     'llama-3-2-nv-embedqa-1b-v2',
+    'llama-4-maverick-17b-128e-instruct',
+    'llama-4-scout-17b-16e-instruct',
     'schematic-7B',
     'snowflake-arctic-embed-medium',
   ])('leaves listed but unsupported model %s uncataloged', (modelId) => {
@@ -120,12 +122,6 @@ describe('model catalog', () => {
         modelClass: 'LIGHTWEIGHT',
         speed: 'MEDIUM',
       },
-    });
-    expect(getModelMetadata('gpt-5-codex')).toMatchObject({
-      displayName: 'GPT-5 Codex',
-      provider: 'openai',
-      supportsResponses: true,
-      supportsVision: true,
     });
     expect(getModelMetadata('gpt-5.3-codex')).toMatchObject({
       displayName: 'GPT-5.3 Codex',
@@ -238,11 +234,6 @@ describe('model catalog', () => {
       modelIdentifier: 'ANTHROPIC_CLAUDE_5_SONNET',
       provider: 'anthropic',
       trainingCutoffDate: '2026-01-01T00:00:00Z',
-      performance: {
-        cost: 'MEDIUM',
-        modelClass: 'HEAVYWEIGHT',
-        speed: 'MEDIUM',
-      },
       supportsResponses: false,
       supportsVision: true,
     });
@@ -330,6 +321,7 @@ describe('model catalog', () => {
     ['gpt-6.1-sol', 'gpt-6-1-sol', 'openai', 'GPT_CHAT_COMPLETION'],
     ['gpt-6.1-terra', 'gpt-6-1-terra', 'openai', 'GPT_CHAT_COMPLETION'],
     ['gpt-6.2-sol', 'gpt-6-2-sol', 'openai', 'GPT_CHAT_COMPLETION'],
+    ['gpt-6.3-astra', 'gpt-6-3-astra', 'openai', 'GPT_CHAT_COMPLETION'],
     ['gpt-6.2-astra', 'gpt-6-2-astra', 'openai', 'GPT_CHAT_COMPLETION'],
     ['gpt-5.2-pro', 'gpt-5-2-pro', 'openai', 'OPEN_AI_REASONING'],
     ['gpt-5.4-pro', 'gpt-5-4-pro', 'openai', 'OPEN_AI_REASONING'],
@@ -377,11 +369,6 @@ describe('model catalog', () => {
         modelIdentifier: 'GPT_5_2',
         displayName: 'GPT-5.2',
         inputTypes: expect.arrayContaining(['OPEN_AI_REASONING', 'OPEN_AI_RESPONSES']),
-        performance: {
-          cost: 'MEDIUM',
-          modelClass: 'HEAVYWEIGHT',
-          speed: 'MEDIUM',
-        },
         supportsResponses: true,
         supportsVision: true,
         trainingCutoffDate: '2025-08-31T00:00:00Z',
@@ -400,6 +387,7 @@ describe('model catalog', () => {
   });
 
   it('does not publish sunset aliases as known models', () => {
+    expect(getModelMetadata('gpt-5-codex')).toBeUndefined();
     expect(getModelMetadata('gpt-4o-mini')).toBeUndefined();
     expect(getModelMetadata('gpt-5.1-codex-max')).toBeUndefined();
     expect(getModelMetadata('gpt-5.2-codex')).toBeUndefined();

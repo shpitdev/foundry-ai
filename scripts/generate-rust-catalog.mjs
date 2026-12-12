@@ -29,6 +29,7 @@ function routeOf(id, model) {
       return 'XaiResponses';
     case 'openai':
     case 'gemma':
+    case 'inkling':
       return 'OpenAiResponses';
     default:
       throw new Error(`No proxy route for provider ${model.provider} (${id}).`);

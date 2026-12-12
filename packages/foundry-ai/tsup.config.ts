@@ -13,6 +13,7 @@ const entries = {
   'providers/moonshot': 'src/providers/moonshot.ts',
   'providers/zai': 'src/providers/zai.ts',
   'providers/gemma': 'src/providers/gemma.ts',
+  'providers/inkling': 'src/providers/inkling.ts',
 };
 
 function build(entry: Record<string, string>, output: Pick<Options, 'dts' | 'sourcemap'>): Options {

@@ -15,6 +15,7 @@ import * as DeepSeekLanguageModel from '../src/DeepSeekLanguageModel.ts';
 import type * as FoundryClient from '../src/FoundryClient.ts';
 import * as GemmaLanguageModel from '../src/GemmaLanguageModel.ts';
 import * as GoogleLanguageModel from '../src/GoogleLanguageModel.ts';
+import * as InklingLanguageModel from '../src/InklingLanguageModel.ts';
 import * as MoonshotLanguageModel from '../src/MoonshotLanguageModel.ts';
 import * as NvidiaLanguageModel from '../src/NvidiaLanguageModel.ts';
 import * as OpenAiDecisionModel from '../src/OpenAiDecisionModel.ts';
@@ -41,6 +42,7 @@ export const languageModels: readonly [
   Language<'foundry-moonshot'>,
   Language<'foundry-zai'>,
   Language<'foundry-gemma'>,
+  Language<'foundry-inkling'>,
 ] = [
   OpenAiLanguageModel.model('gpt-6-sol'),
   AnthropicLanguageModel.model('claude-sonnet-5.5'),
@@ -52,6 +54,7 @@ export const languageModels: readonly [
   MoonshotLanguageModel.model('kimi-k3.1-pro-highspeed', { reasoning_effort: 'none' }),
   ZaiLanguageModel.model('glm-5.3', { reasoning_effort: 'max' }),
   GemmaLanguageModel.model('gemma-4-31b'),
+  InklingLanguageModel.model('inkling-2-mini'),
 ];
 
 export const decisionModel: AiModel.Model<
@@ -74,7 +77,8 @@ export const metadataReads = {
   responses: (metadata: Response.ToolCallPartMetadata): string | undefined =>
     metadata['foundry-openai']?.itemId ??
     metadata['foundry-xai']?.arguments ??
-    metadata['foundry-gemma']?.itemId,
+    metadata['foundry-gemma']?.itemId ??
+    metadata['foundry-inkling']?.itemId,
   chat: (metadata: Response.ToolCallPartMetadata): string | undefined =>
     metadata['foundry-deepseek']?.arguments ??
     metadata['foundry-moonshot']?.arguments ??

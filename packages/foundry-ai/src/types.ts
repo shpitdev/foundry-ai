@@ -16,7 +16,8 @@ export type ModelProvider =
   | 'qwen'
   | 'moonshot'
   | 'zai'
-  | 'gemma';
+  | 'gemma'
+  | 'inkling';
 export type ModelLifecycle = 'ga' | 'experimental';
 export type ModelInputType =
   | 'CLAUDE_CHAT'

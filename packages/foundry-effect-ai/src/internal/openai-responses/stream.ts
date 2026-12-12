@@ -199,14 +199,16 @@ export const decodeStream = (
         parts.push({ type: 'text-delta', id, delta: decoded.delta });
         break;
       }
+      case 'response.reasoning_text.delta':
       case 'response.reasoning_summary_text.delta': {
+        const index = 'summary_index' in decoded ? decoded.summary_index : decoded.content_index;
         const state = reasoning.get(decoded.item_id) ?? { encrypted: undefined, open: new Set() };
         reasoning.set(decoded.item_id, state);
-        const id = `${decoded.item_id}:${decoded.summary_index}`;
-        if (!state.open.has(decoded.summary_index)) {
+        const id = `${decoded.item_id}:${index}`;
+        if (!state.open.has(index)) {
           // A new summary part closes the previous ones; the last one closes with the item.
           parts.push(...endReasoning(decoded.item_id, state.open));
-          state.open.add(decoded.summary_index);
+          state.open.add(index);
           parts.push({
             type: 'reasoning-start',
             id,

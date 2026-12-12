@@ -25,6 +25,7 @@ pub enum Provider {
     Moonshot,
     Zai,
     Gemma,
+    Inkling,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]

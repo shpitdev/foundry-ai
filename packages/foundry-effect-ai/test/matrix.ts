@@ -8,6 +8,7 @@ import * as Anthropic from '../src/internal/models/anthropic.ts';
 import * as DeepSeek from '../src/internal/models/deepseek.ts';
 import * as Gemma from '../src/internal/models/gemma.ts';
 import * as Google from '../src/internal/models/google.ts';
+import * as Inkling from '../src/internal/models/inkling.ts';
 import * as Moonshot from '../src/internal/models/moonshot.ts';
 import * as Nvidia from '../src/internal/models/nvidia.ts';
 import * as OpenAi from '../src/internal/models/openai.ts';
@@ -46,6 +47,7 @@ const vendors = {
   moonshot: Object.keys(Moonshot.models),
   zai: Object.keys(Zai.models),
   gemma: Object.keys(Gemma.models),
+  inkling: Object.keys(Inkling.models),
 };
 
 /** Each catalog model's vendor, the provider name `LIVE_MODELS` accepts for it. */
@@ -196,6 +198,14 @@ export const rows: ReadonlyArray<Row> = [
     sweep: vendors.zai,
     cells: taggedChatCells,
     sweepOnly: taggedChatSweepOnly,
+  },
+  {
+    module: 'InklingLanguageModel',
+    phase: 10,
+    liveModels: ['inkling-2-mini'],
+    sweep: vendors.inkling,
+    cells: languageCells.filter((cell) => cell !== 'json-tools'),
+    sweepOnly: ['json-tools'],
   },
   {
     module: 'GemmaLanguageModel',

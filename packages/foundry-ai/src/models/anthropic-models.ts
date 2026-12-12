@@ -14,11 +14,7 @@ const ANTHROPIC_MODEL_DEFINITIONS = {
       'CLAUDE_CHAT',
     ],
     trainingCutoffDate: '2025-07-01T00:00:00Z',
-    performance: {
-      cost: 'LOW',
-      modelClass: 'LIGHTWEIGHT',
-      speed: 'HIGH',
-    },
+    performance: { cost: 'MEDIUM', modelClass: 'LIGHTWEIGHT', speed: 'HIGH' },
     externalUrl: 'https://www.anthropic.com/news/claude-haiku-4-5',
   },
   'claude-haiku-5.5': {
@@ -35,25 +31,6 @@ const ANTHROPIC_MODEL_DEFINITIONS = {
     trainingCutoffDate: '2026-06-01T00:00:00Z',
     performance: { cost: 'LOW', modelClass: 'LIGHTWEIGHT', speed: 'HIGH' },
     externalUrl: 'https://platform.claude.com/docs/en/models/haiku-5-5/overview',
-  },
-  'claude-opus-4.5': {
-    rid: 'ri.language-model-service..language-model.anthropic-claude-4-5-opus',
-    modelIdentifier: 'ANTHROPIC_CLAUDE_45_OPUS',
-    displayName: 'Claude Opus 4.5',
-    lifecycle: 'ga',
-    inputTypes: [
-      'GENERIC_COMPLETION',
-      'GENERIC_CHAT_COMPLETION',
-      'GENERIC_VISION_COMPLETION',
-      'CLAUDE_CHAT',
-    ],
-    trainingCutoffDate: '2025-08-01T00:00:00Z',
-    performance: {
-      cost: 'HIGH',
-      modelClass: 'HEAVYWEIGHT',
-      speed: 'MEDIUM',
-    },
-    externalUrl: 'https://www.anthropic.com/news/claude-opus-4-5',
   },
   'claude-opus-4.6': {
     rid: 'ri.language-model-service..language-model.anthropic-claude-4-6-opus',
@@ -151,25 +128,6 @@ const ANTHROPIC_MODEL_DEFINITIONS = {
     },
     externalUrl: 'https://www.anthropic.com/claude-opus-5-5',
   },
-  'claude-sonnet-4.5': {
-    rid: 'ri.language-model-service..language-model.anthropic-claude-4-5-sonnet',
-    modelIdentifier: 'ANTHROPIC_CLAUDE_45_SONNET',
-    displayName: 'Claude Sonnet 4.5',
-    lifecycle: 'ga',
-    inputTypes: [
-      'GENERIC_COMPLETION',
-      'GENERIC_CHAT_COMPLETION',
-      'GENERIC_VISION_COMPLETION',
-      'CLAUDE_CHAT',
-    ],
-    trainingCutoffDate: '2025-07-01T00:00:00Z',
-    performance: {
-      cost: 'MEDIUM',
-      modelClass: 'HEAVYWEIGHT',
-      speed: 'MEDIUM',
-    },
-    externalUrl: 'https://www.anthropic.com/news/claude-sonnet-4-5',
-  },
   'claude-sonnet-4.6': {
     rid: 'ri.language-model-service..language-model.anthropic-claude-4-6-sonnet',
     modelIdentifier: 'ANTHROPIC_CLAUDE_46_SONNET',
@@ -197,11 +155,7 @@ const ANTHROPIC_MODEL_DEFINITIONS = {
       'CLAUDE_CHAT',
     ],
     trainingCutoffDate: '2026-01-01T00:00:00Z',
-    performance: {
-      cost: 'MEDIUM',
-      modelClass: 'HEAVYWEIGHT',
-      speed: 'MEDIUM',
-    },
+    performance: { cost: 'HIGH', modelClass: 'HEAVYWEIGHT', speed: 'MEDIUM' },
     externalUrl: 'https://www.anthropic.com/news/claude-sonnet-5',
   },
   'claude-sonnet-5.5': {
@@ -216,7 +170,7 @@ const ANTHROPIC_MODEL_DEFINITIONS = {
       'CLAUDE_CHAT',
     ],
     trainingCutoffDate: '2026-06-01T00:00:00Z',
-    performance: { cost: 'MEDIUM', modelClass: 'HEAVYWEIGHT', speed: 'MEDIUM' },
+    performance: { cost: 'HIGH', modelClass: 'HEAVYWEIGHT', speed: 'MEDIUM' },
     externalUrl: 'https://platform.claude.com/docs/en/models/sonnet-5-5/overview',
   },
 } as const satisfies Record<string, ModelDefinition>;

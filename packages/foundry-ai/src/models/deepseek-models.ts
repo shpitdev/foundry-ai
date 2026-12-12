@@ -9,11 +9,7 @@ const DEEPSEEK_MODEL_DEFINITIONS = {
     lifecycle: 'ga',
     inputTypes: ['GENERIC_CHAT_COMPLETION'],
     trainingCutoffDate: '2025-03-01T00:00:00Z',
-    performance: {
-      cost: 'MEDIUM',
-      modelClass: 'REASONING',
-      speed: 'MEDIUM',
-    },
+    performance: { cost: 'LOW', modelClass: 'REASONING', speed: 'MEDIUM' },
     externalUrl: 'https://huggingface.co/deepseek-ai/DeepSeek-V3.2',
     modelCreator: 'DEEPSEEK',
   },

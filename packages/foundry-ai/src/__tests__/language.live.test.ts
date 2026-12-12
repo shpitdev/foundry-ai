@@ -9,6 +9,7 @@ import { createFoundryAnthropic } from '../providers/anthropic.js';
 import { createFoundryDeepSeek } from '../providers/deepseek.js';
 import { createFoundryGemma } from '../providers/gemma.js';
 import { createFoundryGoogle } from '../providers/google.js';
+import { createFoundryInkling } from '../providers/inkling.js';
 import { createFoundryMoonshot } from '../providers/moonshot.js';
 import { createFoundryNvidia } from '../providers/nvidia.js';
 import { createFoundryOpenAI } from '../providers/openai.js';
@@ -40,6 +41,7 @@ const providers = {
   xai: createFoundryXai(config),
   deepseek: createFoundryDeepSeek(config),
   gemma: createFoundryGemma(config),
+  inkling: createFoundryInkling(config),
   moonshot: createFoundryMoonshot(config),
   nvidia: createFoundryNvidia(config),
   qwen: createFoundryQwen(config),
@@ -291,10 +293,6 @@ function getProviderOptions(
 }
 
 const OPENAI_MEDIUM_VERBOSITY_MODELS = new Set([
-  'gpt-4.1',
-  'gpt-4.1-mini',
-  'gpt-4.1-nano',
-  'gpt-5-codex',
   'gpt-5.1-codex',
   'gpt-5.1-codex-mini',
   'gpt-5.4-mini',
@@ -302,7 +300,7 @@ const OPENAI_MEDIUM_VERBOSITY_MODELS = new Set([
 ]);
 const OPENAI_LOW_EFFORT_MODELS = new Set(['gpt-5.2', 'gpt-5.4', 'gpt-5.4-mini', 'gpt-5.4-nano']);
 /** Only these accept `minimal`; GPT-6 Luna and newer models reject it. */
-const OPENAI_MINIMAL_EFFORT_MODELS = new Set(['gpt-5', 'gpt-5-mini', 'gpt-5-nano']);
+const OPENAI_MINIMAL_EFFORT_MODELS = new Set(['gpt-5-mini']);
 
 function usesAdaptiveThinking(modelId: string) {
   return (

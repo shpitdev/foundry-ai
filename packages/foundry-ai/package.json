@@ -84,6 +84,11 @@
       "import": "./dist/providers/gemma.mjs",
       "require": "./dist/providers/gemma.cjs"
     },
+    "./inkling": {
+      "types": "./dist/providers/inkling.d.ts",
+      "import": "./dist/providers/inkling.mjs",
+      "require": "./dist/providers/inkling.cjs"
+    },
     "./realtime": {
       "types": "./dist/providers/realtime.d.ts",
       "import": "./dist/providers/realtime.mjs",

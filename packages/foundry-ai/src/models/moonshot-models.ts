@@ -35,11 +35,7 @@ const MOONSHOT_MODEL_DEFINITIONS = {
     displayName: 'Kimi K2.5',
     lifecycle: 'ga',
     inputTypes: ['GENERIC_CHAT_COMPLETION', 'GENERIC_VISION_COMPLETION'],
-    performance: {
-      cost: 'MEDIUM',
-      modelClass: 'REASONING',
-      speed: 'MEDIUM',
-    },
+    performance: { cost: 'LOW', modelClass: 'REASONING', speed: 'MEDIUM' },
     externalUrl: 'https://www.kimi.com/ai-models/kimi-k2-5',
     modelCreator: 'MOONSHOT_AI',
   },
