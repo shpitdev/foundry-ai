@@ -1,3 +1,18 @@
+## 0.3.0 (2026-12-12)
+
+### 🚀 Features
+
+- ⚠️  refresh Foundry models across AI SDK, Effect and Rust ([#121](https://github.com/shpitdev/foundry-ai/pull/121))
+- **rust:** add a Rust foundry-ai crate with the generated model catalog ([#120](https://github.com/shpitdev/foundry-ai/pull/120))
+
+### ⚠️  Breaking Changes
+
+- refresh Foundry models across AI SDK, Effect and Rust  ([#121](https://github.com/shpitdev/foundry-ai/pull/121))
+
+### ❤️ Thank You
+
+- Anand Pant @anandpant
+
 ## 0.2.0 (2026-12-05)
 
 ### 🚀 Features
