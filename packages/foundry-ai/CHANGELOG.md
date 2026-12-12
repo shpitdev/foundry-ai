@@ -1,3 +1,18 @@
+## 0.3.0 (2026-12-12)
+
+### Features
+
+- Added `gpt-6.3-astra`, `inkling-2-mini`, `inkling-2-small` and `glm-5.4`. Restored `nemotron-3-nano-30b` and `nemotron-3-super-120b`. ([#121](https://github.com/shpitdev/foundry-ai/pull/121))
+- Use `createFoundryInkling` from `@shpitdev/foundry-ai/inkling` for Inkling. Use OpenAI Responses for Astra tool calls.
+
+### Breaking Changes
+
+Foundry marked eight models for retirement. Replace these aliases before upgrading: `gpt-4.1`, `gpt-4.1-mini`, `gpt-4.1-nano`, `gpt-5`, `gpt-5-nano`, `gpt-5-codex`, `claude-opus-4.5` and `claude-sonnet-4.5`.
+
+### ❤️ Thank You
+
+- Anand Pant @anandpant
+
 ## 0.2.0 (2026-12-05)
 
 ### 🚀 Features
