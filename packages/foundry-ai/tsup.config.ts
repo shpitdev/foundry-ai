@@ -13,6 +13,7 @@ const entries = {
   'providers/moonshot': 'src/providers/moonshot.ts',
   'providers/zai': 'src/providers/zai.ts',
   'providers/gemma': 'src/providers/gemma.ts',
+  'providers/amazon': 'src/providers/amazon.ts',
   'providers/inkling': 'src/providers/inkling.ts',
 };
 

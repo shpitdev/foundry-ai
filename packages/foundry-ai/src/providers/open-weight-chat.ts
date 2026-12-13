@@ -18,7 +18,7 @@ export interface OpenWeightChatProvider<Id extends string> extends OpenWeightLan
 
 export function createOpenWeightChat<Id extends string>(
   config: FoundryConfig,
-  maker: Exclude<OpenWeightMaker, 'gemma' | 'inkling'>,
+  maker: Exclude<OpenWeightMaker, 'gemma' | 'amazon' | 'inkling'>,
   callerName: string,
 ): OpenWeightChatProvider<Id> {
   const resolved = resolveFoundryConfig(config, callerName);
@@ -78,7 +78,7 @@ function sentActiveReasoningEffort(body: unknown): boolean {
 
 function shapeChatRequest(
   body: Record<string, unknown>,
-  maker: Exclude<OpenWeightMaker, 'gemma' | 'inkling'>,
+  maker: Exclude<OpenWeightMaker, 'gemma' | 'amazon' | 'inkling'>,
 ): Record<string, unknown> {
   const { parallel_tool_calls: _parallel, messages, ...rest } = body;
   if (maker === 'zai' && !supportsZaiEffort(rest.model, rest.reasoning_effort)) {

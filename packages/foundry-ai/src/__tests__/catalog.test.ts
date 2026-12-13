@@ -76,14 +76,36 @@ describe('model catalog', () => {
     }
   });
 
-  it.each([
+  const unsupported = [
+    'llama-3-1-8b-instruct',
+    'llama-3-3-70b-instruct',
+    'whisper-large-v3',
+    'gpt-4-o-mini-transcribe',
+    'gpt-4-o-transcribe',
+    'gpt-4-o-transcribe-diarize',
+    'whisper-1',
+    'gpt-realtime-whisper',
     'llama-3-3-nemotron-super-49b-v1-5',
     'llama-3-2-nv-embedqa-1b-v2',
     'llama-4-maverick-17b-128e-instruct',
     'llama-4-scout-17b-16e-instruct',
     'schematic-7B',
     'snowflake-arctic-embed-medium',
-  ])('leaves listed but unsupported model %s uncataloged', (modelId) => {
+  ];
+
+  it('accounts for every active Foundry enrollment', () => {
+    const covered = new Set(
+      Object.values(MODEL_CATALOG).map((model) => findEnrollment(model)?.rid),
+    );
+    const omitted = enrollments
+      .filter((entry) => entry.lifecycle !== 'sunset')
+      .filter((entry) => !covered.has(entry.rid));
+    expect(new Set(omitted.map((entry) => entry.rid))).toEqual(
+      new Set(unsupported.map((id) => `ri.language-model-service..language-model.${id}`)),
+    );
+  });
+
+  it.each(unsupported)('leaves listed but unsupported model %s uncataloged', (modelId) => {
     const rid = `ri.language-model-service..language-model.${modelId}`;
     expect(enrollments.some((entry) => entry.rid === rid)).toBe(true);
     expect(getModelMetadata(modelId)).toBeUndefined();

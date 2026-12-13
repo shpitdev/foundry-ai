@@ -1261,5 +1261,19 @@
     },
     "externalUrl": "https://docs.z.ai/guides/llm/glm-5.4",
     "modelCreator": "Z_AI"
+  },
+  {
+    "rid": "ri.language-model-service..language-model.ergo-1-0",
+    "modelIdentifier": "ERGO_1_0",
+    "displayName": "Ergo 1.0",
+    "lifecycle": "experimental",
+    "trainingCutoffDate": "2026-05-01T00:00:00Z",
+    "performance": {
+      "cost": "LOW",
+      "modelClass": "REASONING",
+      "speed": "HIGH"
+    },
+    "externalUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+    "modelCreator": "AMAZON"
   }
 ]

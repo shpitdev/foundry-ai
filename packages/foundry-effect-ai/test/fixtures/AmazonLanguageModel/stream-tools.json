@@ -1,0 +1,118 @@
+[
+  {
+    "status": 200,
+    "contentType": "text/event-stream",
+    "body": "event: response.created\ndata: {\"response\":{\"background\":false,\"completed_at\":null,\"created_at\":1797138496,\"error\":null,\"frequency_penalty\":0.0,\"id\":\"redacted-id-1\",\"incomplete_details\":null,\"instructions\":null,\"max_output_tokens\":null,\"max_tool_calls\":null,\"metadata\":{},\"model\":\"global.amazon.ergo-1.0\",\"object\":\"response\",\"output\":[],\"parallel_tool_calls\":true,\"presence_penalty\":0.0,\"previous_response_id\":null,\"prompt_cache_key\":null,\"prompt_cache_retention\":\"in_memory\",\"reasoning\":{\"summary\":null,\"effort\":\"medium\",\"context\":\"all_turns\"},\"safety_identifier\":null,\"service_tier\":\"auto\",\"status\":\"in_progress\",\"store\":false,\"temperature\":1.0,\"text\":{\"format\":{\"type\":\"text\"},\"verbosity\":\"medium\"},\"tool_choice\":\"auto\",\"tools\":[{\"description\":\"Get the current weather in a city\",\"name\":\"GetWeather\",\"output_schema\":null,\"parameters\":{\"type\":\"object\",\"properties\":{\"city\":{\"type\":\"string\"}},\"required\":[\"city\"],\"additionalProperties\":false},\"strict\":true,\"type\":\"function\"}],\"top_logprobs\":0,\"top_p\":0.99,\"truncation\":\"disabled\",\"usage\":null,\"user\":null,\"moderation\":null},\"sequence_number\":0,\"type\":\"response.created\"}\n\nevent: response.in_progress\ndata: {\"response\":{\"background\":false,\"completed_at\":null,\"created_at\":1797138496,\"error\":null,\"frequency_penalty\":0.0,\"id\":\"redacted-id-1\",\"incomplete_details\":null,\"instructions\":null,\"max_output_tokens\":null,\"max_tool_calls\":null,\"metadata\":{},\"model\":\"global.amazon.ergo-1.0\",\"object\":\"response\",\"output\":[],\"parallel_tool_calls\":true,\"presence_penalty\":0.0,\"previous_response_id\":null,\"prompt_cache_key\":null,\"prompt_cache_retention\":\"in_memory\",\"reasoning\":{\"summary\":null,\"effort\":\"medium\",\"context\":\"all_turns\"},\"safety_identifier\":null,\"service_tier\":\"auto\",\"status\":\"in_progress\",\"store\":false,\"temperature\":1.0,\"text\":{\"format\":{\"type\":\"text\"},\"verbosity\":\"medium\"},\"tool_choice\":\"auto\",\"tools\":[{\"description\":\"Get the current weather in a city\",\"name\":\"GetWeather\",\"output_schema\":null,\"parameters\":{\"type\":\"object\",\"properties\":{\"city\":{\"type\":\"string\"}},\"required\":[\"city\"],\"additionalProperties\":false},\"strict\":true,\"type\":\"function\"}],\"top_logprobs\":0,\"top_p\":0.99,\"truncation\":\"disabled\",\"usage\":null,\"user\":null,\"moderation\":null},\"sequence_number\":1,\"type\":\"response.in_progress\"}\n\nevent: response.output_item.added\ndata: {\"item\":{\"content\":[],\"encrypted_content\":\"redacted-id-2\",\"id\":\"redacted-id-3\",\"summary\":[],\"type\":\"reasoning\"},\"output_index\":0,\"sequence_number\":2,\"type\":\"response.output_item.added\"}\n\nevent: response.output_item.done\ndata: {\"item\":{\"content\":[],\"encrypted_content\":\"redacted-id-2\",\"id\":\"redacted-id-3\",\"summary\":[],\"type\":\"reasoning\"},\"output_index\":0,\"sequence_number\":3,\"type\":\"response.output_item.done\"}\n\nevent: response.output_item.added\ndata: {\"item\":{\"arguments\":\"\",\"call_id\":\"redacted-id-4\",\"id\":\"redacted-id-5\",\"name\":\"GetWeather\",\"status\":\"in_progress\",\"type\":\"function_call\"},\"output_index\":1,\"sequence_number\":4,\"type\":\"response.output_item.added\"}\n\nevent: response.function_call_arguments.delta\ndata: {\"delta\":\"{\\\"city\\\":\\\"Paris\\\"}\",\"item_id\":\"redacted-id-5\",\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEF\",\"output_index\":1,\"sequence_number\":5,\"type\":\"response.function_call_arguments.delta\"}\n\nevent: response.function_call_arguments.done\ndata: {\"arguments\":\"{\\\"city\\\":\\\"Paris\\\"}\",\"item_id\":\"redacted-id-5\",\"output_index\":1,\"sequence_number\":6,\"type\":\"response.function_call_arguments.done\"}\n\nevent: response.output_item.done\ndata: {\"item\":{\"arguments\":\"{\\\"city\\\":\\\"Paris\\\"}\",\"call_id\":\"redacted-id-4\",\"id\":\"redacted-id-5\",\"name\":\"GetWeather\",\"status\":\"completed\",\"type\":\"function_call\"},\"output_index\":1,\"sequence_number\":7,\"type\":\"response.output_item.done\"}\n\nevent: response.completed\ndata: {\"response\":{\"background\":false,\"completed_at\":1797138497,\"created_at\":1797138496,\"error\":null,\"frequency_penalty\":0.0,\"id\":\"redacted-id-1\",\"incomplete_details\":null,\"instructions\":null,\"max_output_tokens\":null,\"max_tool_calls\":null,\"metadata\":{},\"model\":\"global.amazon.ergo-1.0\",\"object\":\"response\",\"output\":[{\"content\":[],\"encrypted_content\":\"redacted-id-2\",\"id\":\"redacted-id-3\",\"summary\":[],\"type\":\"reasoning\"},{\"arguments\":\"{\\\"city\\\":\\\"Paris\\\"}\",\"call_id\":\"redacted-id-4\",\"id\":\"redacted-id-5\",\"name\":\"GetWeather\",\"status\":\"completed\",\"type\":\"function_call\"}],\"parallel_tool_calls\":true,\"presence_penalty\":0.0,\"previous_response_id\":null,\"prompt_cache_key\":null,\"prompt_cache_retention\":\"in_memory\",\"reasoning\":{\"summary\":null,\"effort\":\"medium\",\"context\":\"all_turns\"},\"safety_identifier\":null,\"service_tier\":\"default\",\"status\":\"completed\",\"store\":false,\"temperature\":1.0,\"text\":{\"format\":{\"type\":\"text\"},\"verbosity\":\"medium\"},\"tool_choice\":\"auto\",\"tools\":[{\"description\":\"Get the current weather in a city\",\"name\":\"GetWeather\",\"output_schema\":null,\"parameters\":{\"type\":\"object\",\"properties\":{\"city\":{\"type\":\"string\"}},\"required\":[\"city\"],\"additionalProperties\":false},\"strict\":true,\"type\":\"function\"}],\"top_logprobs\":0,\"top_p\":0.99,\"truncation\":\"disabled\",\"usage\":{\"input_tokens\":167,\"input_tokens_details\":{\"cache_write_tokens\":0,\"cached_tokens\":0},\"output_tokens\":118,\"output_tokens_details\":{\"reasoning_tokens\":104},\"total_tokens\":285},\"user\":null,\"moderation\":null},\"sequence_number\":8,\"type\":\"response.completed\"}\n\n",
+    "request": {
+      "path": "/openai/v1/responses",
+      "body": {
+        "model": "ri.language-model-service..language-model.ergo-1-0",
+        "input": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_text",
+                "text": "Before calling any tool, work out which European capital hosted the Summer Olympics in 1900 and 1924. Then call the GetWeather tool for it and answer in one sentence."
+              }
+            ]
+          }
+        ],
+        "store": false,
+        "tools": [
+          {
+            "type": "function",
+            "name": "GetWeather",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ],
+              "additionalProperties": false
+            },
+            "strict": true,
+            "description": "Get the current weather in a city"
+          }
+        ],
+        "tool_choice": "auto",
+        "stream": true
+      },
+      "headers": {
+        "accept": "text/event-stream",
+        "content-type": "application/json"
+      }
+    }
+  },
+  {
+    "status": 200,
+    "contentType": "text/event-stream",
+    "body": "event: response.created\ndata: {\"response\":{\"background\":false,\"completed_at\":null,\"created_at\":1797138497,\"error\":null,\"frequency_penalty\":0.0,\"id\":\"redacted-id-6\",\"incomplete_details\":null,\"instructions\":null,\"max_output_tokens\":null,\"max_tool_calls\":null,\"metadata\":{},\"model\":\"global.amazon.ergo-1.0\",\"object\":\"response\",\"output\":[],\"parallel_tool_calls\":true,\"presence_penalty\":0.0,\"previous_response_id\":null,\"prompt_cache_key\":null,\"prompt_cache_retention\":\"in_memory\",\"reasoning\":{\"summary\":null,\"effort\":\"medium\",\"context\":\"all_turns\"},\"safety_identifier\":null,\"service_tier\":\"auto\",\"status\":\"in_progress\",\"store\":false,\"temperature\":1.0,\"text\":{\"format\":{\"type\":\"text\"},\"verbosity\":\"medium\"},\"tool_choice\":\"auto\",\"tools\":[{\"description\":\"Get the current weather in a city\",\"name\":\"GetWeather\",\"output_schema\":null,\"parameters\":{\"type\":\"object\",\"properties\":{\"city\":{\"type\":\"string\"}},\"required\":[\"city\"],\"additionalProperties\":false},\"strict\":true,\"type\":\"function\"}],\"top_logprobs\":0,\"top_p\":0.99,\"truncation\":\"disabled\",\"usage\":null,\"user\":null,\"moderation\":null},\"sequence_number\":0,\"type\":\"response.created\"}\n\nevent: response.in_progress\ndata: {\"response\":{\"background\":false,\"completed_at\":null,\"created_at\":1797138497,\"error\":null,\"frequency_penalty\":0.0,\"id\":\"redacted-id-6\",\"incomplete_details\":null,\"instructions\":null,\"max_output_tokens\":null,\"max_tool_calls\":null,\"metadata\":{},\"model\":\"global.amazon.ergo-1.0\",\"object\":\"response\",\"output\":[],\"parallel_tool_calls\":true,\"presence_penalty\":0.0,\"previous_response_id\":null,\"prompt_cache_key\":null,\"prompt_cache_retention\":\"in_memory\",\"reasoning\":{\"summary\":null,\"effort\":\"medium\",\"context\":\"all_turns\"},\"safety_identifier\":null,\"service_tier\":\"auto\",\"status\":\"in_progress\",\"store\":false,\"temperature\":1.0,\"text\":{\"format\":{\"type\":\"text\"},\"verbosity\":\"medium\"},\"tool_choice\":\"auto\",\"tools\":[{\"description\":\"Get the current weather in a city\",\"name\":\"GetWeather\",\"output_schema\":null,\"parameters\":{\"type\":\"object\",\"properties\":{\"city\":{\"type\":\"string\"}},\"required\":[\"city\"],\"additionalProperties\":false},\"strict\":true,\"type\":\"function\"}],\"top_logprobs\":0,\"top_p\":0.99,\"truncation\":\"disabled\",\"usage\":null,\"user\":null,\"moderation\":null},\"sequence_number\":1,\"type\":\"response.in_progress\"}\n\nevent: response.output_item.added\ndata: {\"item\":{\"content\":[],\"encrypted_content\":\"redacted-id-7\",\"id\":\"redacted-id-8\",\"summary\":[],\"type\":\"reasoning\"},\"output_index\":0,\"sequence_number\":2,\"type\":\"response.output_item.added\"}\n\nevent: response.output_item.done\ndata: {\"item\":{\"content\":[],\"encrypted_content\":\"redacted-id-7\",\"id\":\"redacted-id-8\",\"summary\":[],\"type\":\"reasoning\"},\"output_index\":0,\"sequence_number\":3,\"type\":\"response.output_item.done\"}\n\nevent: response.output_item.added\ndata: {\"item\":{\"content\":[],\"id\":\"redacted-id-9\",\"phase\":\"final_answer\",\"role\":\"assistant\",\"status\":\"in_progress\",\"type\":\"message\"},\"output_index\":1,\"sequence_number\":4,\"type\":\"response.output_item.added\"}\n\nevent: response.content_part.added\ndata: {\"content_index\":0,\"item_id\":\"redacted-id-9\",\"output_index\":1,\"part\":{\"annotations\":[],\"logprobs\":[],\"text\":\"\",\"type\":\"output_text\"},\"sequence_number\":5,\"type\":\"response.content_part.added\"}\n\nevent: response.output_text.delta\ndata: {\"content_index\":0,\"delta\":\"Paris hosted\",\"item_id\":\"redacted-id-9\",\"logprobs\":[],\"obfuscation\":\"abcdefghijklmnopqrstu\",\"output_index\":1,\"sequence_number\":6,\"type\":\"response.output_text.delta\"}\n\nevent: response.output_text.delta\ndata: {\"content_index\":0,\"delta\":\" the Summer Olympics in 190\",\"item_id\":\"redacted-id-9\",\"logprobs\":[],\"obfuscation\":\"abcdef\",\"output_index\":1,\"sequence_number\":7,\"type\":\"response.output_text.delta\"}\n\nevent: response.output_text.delta\ndata: {\"content_index\":0,\"delta\":\"0 and 1924,\",\"item_id\":\"redacted-id-9\",\"logprobs\":[],\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLM\",\"output_index\":1,\"sequence_number\":8,\"type\":\"response.output_text.delta\"}\n\nevent: response.output_text.delta\ndata: {\"content_index\":0,\"delta\":\" and its current weather is\",\"item_id\":\"redacted-id-9\",\"logprobs\":[],\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGH\",\"output_index\":1,\"sequence_number\":9,\"type\":\"response.output_text.delta\"}\n\nevent: response.output_text.delta\ndata: {\"content_index\":0,\"delta\":\" sunny with\",\"item_id\":\"redacted-id-9\",\"logprobs\":[],\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ012345\",\"output_index\":1,\"sequence_number\":10,\"type\":\"response.output_text.delta\"}\n\nevent: response.output_text.delta\ndata: {\"content_index\":0,\"delta\":\" a temperature of 21°C\",\"item_id\":\"redacted-id-9\",\"logprobs\":[],\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ01234567\",\"output_index\":1,\"sequence_number\":11,\"type\":\"response.output_text.delta\"}\n\nevent: response.output_text.delta\ndata: {\"content_index\":0,\"delta\":\".\",\"item_id\":\"redacted-id-9\",\"logprobs\":[],\"obfuscation\":\"abcdefghijklmnopqrstuvwxyzABC\",\"output_index\":1,\"sequence_number\":12,\"type\":\"response.output_text.delta\"}\n\nevent: response.output_text.done\ndata: {\"content_index\":0,\"item_id\":\"redacted-id-9\",\"logprobs\":[],\"output_index\":1,\"sequence_number\":13,\"text\":\"Paris hosted the Summer Olympics in 1900 and 1924, and its current weather is sunny with a temperature of 21°C.\",\"type\":\"response.output_text.done\"}\n\nevent: response.content_part.done\ndata: {\"content_index\":0,\"item_id\":\"redacted-id-9\",\"output_index\":1,\"part\":{\"annotations\":[],\"logprobs\":[],\"text\":\"Paris hosted the Summer Olympics in 1900 and 1924, and its current weather is sunny with a temperature of 21°C.\",\"type\":\"output_text\"},\"sequence_number\":14,\"type\":\"response.content_part.done\"}\n\nevent: response.output_item.done\ndata: {\"item\":{\"content\":[{\"annotations\":[],\"logprobs\":[],\"text\":\"Paris hosted the Summer Olympics in 1900 and 1924, and its current weather is sunny with a temperature of 21°C.\",\"type\":\"output_text\"}],\"id\":\"redacted-id-9\",\"phase\":\"final_answer\",\"role\":\"assistant\",\"status\":\"completed\",\"type\":\"message\"},\"output_index\":1,\"sequence_number\":15,\"type\":\"response.output_item.done\"}\n\nevent: response.completed\ndata: {\"response\":{\"background\":false,\"completed_at\":1797138499,\"created_at\":1797138497,\"error\":null,\"frequency_penalty\":0.0,\"id\":\"redacted-id-6\",\"incomplete_details\":null,\"instructions\":null,\"max_output_tokens\":null,\"max_tool_calls\":null,\"metadata\":{},\"model\":\"global.amazon.ergo-1.0\",\"object\":\"response\",\"output\":[{\"content\":[],\"encrypted_content\":\"redacted-id-7\",\"id\":\"redacted-id-8\",\"summary\":[],\"type\":\"reasoning\"},{\"content\":[{\"annotations\":[],\"logprobs\":[],\"text\":\"Paris hosted the Summer Olympics in 1900 and 1924, and its current weather is sunny with a temperature of 21°C.\",\"type\":\"output_text\"}],\"id\":\"redacted-id-9\",\"phase\":\"final_answer\",\"role\":\"assistant\",\"status\":\"completed\",\"type\":\"message\"}],\"parallel_tool_calls\":true,\"presence_penalty\":0.0,\"previous_response_id\":null,\"prompt_cache_key\":null,\"prompt_cache_retention\":\"in_memory\",\"reasoning\":{\"summary\":null,\"effort\":\"medium\",\"context\":\"all_turns\"},\"safety_identifier\":null,\"service_tier\":\"default\",\"status\":\"completed\",\"store\":false,\"temperature\":1.0,\"text\":{\"format\":{\"type\":\"text\"},\"verbosity\":\"medium\"},\"tool_choice\":\"auto\",\"tools\":[{\"description\":\"Get the current weather in a city\",\"name\":\"GetWeather\",\"output_schema\":null,\"parameters\":{\"type\":\"object\",\"properties\":{\"city\":{\"type\":\"string\"}},\"required\":[\"city\"],\"additionalProperties\":false},\"strict\":true,\"type\":\"function\"}],\"top_logprobs\":0,\"top_p\":0.99,\"truncation\":\"disabled\",\"usage\":{\"input_tokens\":307,\"input_tokens_details\":{\"cache_write_tokens\":0,\"cached_tokens\":0},\"output_tokens\":148,\"output_tokens_details\":{\"reasoning_tokens\":114},\"total_tokens\":455},\"user\":null,\"moderation\":null},\"sequence_number\":16,\"type\":\"response.completed\"}\n\n",
+    "request": {
+      "path": "/openai/v1/responses",
+      "body": {
+        "model": "ri.language-model-service..language-model.ergo-1-0",
+        "input": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_text",
+                "text": "Before calling any tool, work out which European capital hosted the Summer Olympics in 1900 and 1924. Then call the GetWeather tool for it and answer in one sentence."
+              }
+            ]
+          },
+          {
+            "type": "reasoning",
+            "id": "redacted-id-3",
+            "summary": [],
+            "encrypted_content": "redacted-id-2"
+          },
+          {
+            "type": "function_call",
+            "call_id": "redacted-id-4",
+            "name": "GetWeather",
+            "arguments": "{\"city\":\"Paris\"}",
+            "id": "redacted-id-5"
+          },
+          {
+            "type": "function_call_output",
+            "call_id": "redacted-id-4",
+            "output": "{\"temperatureC\":21,\"conditions\":\"sunny\"}"
+          }
+        ],
+        "store": false,
+        "tools": [
+          {
+            "type": "function",
+            "name": "GetWeather",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "city"
+              ],
+              "additionalProperties": false
+            },
+            "strict": true,
+            "description": "Get the current weather in a city"
+          }
+        ],
+        "tool_choice": "auto",
+        "stream": true
+      },
+      "headers": {
+        "accept": "text/event-stream",
+        "content-type": "application/json"
+      }
+    }
+  }
+]

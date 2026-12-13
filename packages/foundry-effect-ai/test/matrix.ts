@@ -1,3 +1,4 @@
+import * as Amazon from '../src/internal/models/amazon.ts';
 /**
  * Support matrix. It drives both suites: a phase adds its row here and its fixtures under
  * test/fixtures/<module>/<cell>.*, never a new describe block. Every cell is an `it.todo` until its
@@ -47,6 +48,7 @@ const vendors = {
   moonshot: Object.keys(Moonshot.models),
   zai: Object.keys(Zai.models),
   gemma: Object.keys(Gemma.models),
+  amazon: Object.keys(Amazon.models),
   inkling: Object.keys(Inkling.models),
 };
 
@@ -198,6 +200,14 @@ export const rows: ReadonlyArray<Row> = [
     sweep: vendors.zai,
     cells: taggedChatCells,
     sweepOnly: taggedChatSweepOnly,
+  },
+  {
+    module: 'AmazonLanguageModel',
+    phase: 10,
+    liveModels: ['ergo-1.0'],
+    sweep: vendors.amazon,
+    cells: languageCells.filter((cell) => !['image', 'json-tools', 'reasoning'].includes(cell)),
+    sweepOnly: ['json-tools', 'image', 'reasoning'],
   },
   {
     module: 'InklingLanguageModel',

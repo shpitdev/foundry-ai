@@ -16,7 +16,7 @@ export interface OpenWeightResponsesProvider<
 
 export function createOpenWeightResponses<Id extends string>(
   config: FoundryConfig,
-  maker: 'gemma' | 'inkling',
+  maker: 'gemma' | 'amazon' | 'inkling',
   factory: string,
 ): OpenWeightResponsesProvider<Id> {
   const resolved = resolveFoundryConfig(config, factory);

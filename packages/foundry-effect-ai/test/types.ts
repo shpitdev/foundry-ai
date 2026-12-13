@@ -10,6 +10,7 @@ import type * as HttpClient from 'effect/http/HttpClient';
 import type * as Layer from 'effect/Layer';
 import type * as Scope from 'effect/Scope';
 import type * as Socket from 'effect/socket/Socket';
+import * as AmazonLanguageModel from '../src/AmazonLanguageModel.ts';
 import * as AnthropicLanguageModel from '../src/AnthropicLanguageModel.ts';
 import * as DeepSeekLanguageModel from '../src/DeepSeekLanguageModel.ts';
 import type * as FoundryClient from '../src/FoundryClient.ts';
@@ -42,6 +43,7 @@ export const languageModels: readonly [
   Language<'foundry-moonshot'>,
   Language<'foundry-zai'>,
   Language<'foundry-gemma'>,
+  Language<'foundry-amazon'>,
   Language<'foundry-inkling'>,
 ] = [
   OpenAiLanguageModel.model('gpt-6-sol'),
@@ -54,6 +56,7 @@ export const languageModels: readonly [
   MoonshotLanguageModel.model('kimi-k3.1-pro-highspeed', { reasoning_effort: 'none' }),
   ZaiLanguageModel.model('glm-5.3', { reasoning_effort: 'max' }),
   GemmaLanguageModel.model('gemma-4-31b'),
+  AmazonLanguageModel.model('ergo-1.0'),
   InklingLanguageModel.model('inkling-2-mini'),
 ];
 
@@ -78,6 +81,7 @@ export const metadataReads = {
     metadata['foundry-openai']?.itemId ??
     metadata['foundry-xai']?.arguments ??
     metadata['foundry-gemma']?.itemId ??
+    metadata['foundry-amazon']?.itemId ??
     metadata['foundry-inkling']?.itemId,
   chat: (metadata: Response.ToolCallPartMetadata): string | undefined =>
     metadata['foundry-deepseek']?.arguments ??

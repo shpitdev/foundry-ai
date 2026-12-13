@@ -17,6 +17,7 @@ export type ModelProvider =
   | 'moonshot'
   | 'zai'
   | 'gemma'
+  | 'amazon'
   | 'inkling';
 export type ModelLifecycle = 'ga' | 'experimental';
 export type ModelInputType =
