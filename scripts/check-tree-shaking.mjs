@@ -19,6 +19,7 @@ const owners = {
     'OpenAiLanguageModel',
     'XaiLanguageModel',
     'GemmaLanguageModel',
+    'AmazonLanguageModel',
     'InklingLanguageModel',
   ],
   'src/internal/openai-chat-completions/': [
@@ -57,6 +58,7 @@ const owners = {
   'src/internal/models/moonshot.js': ['MoonshotLanguageModel'],
   'src/internal/models/zai.js': ['ZaiLanguageModel'],
   'src/internal/models/gemma.js': ['GemmaLanguageModel'],
+  'src/internal/models/amazon.js': ['AmazonLanguageModel'],
   'src/internal/models/inkling.js': ['InklingLanguageModel'],
   'src/internal/models/realtime.js': ['OpenAiRealtime'],
 };
@@ -68,6 +70,7 @@ const budgets = {
   DeepSeekLanguageModel: 21_200,
   FoundryClient: 6_800,
   GemmaLanguageModel: 25_000,
+  AmazonLanguageModel: 25_000,
   InklingLanguageModel: 25_000,
   GoogleLanguageModel: 21_000,
   MoonshotLanguageModel: 21_400,

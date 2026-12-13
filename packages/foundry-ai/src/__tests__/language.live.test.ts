@@ -5,6 +5,7 @@ import { z } from 'zod';
 import type { FoundryCallOptions } from '../middleware.js';
 import { resolveKnownModelMetadata } from '../models/catalog.js';
 import { isKnownOpenAIReasoningTarget } from '../models/openai-models.js';
+import { createFoundryAmazon } from '../providers/amazon.js';
 import { createFoundryAnthropic } from '../providers/anthropic.js';
 import { createFoundryDeepSeek } from '../providers/deepseek.js';
 import { createFoundryGemma } from '../providers/gemma.js';
@@ -41,6 +42,7 @@ const providers = {
   xai: createFoundryXai(config),
   deepseek: createFoundryDeepSeek(config),
   gemma: createFoundryGemma(config),
+  amazon: createFoundryAmazon(config),
   inkling: createFoundryInkling(config),
   moonshot: createFoundryMoonshot(config),
   nvidia: createFoundryNvidia(config),

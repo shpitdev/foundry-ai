@@ -5,7 +5,7 @@ import type { ModelProvider } from '../types.js';
 
 export type OpenWeightMaker = Extract<
   ModelProvider,
-  'deepseek' | 'nvidia' | 'qwen' | 'moonshot' | 'zai' | 'gemma' | 'inkling'
+  'deepseek' | 'nvidia' | 'qwen' | 'moonshot' | 'zai' | 'gemma' | 'amazon' | 'inkling'
 >;
 
 export interface OpenWeightLanguageProvider<Id extends string> {

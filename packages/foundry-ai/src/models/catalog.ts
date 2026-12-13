@@ -1,5 +1,6 @@
 import { FoundryModelNotFoundError } from '../errors.js';
 import type { ModelMetadata, ModelProvider, ResolvedModelTarget } from '../types.js';
+import { AMAZON_MODELS, type KnownAmazonModelId } from './amazon-models.js';
 import { ANTHROPIC_MODELS, type KnownAnthropicModelId } from './anthropic-models.js';
 import { DEEPSEEK_MODELS, type KnownDeepSeekModelId } from './deepseek-models.js';
 import { GEMMA_MODELS, type KnownGemmaModelId } from './gemma-models.js';
@@ -27,6 +28,7 @@ export type KnownModelId =
   | KnownXaiModelId
   | KnownDeepSeekModelId
   | KnownGemmaModelId
+  | KnownAmazonModelId
   | KnownInklingModelId
   | KnownMoonshotModelId
   | KnownNvidiaModelId
@@ -42,6 +44,7 @@ export const MODEL_CATALOG = {
   ...XAI_MODELS,
   ...DEEPSEEK_MODELS,
   ...GEMMA_MODELS,
+  ...AMAZON_MODELS,
   ...INKLING_MODELS,
   ...MOONSHOT_MODELS,
   ...NVIDIA_MODELS,

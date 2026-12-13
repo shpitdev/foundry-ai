@@ -122,7 +122,7 @@ const modelRid = 'ri.language-model-service..language-model.';
 // An ID key, possibly inside JSON that is itself a string, then its value of 8+ characters. The
 // realtime keys name events, items, responses, calls and conversations.
 const idValue =
-  /\\*"(?:errorInstanceId|id|responseId|response_id|request_id|requestId|trace_id|traceId|event_id|item_id|previous_item_id|call_id|conversation_id)\\*"\s*:\s*\\*"([^"\\]{8,})/gu;
+  /\\*"(?:errorInstanceId|id|responseId|response_id|request_id|requestId|trace_id|traceId|event_id|item_id|previous_item_id|call_id|conversation_id|encrypted_content)\\*"\s*:\s*\\*"([^"\\]{8,})/gu;
 
 /**
  * A scrubber for one cell's recordings, which are committed. It replaces the token, any bearer

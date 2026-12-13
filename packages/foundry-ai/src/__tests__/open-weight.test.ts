@@ -2,6 +2,7 @@ import { generateText, NoSuchModelError, Output, stepCountIs, streamText, tool }
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import { MODEL_CATALOG, resolveModelRid } from '../index.js';
+import { createFoundryAmazon } from '../providers/amazon.js';
 import { createFoundryDeepSeek } from '../providers/deepseek.js';
 import { createFoundryGemma } from '../providers/gemma.js';
 import { createFoundryInkling } from '../providers/inkling.js';
@@ -25,6 +26,7 @@ const makers = [
   ['moonshot', createFoundryMoonshot, 'deepseek-v3.2', 'chat/completions', simpleChatOutput],
   ['zai', createFoundryZai, 'deepseek-v3.2', 'chat/completions', simpleChatOutput],
   ['gemma', createFoundryGemma, 'deepseek-v3.2', 'responses', responsesOutput],
+  ['amazon', createFoundryAmazon, 'deepseek-v3.2', 'responses', responsesOutput],
   ['inkling', createFoundryInkling, 'deepseek-v3.2', 'responses', responsesOutput],
 ] as const;
 
@@ -131,6 +133,7 @@ describe('open-weight provider routing', () => {
 
   it.each([
     ['Gemma', createFoundryGemma(config).responses('gemma-4-31b')],
+    ['Amazon', createFoundryAmazon(config).responses('ergo-1.0')],
     ['Inkling', createFoundryInkling(config).responses('inkling-2-mini')],
   ] as const)(
     'sends %s Responses without storing, reasoning or parallel tool controls',

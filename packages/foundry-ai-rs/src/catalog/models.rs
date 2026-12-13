@@ -800,6 +800,15 @@ pub(super) static MODELS: &[Model] = &[
         route: Route::OpenAiResponses,
     },
     Model {
+        id: "ergo-1.0",
+        rid: "ri.language-model-service..language-model.ergo-1-0",
+        display_name: "Ergo 1.0",
+        provider: Provider::Amazon,
+        lifecycle: Lifecycle::Experimental,
+        input_types: &[InputType::OpenAiResponses, InputType::GenericChatCompletion],
+        route: Route::OpenAiResponses,
+    },
+    Model {
         id: "inkling-2-mini",
         rid: "ri.language-model-service..language-model.inkling-2-mini",
         display_name: "Inkling 2 Mini",

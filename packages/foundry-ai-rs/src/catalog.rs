@@ -25,6 +25,7 @@ pub enum Provider {
     Moonshot,
     Zai,
     Gemma,
+    Amazon,
     Inkling,
 }
 

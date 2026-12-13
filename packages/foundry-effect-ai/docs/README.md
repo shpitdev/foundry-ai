@@ -1,17 +1,20 @@
 # Models and live test status
 
-**December 12, 2026 catalog:** 73 entries: 66 language aliases, three embeddings and four realtime models.
+**December 12, 2026 catalog:** 74 entries: 67 language aliases, three embeddings and four realtime models.
 
-Foundry marked eight aliases for retirement. Replace `gpt-4.1`, `gpt-4.1-mini`, `gpt-4.1-nano`, `gpt-5`, `gpt-5-nano`, `gpt-5-codex`, `claude-opus-4.5` and `claude-sonnet-4.5` before upgrading. They are no longer in the catalog.
+Foundry lists 100 models. The catalog excludes 12 marked for retirement, six transcription models, six language models unavailable through the proxy and two unsupported embeddings.
+
+Eight previously supported aliases are retiring. Replace `gpt-4.1`, `gpt-4.1-mini`, `gpt-4.1-nano`, `gpt-5`, `gpt-5-nano`, `gpt-5-codex`, `claude-opus-4.5` and `claude-sonnet-4.5` before upgrading. They are no longer in the catalog.
 
 ### December 12 additions
 
-All six models passed live text, streaming and tool calls on the routes below. Foundry also lists Llama 4 Scout and Maverick, but both returned 404 on Chat Completions and Responses.
+All seven models passed live text, streaming and tool calls on the routes below. Foundry also lists Llama 4 Scout and Maverick, but both returned 404 on Chat Completions and Responses.
 
 | Alias                                          | Route                   | Live limits                                                                                                            |
 | ---------------------------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | `gpt-6.3-astra`                                | OpenAI Responses        | Chat Completions rejected tools even with reasoning disabled. The reasoning probes failed on both routes.              |
 | `inkling-2-mini`, `inkling-2-small`            | OpenAI Responses        | Images worked. Combined JSON and tools failed. Small gave inconsistent standalone JSON results.                        |
+| `ergo-1.0`                                     | OpenAI Responses        | Images rejected. Combined JSON and tools skipped the tool. No separate reasoning text.                                 |
 | `glm-5.4`                                      | OpenAI Chat Completions | Images rejected. High effort reported reasoning tokens but no separate reasoning text. Combined JSON and tools failed. |
 | `nemotron-3-nano-30b`, `nemotron-3-super-120b` | OpenAI Chat Completions | Images rejected. Combined JSON and tools failed.                                                                       |
 
@@ -315,7 +318,7 @@ LIVE_MODELS=all pnpm run test:live:effect                   # catalog sweep
 FOUNDRY_RECORD=1 pnpm run test:live:effect                  # re-record the default fixtures
 ```
 
-The defaults are the models in each row of `test/matrix.ts`: `gpt-6-luna` for the OpenAI modules and decisions, `claude-haiku-4.5` plus `claude-sonnet-5.5` for native JSON, `gemini-3.1-flash-lite`, `grok-4-6`, `deepseek-v3.2`, `nemotron-3-ultra-550b`, `qwen3-32b`, `kimi-k3.1-pro-highspeed`, `glm-5`, `gemma-4-31b`, `inkling-2-mini`, all three embeddings, `gpt-realtime-2.1`, and one bad-token and one unknown-model request per vendor route and for realtime. `LIVE_MODELS` takes a comma list of `all`, provider names (`openai`, `anthropic`, `google`, `xai`, `deepseek`, `nvidia`, `qwen`, `moonshot`, `zai`, `gemma`, `inkling`) or catalog model IDs; an unknown token fails the run. A sweep never records fixtures.
+The defaults are the models in each row of `test/matrix.ts`: `gpt-6-luna` for the OpenAI modules and decisions, `claude-haiku-4.5` plus `claude-sonnet-5.5` for native JSON, `gemini-3.1-flash-lite`, `grok-4-6`, `deepseek-v3.2`, `nemotron-3-ultra-550b`, `qwen3-32b`, `kimi-k3.1-pro-highspeed`, `glm-5`, `gemma-4-31b`, `ergo-1.0`, `inkling-2-mini`, all three embeddings, `gpt-realtime-2.1`, and one bad-token and one unknown-model request per vendor route and for realtime. `LIVE_MODELS` takes a comma list of `all`, provider names (`openai`, `anthropic`, `google`, `xai`, `deepseek`, `nvidia`, `qwen`, `moonshot`, `zai`, `gemma`, `amazon`, `inkling`) or catalog model IDs; an unknown token fails the run. A sweep never records fixtures.
 
 Test names are `<Module> live (<model>) > <cell>`. To run one cell, call Vitest directly so the pattern reaches it unchanged, and match the `>` separator:
 

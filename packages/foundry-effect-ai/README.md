@@ -1,6 +1,6 @@
 # @shpitdev/foundry-effect-ai
 
-[Effect AI](https://effect.website) providers for Palantir Foundry's LLM proxy: OpenAI, Anthropic, Google and xAI language models, open-weight DeepSeek, NVIDIA Nemotron, Qwen, Moonshot Kimi, Z.ai GLM, Gemma and Inkling models, GPT-6 Luna decisions, OpenAI embeddings and OpenAI realtime sessions, addressed by catalog alias or model RID. The package speaks each vendor's wire protocol itself; `effect` is its only peer dependency.
+[Effect AI](https://effect.website) providers for Palantir Foundry's LLM proxy: OpenAI, Anthropic, Google, Amazon Ergo and xAI language models, open-weight DeepSeek, NVIDIA Nemotron, Qwen, Moonshot Kimi, Z.ai GLM, Gemma and Inkling models, GPT-6 Luna decisions, OpenAI embeddings and OpenAI realtime sessions, addressed by catalog alias or model RID. The package speaks each vendor's wire protocol itself; `effect` is its only peer dependency.
 
 ## Install
 
@@ -28,6 +28,7 @@ Import each module by its subpath. There is no root entry, so a program that use
 | `MoonshotLanguageModel`   | `/openai/v1/chat/completions`                                             | `LanguageModel`   |
 | `ZaiLanguageModel`        | `/openai/v1/chat/completions`                                             | `LanguageModel`   |
 | `GemmaLanguageModel`      | `/openai/v1/responses`                                                    | `LanguageModel`   |
+| `AmazonLanguageModel`     | `/openai/v1/responses`                                                    | `LanguageModel`   |
 | `InklingLanguageModel`    | `/openai/v1/responses`                                                    | `LanguageModel`   |
 | `OpenAiDecisionModel`     | `/openai/v1/decisions`                                                    | `DecisionModel`   |
 | `OpenAiEmbeddingModel`    | `/openai/v1/embeddings`                                                   | `EmbeddingModel`  |
@@ -133,7 +134,7 @@ const capital = LanguageModel.generateObject({
 
 ### Open-weight models
 
-`DeepSeekLanguageModel`, `NvidiaLanguageModel`, `QwenLanguageModel`, `MoonshotLanguageModel` and `ZaiLanguageModel` use Foundry's Chat Completions route; `GemmaLanguageModel` and `InklingLanguageModel` use Responses. Text, streaming, structured output and tool loops work as in the examples above.
+`DeepSeekLanguageModel`, `NvidiaLanguageModel`, `QwenLanguageModel`, `MoonshotLanguageModel` and `ZaiLanguageModel` use Foundry's Chat Completions route; `AmazonLanguageModel`, `GemmaLanguageModel` and `InklingLanguageModel` use Responses. Text, streaming, structured output and tool loops work as in the examples above.
 
 ```ts
 import * as MoonshotLanguageModel from '@shpitdev/foundry-effect-ai/MoonshotLanguageModel';
@@ -151,7 +152,8 @@ const qwen = Layer.provide(
 - DeepSeek, Nemotron and Qwen send reasoning as `<reasoning>` spans inside the text; the adapter returns them as reasoning parts and the rest as text. Under `'high'`, DeepSeek V3.2 often leaves its whole answer inside the reasoning, so leave the effort unset when you need the answer or JSON.
 - Kimi's reasoning arrives in `reasoning_content`; `reasoning_effort: 'none'` turns it off. Replays never send it back, which Foundry would reject.
 - Use `ZaiLanguageModel.model('glm-5', { reasoning_effort: 'high' })` for separate reasoning parts. `glm-5.3` and `glm-5.4` report reasoning token counts, not reasoning text. Both accept `'xhigh'` and `'max'` but reject `'none'`, so the adapter omits that setting.
-- Foundry rejects image input for DeepSeek, Nemotron, Qwen and GLM. Kimi, Gemma and Inkling read images.
+- Foundry rejects image input for Amazon Ergo, DeepSeek, Nemotron, Qwen and GLM. Kimi, Gemma and Inkling read images.
+- Use `AmazonLanguageModel.model('ergo-1.0')` for Amazon Ergo.
 - Use `InklingLanguageModel.model('inkling-2-mini')` or `InklingLanguageModel.model('inkling-2-small')`. For GPT-6.3 Astra with tools, use `OpenAiLanguageModel.model('gpt-6.3-astra')`, not Chat Completions.
 - Gemma takes no config: no reasoning control changes it.
 - JSON output together with tools is unreliable on DeepSeek, Nemotron, Qwen and Gemma: they usually answer without the tool or in prose.
@@ -246,7 +248,7 @@ To transcribe the user's speech, set `audio.input.transcription: { model: 'whisp
 
 ## Provider metadata
 
-Response parts, prompt options and errors carry this package's data under its own keys: `foundry-openai`, `foundry-anthropic`, `foundry-google`, `foundry-xai`, `foundry-deepseek`, `foundry-nvidia`, `foundry-qwen`, `foundry-moonshot`, `foundry-zai`, `foundry-gemma` and `foundry-inkling`, plus `foundry` for transport errors (`errorName`, `errorInstanceId`, `code`, `type`). With `exactOptionalPropertyTypes`, which Effect recommends, these keys are typed; without it they read as plain JSON.
+Response parts, prompt options and errors carry this package's data under its own keys: `foundry-openai`, `foundry-anthropic`, `foundry-google`, `foundry-xai`, `foundry-deepseek`, `foundry-nvidia`, `foundry-qwen`, `foundry-moonshot`, `foundry-zai`, `foundry-gemma`, `foundry-amazon` and `foundry-inkling`, plus `foundry` for transport errors (`errorName`, `errorInstanceId`, `code`, `type`). With `exactOptionalPropertyTypes`, which Effect recommends, these keys are typed; without it they read as plain JSON.
 
 ## More
 

@@ -1,17 +1,20 @@
 # Models and live test status
 
-**December 12, 2026 catalog:** 73 entries: 66 language aliases, three embeddings and four realtime models.
+**December 12, 2026 catalog:** 74 entries: 67 language aliases, three embeddings and four realtime models.
 
-Foundry marked eight aliases for retirement. Replace `gpt-4.1`, `gpt-4.1-mini`, `gpt-4.1-nano`, `gpt-5`, `gpt-5-nano`, `gpt-5-codex`, `claude-opus-4.5` and `claude-sonnet-4.5` before upgrading. They are no longer in the catalog.
+Foundry lists 100 models. The catalog excludes 12 marked for retirement, six transcription models, six language models unavailable through the proxy and two unsupported embeddings.
+
+Eight previously supported aliases are retiring. Replace `gpt-4.1`, `gpt-4.1-mini`, `gpt-4.1-nano`, `gpt-5`, `gpt-5-nano`, `gpt-5-codex`, `claude-opus-4.5` and `claude-sonnet-4.5` before upgrading. They are no longer in the catalog.
 
 ### December 12 additions
 
-All six models passed live text, streaming and tool calls on the routes below. Foundry also lists Llama 4 Scout and Maverick, but both returned 404 on Chat Completions and Responses.
+All seven models passed live text, streaming and tool calls on the routes below. Foundry also lists Llama 4 Scout and Maverick, but both returned 404 on Chat Completions and Responses.
 
 | Alias                                          | Route                   | Live limits                                                                            |
 | ---------------------------------------------- | ----------------------- | -------------------------------------------------------------------------------------- |
 | `gpt-6.3-astra`                                | OpenAI Responses        | All eight probes passed.                                                               |
 | `inkling-2-mini`, `inkling-2-small`            | OpenAI Responses        | Images worked. Combined JSON and tools failed.                                         |
+| `ergo-1.0`                                     | OpenAI Responses        | Images rejected. Combined JSON and tools skipped the tool. No separate reasoning text. |
 | `glm-5.4`                                      | OpenAI Chat Completions | Images rejected. High effort reported reasoning tokens but no separate reasoning text. |
 | `nemotron-3-nano-30b`, `nemotron-3-super-120b` | OpenAI Chat Completions | Images rejected. Combined JSON and tools failed.                                       |
 
@@ -220,9 +223,10 @@ December 5, 2026 (UTC), on `ai` 7.1.0 and `@ai-sdk/openai` 4.0.129 through `expe
 | Moonshot Kimi          | `createFoundryMoonshot` / `moonshot`   | `@ai-sdk/openai-compatible` |
 | Z.ai GLM               | `createFoundryZai` / `zai`             | `@ai-sdk/openai-compatible` |
 | Gemma                  | `createFoundryGemma` / `gemma`         | `@ai-sdk/openai`            |
+| Amazon Ergo            | `createFoundryAmazon` / `amazon`       | `@ai-sdk/openai`            |
 | Inkling                | `createFoundryInkling` / `inkling`     | `@ai-sdk/openai`            |
 
-DeepSeek, NVIDIA Nemotron, Qwen, Moonshot Kimi, and Z.ai GLM use `/api/v2/llm/proxy/openai/v1/chat/completions`. Gemma and Inkling use `/api/v2/llm/proxy/openai/v1/responses`. These factories accept only their maker's catalog aliases or raw language-model RIDs; a known RID from another maker is rejected. OpenAI, Anthropic, Google, and xAI forward unknown model strings unchanged. Grok uses the xAI Responses route. Foundry supplies upstream credentials; there is no endpoint fallback.
+DeepSeek, NVIDIA Nemotron, Qwen, Moonshot Kimi, and Z.ai GLM use `/api/v2/llm/proxy/openai/v1/chat/completions`. Amazon Ergo, Gemma and Inkling use `/api/v2/llm/proxy/openai/v1/responses`. These factories accept only their maker's catalog aliases or raw language-model RIDs; a known RID from another maker is rejected. OpenAI, Anthropic, Google, and xAI forward unknown model strings unchanged. Grok uses the xAI Responses route. Foundry supplies upstream credentials; there is no endpoint fallback.
 
 Use `MODEL_CATALOG` and `getModelMetadata(id)` from the installed package for IDs and metadata. Metadata such as `supportsVision` is not a live guarantee.
 

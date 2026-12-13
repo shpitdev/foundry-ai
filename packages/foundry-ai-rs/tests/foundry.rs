@@ -38,6 +38,7 @@ fn builds_proxy_requests_from_config_and_catalog() {
 fn routes_new_models_by_alias_and_rid() {
     for (alias, provider, route) in [
         ("gpt-6.3-astra", Provider::Openai, Route::OpenAiResponses),
+        ("ergo-1.0", Provider::Amazon, Route::OpenAiResponses),
         ("inkling-2-mini", Provider::Inkling, Route::OpenAiResponses),
         ("inkling-2-small", Provider::Inkling, Route::OpenAiResponses),
         ("glm-5.4", Provider::Zai, Route::OpenAiChatCompletions),
