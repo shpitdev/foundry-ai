@@ -4,7 +4,6 @@
     "declarationMap": true,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
-    "importHelpers": true,
     "isolatedModules": true,
     "lib": ["ES2022"],
     "module": "NodeNext",

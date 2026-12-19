@@ -1,14 +1,11 @@
-import type { AnthropicLanguageModelOptions } from '@ai-sdk/anthropic';
-import { webSearch } from '@exalabs/ai-sdk';
 import { type AnthropicModelId, loadFoundryConfig } from '@shpitdev/foundry-ai';
 import { createFoundryAnthropic } from '@shpitdev/foundry-ai/anthropic';
 import { type LanguageModelUsage, stepCountIs, ToolLoopAgent, tool } from 'ai';
 import { z } from 'zod';
-import { requireEnv } from '../base/config.js';
 import { logError, logValue } from '../base/logger.js';
+import { anthropicOptions } from './anthropic-options.js';
 import { logDevToolsHint, wrapWithDevTools } from './devtools-instrumentation.js';
-
-requireEnv('EXA_API_KEY');
+import { exaSearch } from './exa-search.js';
 
 type ProviderOptions = NonNullable<
   ConstructorParameters<typeof ToolLoopAgent>[0]['providerOptions']
@@ -70,12 +67,7 @@ For each company, find:
 Search for as many companies as you can at once. If initial results are thin for any company, do a follow-up search. If you spot something surprising or strategically notable, flag it for review. Keep the final answer tight with one markdown subsection per company.
 `.trim();
 const tools = {
-  webSearch: webSearch({
-    contents: {
-      text: { maxCharacters: 1200 },
-    },
-    numResults: 4,
-  }),
+  webSearch: exaSearch({ numResults: 4, maxCharacters: 1200 }),
   flagForReview: tool({
     description:
       'Flag a notable finding that deserves deeper analysis — unexpected partnerships, regulatory signals, or strategic pivots.',
@@ -91,14 +83,7 @@ const tools = {
   }),
 };
 const providerOptions: ProviderOptions = {
-  anthropic: {
-    thinking: {
-      type: 'adaptive',
-      display: 'summarized',
-    },
-    effort: 'high',
-    sendReasoning: true,
-  } satisfies AnthropicLanguageModelOptions,
+  anthropic: anthropicOptions(modelId),
 };
 const stepSummaries: Array<StepSummary> = [];
 let finishSummary: FinishSummary | undefined;

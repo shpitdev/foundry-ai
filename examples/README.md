@@ -6,7 +6,7 @@ From the repository root, set `FOUNDRY_URL` and `FOUNDRY_TOKEN` (or put them in 
 pnpm run example tool-calling openai
 ```
 
-The runner builds first and uses Bun when installed, otherwise Node with tsx.
+The runner builds the packages, then runs the example with Node and tsx.
 
 | Example name                     | Purpose                                                         |
 | -------------------------------- | --------------------------------------------------------------- |

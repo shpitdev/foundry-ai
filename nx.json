@@ -11,29 +11,26 @@
       "{workspaceRoot}/.oxfmtrc.json",
       "{workspaceRoot}/.oxlintrc.json"
     ],
+    "examples": ["{workspaceRoot}/examples/**", "{workspaceRoot}/tsconfig.json"],
     "workspaceLintFiles": [
       "{workspaceRoot}/.github/**",
       "{workspaceRoot}/AGENTS.md",
       "{workspaceRoot}/README.md",
       "{workspaceRoot}/SECURITY.md",
       "{workspaceRoot}/docs/**",
-      "{workspaceRoot}/examples/**",
+      "examples",
       "{workspaceRoot}/justfile",
       "{workspaceRoot}/opencode.jsonc",
-      "{workspaceRoot}/scripts/**",
-      "{workspaceRoot}/tsconfig.json"
+      "{workspaceRoot}/scripts/**"
     ],
     "default": ["{projectRoot}/**/*", "sharedGlobals"],
     "production": [
       "default",
       "!{projectRoot}/src/**/*.test.ts",
-      "!{projectRoot}/src/**/*.spec.ts",
       "!{projectRoot}/src/**/__tests__/**",
       "!{projectRoot}/test/**",
       "!{projectRoot}/vitest.config.ts",
       "!{projectRoot}/vitest.live.config.ts",
-      "!{projectRoot}/tsconfig.test.json",
-      "!{projectRoot}/tsconfig.typecheck.json",
       "!{workspaceRoot}/examples/**"
     ]
   },
