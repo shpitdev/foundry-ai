@@ -1,13 +1,16 @@
 ## 0.4.0 (2026-12-19)
 
-### 🚀 Features
+### Features
 
-- ⚠️  refresh Foundry models, AI SDK, Effect and tooling ([#125](https://github.com/shpitdev/foundry-ai/pull/125))
-- add Amazon Ergo 1.0 and check full Foundry catalog coverage ([#124](https://github.com/shpitdev/foundry-ai/pull/124))
+- Use Amazon Ergo 1.0 (`ergo-1.0`) with `@shpitdev/foundry-effect-ai/AmazonLanguageModel`. It uses OpenAI Responses and requires no additional dependencies. ([#124](https://github.com/shpitdev/foundry-ai/pull/124))
 
-### ⚠️  Breaking Changes
+### Breaking Changes
 
-- refresh Foundry models, AI SDK, Effect and tooling  ([#125](https://github.com/shpitdev/foundry-ai/pull/125))
+Replace these five aliases before upgrading. Confirm the replacement is available on your Foundry enrollment. ([#125](https://github.com/shpitdev/foundry-ai/pull/125))
+
+- Foundry scheduled `gpt-5.1-codex` and `gpt-5.1-codex-mini` for retirement. Try `gpt-5.3-codex`.
+- Foundry scheduled `gpt-realtime` for retirement. Try `gpt-realtime-2.1`.
+- `nemotron-3-nano-30b` and `nemotron-3-super-120b` returned 404 on both routes. Try `nemotron-3-ultra-550b`.
 
 ### ❤️ Thank You
 
