@@ -1,3 +1,18 @@
+## 0.4.0 (2026-12-19)
+
+### 🚀 Features
+
+- ⚠️  refresh Foundry models, AI SDK, Effect and tooling ([#125](https://github.com/shpitdev/foundry-ai/pull/125))
+- add Amazon Ergo 1.0 and check full Foundry catalog coverage ([#124](https://github.com/shpitdev/foundry-ai/pull/124))
+
+### ⚠️  Breaking Changes
+
+- refresh Foundry models, AI SDK, Effect and tooling  ([#125](https://github.com/shpitdev/foundry-ai/pull/125))
+
+### ❤️ Thank You
+
+- Anand Pant @anandpant
+
 ## 0.3.0 (2026-12-12)
 
 ### Features
