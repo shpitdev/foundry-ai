@@ -44,7 +44,7 @@ Foundry omits `object: "response"` in Responses payloads and omits `output` in i
 
 Offline SDK fetch tests cover the Responses URL, alias/RID routing, custom IDs, identity and registry calls, authentication/trace headers, store handling before generate/stream calls, cancellation, and Responses history/tool normalization. Recorded response/SSE fixtures test native schema adaptation, text/tool parsing, an executed tool round-trip, and the September stream shape that omitted reasoning-start events. They complement the dated live checks below.
 
-Run the affected manual survey with process-only `FOUNDRY_URL` and `FOUNDRY_TOKEN`:
+After `infisical login`, run the [manual survey](./README.md#run-manually) for Grok:
 
 ```sh
 LIVE_MODELS=xai pnpm run test:live -- language

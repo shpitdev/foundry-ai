@@ -13,12 +13,9 @@ import {
   DEFAULT_GOOGLE_MODEL,
   DEFAULT_OPENAI_MODEL,
   type ProviderName,
-  requireEnv,
   resolveCliModelId,
   resolveCliProvider,
 } from './config.js';
-
-export { requireEnv };
 
 export function createLanguageModel(
   provider = resolveCliProvider(),

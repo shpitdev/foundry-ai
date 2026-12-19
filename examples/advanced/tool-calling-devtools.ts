@@ -1,14 +1,11 @@
-import type { AnthropicLanguageModelOptions } from '@ai-sdk/anthropic';
-import { webSearch } from '@exalabs/ai-sdk';
 import { type AnthropicModelId, loadFoundryConfig } from '@shpitdev/foundry-ai';
 import { createFoundryAnthropic } from '@shpitdev/foundry-ai/anthropic';
 import { stepCountIs, streamText, tool } from 'ai';
 import { z } from 'zod';
-import { requireEnv } from '../base/config.js';
 import { logError, logValue } from '../base/logger.js';
+import { anthropicOptions } from './anthropic-options.js';
 import { logDevToolsHint, wrapWithDevTools } from './devtools-instrumentation.js';
-
-requireEnv('EXA_API_KEY');
+import { exaSearch } from './exa-search.js';
 
 type ProviderOptions = NonNullable<Parameters<typeof streamText>[0]['providerOptions']>;
 
@@ -23,12 +20,7 @@ const prompt =
 const system =
   'Use webSearch to gather enough evidence. Do not narrate your plan. After you have enough information, call saveCompanyProfile exactly once, then finish with a short cited summary. Do not stop after a search result without saving the profile.';
 const tools = {
-  webSearch: webSearch({
-    contents: {
-      text: { maxCharacters: 1500 },
-    },
-    numResults: 5,
-  }),
+  webSearch: exaSearch({ numResults: 5, maxCharacters: 1500 }),
   saveCompanyProfile: tool({
     description: 'Save a structured company profile after researching.',
     inputSchema: z.object({
@@ -46,15 +38,7 @@ const tools = {
   }),
 };
 const providerOptions: ProviderOptions = {
-  anthropic: {
-    thinking: {
-      type: 'adaptive',
-      display: 'summarized',
-    },
-    effort: 'high',
-    sendReasoning: true,
-    disableParallelToolUse: true,
-  } satisfies AnthropicLanguageModelOptions,
+  anthropic: { ...anthropicOptions(modelId), disableParallelToolUse: true },
 };
 
 const result = streamText({

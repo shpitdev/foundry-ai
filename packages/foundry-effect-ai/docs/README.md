@@ -1,26 +1,16 @@
-# Models and live test status
+# Effect AI live results
 
-**December 18, 2026 catalog:** 69 models: 63 language models, three embeddings and three realtime models. GPT-6.3 Astra and GLM-5.4 are now generally available.
+## December 18, 2026
 
-Foundry listed 97 models on the tested enrollment. We exclude 19 marked for retirement, four language models and two embeddings that the proxy rejected, and three transcription models without a standalone route. [GPT Transcribe](https://www.palantir.com/docs/foundry/aip/supported-llms/#available-audio-models) takes recorded audio only. Foundry returned HTTP 404 for a WAV upload to `/openai/v1/audio/transcriptions`.
+See the [shared model catalog](../../foundry-ai/docs/README.md) and [removed aliases and replacements](../../foundry-ai/docs/README.md#before-upgrading) before upgrading.
 
 **Live results with Effect 4.2.1:** 61 of 63 language models answered the text probe. Foundry returned `DisabledForUser` for `gpt-5.2-pro` and `gpt-5.4-pro`. Both remain listed. GPT-6.3 Astra and GLM-5.4 also passed streaming and tool calls. Grok 4.6 initially refused the one-word prompt for text and streaming. Both passed on separate reruns.
 
-All three embeddings passed. All three realtime models transcribed speech with `gpt-4o-mini-transcribe`, which Foundry plans to retire on June 1, 2027. We also tried `gpt-realtime-whisper` directly. It worked in some sessions, but Foundry rejected others because the model families did not match.
+All three embeddings passed. All three realtime models transcribed speech with `gpt-4o-mini-transcribe`. Foundry sometimes [rejected its replacement](../../../docs/foundry-llm-proxy.md#routes), `gpt-realtime-whisper`.
 
-### Before upgrading
+## December 12 additions (historical)
 
-| Removed aliases                                | Why                                                                                            | Alternative to try      |
-| ---------------------------------------------- | ---------------------------------------------------------------------------------------------- | ----------------------- |
-| `gpt-5.1-codex`, `gpt-5.1-codex-mini`          | Foundry lists April 30, 2027 as their retirement date.                                         | `gpt-5.3-codex`         |
-| `gpt-realtime`                                 | Foundry lists February 16, 2027 as its retirement date.                                        | `gpt-realtime-2.1`      |
-| `nemotron-3-nano-30b`, `nemotron-3-super-120b` | Neither appeared in this enrollment. Both returned HTTP 404 on Chat Completions and Responses. | `nemotron-3-ultra-550b` |
-
-### December 12 changes (historical catalog)
-
-Eight previously supported aliases are retiring. Replace `gpt-4.1`, `gpt-4.1-mini`, `gpt-4.1-nano`, `gpt-5`, `gpt-5-nano`, `gpt-5-codex`, `claude-opus-4.5` and `claude-sonnet-4.5` before upgrading. They are no longer in the catalog.
-
-All seven additions passed live text, streaming and tool calls on the routes below. Foundry also listed Llama 4 Scout and Maverick, but both returned 404 on Chat Completions and Responses.
+All seven additions passed text, streaming and tool calls at the time.
 
 | Alias                                          | Route                   | Live limits                                                                                                            |
 | ---------------------------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------- |
@@ -30,17 +20,15 @@ All seven additions passed live text, streaming and tool calls on the routes bel
 | `glm-5.4`                                      | OpenAI Chat Completions | Images rejected. High effort reported reasoning tokens but no separate reasoning text. Combined JSON and tools failed. |
 | `nemotron-3-nano-30b`, `nemotron-3-super-120b` | OpenAI Chat Completions | Images rejected. Combined JSON and tools failed.                                                                       |
 
-### December 5 results (historical catalog)
+## December 5 results (historical)
 
-**Sweep of December 5, 2026 (UTC):** `effect` 4.2.0, every model in the package's lists (68 language aliases, three embeddings and four realtime models) through `LIVE_MODELS=all pnpm run test:live:effect`: 789 cases, run serially, with an isolated rerun of every result that changed since November. **680 of 789 cases pass.** Of the 109 failures, 70 are routes or inputs Foundry refused and 39 are model behavior that matches November's results or failed the same way on rerun; none is an adapter bug.
+These tables include models [removed since the sweep](../../foundry-ai/docs/README.md#before-upgrading). With Effect 4.2.0, **680 of 789 cases passed** across 68 language models, three embeddings and four realtime models. Foundry refused 70 requests. The other 39 failures matched November’s results or repeated on rerun.
 
-[Install and use the package](../README.md). Results apply to the tested Foundry enrollment, not to every stack. Each cell is one probe run or its isolated rerun: a pass shows the request worked then, not that it is reliable. Live checks run manually; CI replays recorded fixtures and never calls Foundry.
-
-## Results
+We ran `LIVE_MODELS=all pnpm run test:live:effect` serially and reran each result that changed since November. Each cell shows one run or its isolated rerun on one enrollment. CI replays recorded fixtures and never calls Foundry.
 
 ✓ passed; × probe failed; R rejected by the proxy or vendor for this route or input (HTTP 400, or 404 when no backend serves it); A not available to this account (HTTP 404); — not tested. These are probe outcomes, not a list of model capabilities: a failure can come from the prompt, the model or the serving backend.
 
-Every language model runs the same cells from `test/capabilities.ts`. **Text** and **Stream** ask for one word, `hello`. **JSON** is `generateObject` for the capital of France. **Tools** and **Stream tools** take two requests: a tool call, then the answer from the tool result, replaying the first turn's reasoning. **JSON + tools** is `generateObject` with the same tool over two requests. **Image** sends an inline red PNG and requires the reply to name the color. **Reasoning** streams a short puzzle and requires visible reasoning text. Reasoning is on for Tools, Stream tools and Reasoning: OpenAI and xAI ask for `effort: 'medium'` and `summary: 'auto'`, Anthropic uses `{ type: 'adaptive', display: 'summarized' }` on Opus 4.7 and later and Claude 5 and 5.5, otherwise a 1,024-token budget, Gemini uses `thinkingLevel: 'HIGH'` with thought summaries, Nemotron and Qwen send `reasoning_effort: 'high'` (DeepSeek only for Reasoning), Kimi reasons by default, and Gemma has no setting. Models the catalog does not mark as reasoning get no reasoning settings and are not tested for it.
+Each language model ran the same [capability checks](../test/capabilities.ts). **Text** and **Stream** ask for one word, `hello`. **JSON** is `generateObject` for the capital of France. **Tools** and **Stream tools** take two requests: a tool call, then the answer from the tool result, replaying the first turn's reasoning. **JSON + tools** is `generateObject` with the same tool over two requests. **Image** sends an inline red PNG and requires the reply to name the color. **Reasoning** streams a short puzzle and requires visible reasoning text. Reasoning is on for Tools, Stream tools and Reasoning: OpenAI and xAI ask for `effort: 'medium'` and `summary: 'auto'`, Anthropic uses `{ type: 'adaptive', display: 'summarized' }` on Opus 4.7 and later and Claude 5 and 5.5, otherwise a 1,024-token budget, Gemini uses `thinkingLevel: 'HIGH'` with thought summaries, Nemotron and Qwen send `reasoning_effort: 'high'` (DeepSeek only for Reasoning), Kimi reasons by default, and Gemma has no setting. Models the catalog does not mark as reasoning get no reasoning settings and are not tested for it.
 
 ### OpenAI Responses
 
@@ -314,7 +302,7 @@ These tests are manual and excluded from CI. The default live run covers `gpt-re
 - Prompt caching controls: Anthropic `cache_control` is not forwarded, and Foundry rejects OpenAI's `prompt_cache_key`.
 - Anthropic `output_config.effort`, and PDF or plain-text documents.
 - Decision `locate` questions, which Foundry's decisions route does not offer.
-- xAI Chat Completions (the proxy rejects it), and Chat Completions for Anthropic, Google and xAI models.
+- Chat Completions for Anthropic, Google and xAI. Foundry rejected xAI Chat requests.
 - Catalog models without an adapter here: Llama 3.3 Nemotron Super 49B (Foundry serves it on neither OpenAI route), Schematic 7B, and the Snowflake and Llama embeddings.
 - `parallel_tool_calls`: Foundry rejects it on the open-weight Chat models (HTTP 400), so it is never sent.
 
@@ -330,7 +318,7 @@ LIVE_MODELS=all pnpm run test:live:effect                   # catalog sweep
 FOUNDRY_RECORD=1 pnpm run test:live:effect                  # re-record the default fixtures
 ```
 
-The defaults are the models in each row of `test/matrix.ts`: `gpt-6-luna` for the OpenAI modules and decisions, `claude-haiku-4.5` plus `claude-sonnet-5.5` for native JSON, `gemini-3.1-flash-lite`, `grok-4-6`, `deepseek-v3.2`, `nemotron-3-ultra-550b`, `qwen3-32b`, `kimi-k3.1-pro-highspeed`, `glm-5`, `gemma-4-31b`, `ergo-1.0`, `inkling-2-mini`, all three embeddings, `gpt-realtime-2.1`, and one bad-token and one unknown-model request per vendor route and for realtime. `LIVE_MODELS` takes a comma list of `all`, provider names (`openai`, `anthropic`, `google`, `xai`, `deepseek`, `nvidia`, `qwen`, `moonshot`, `zai`, `gemma`, `amazon`, `inkling`) or catalog model IDs; an unknown token fails the run. A sweep never records fixtures.
+The [test matrix](../test/matrix.ts) sets the default models for each module. `LIVE_MODELS` takes a comma-separated list of providers or catalog IDs, or `all`. Unknown values fail the run. A sweep never records fixtures.
 
 Test names are `<Module> live (<model>) > <cell>`. To run one cell, call Vitest directly so the pattern reaches it unchanged, and match the `>` separator:
 

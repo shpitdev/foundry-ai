@@ -14,5 +14,5 @@ export function wrapWithDevTools(model: WrappableModel): WrappableModel {
 export function logDevToolsHint() {
   const port = process.env.AI_SDK_DEVTOOLS_PORT ?? '4983';
   console.log(`\n  devtools: capturing to .devtools/generations.json`);
-  console.log(`  viewer:   npx @ai-sdk/devtools → http://localhost:${port}\n`);
+  console.log(`  viewer:   pnpm exec devtools → http://localhost:${port}\n`);
 }

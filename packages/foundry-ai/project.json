@@ -44,6 +44,7 @@
       }
     },
     "test": {
+      "inputs": ["default", "^default", "examples"],
       "executor": "nx:run-commands",
       "options": {
         "command": "pnpm exec vitest run --config packages/foundry-ai/vitest.config.ts",
@@ -67,15 +68,10 @@
       }
     },
     "typecheck": {
+      "inputs": ["default", "^default", "examples"],
       "executor": "nx:run-commands",
       "options": {
-        "commands": [
-          {
-            "command": "pnpm exec tsc --project packages/foundry-ai/tsconfig.typecheck.json --noEmit",
-            "description": "TypeScript typecheck"
-          }
-        ],
-        "parallel": false,
+        "command": "pnpm exec tsc -p packages/foundry-ai/tsconfig.json",
         "cwd": "{workspaceRoot}"
       }
     }

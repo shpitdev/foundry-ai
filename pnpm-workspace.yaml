@@ -7,10 +7,8 @@ minimumReleaseAgeIgnoreMissingTime: false
 blockExoticSubdeps: true
 strictDepBuilds: true
 allowBuilds:
-  '@swc/core': true
   esbuild: true
   nx: true
 
 overrides:
-  '@exalabs/ai-sdk@2.1.0>zod': 4.6.7
   'minimatch@11.0.8': 11.0.17

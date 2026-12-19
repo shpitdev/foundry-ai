@@ -14,7 +14,6 @@
     "noUncheckedIndexedAccess": true,
     "noPropertyAccessFromIndexSignature": true,
     "noUnusedParameters": true,
-    "importHelpers": false,
     "incremental": true,
     "tsBuildInfoFile": "../../out-tsc/packages/foundry-effect-ai/tsconfig.tsbuildinfo",
     "plugins": [
