@@ -116,8 +116,7 @@ export const EMBEDDING_DIMENSIONS: Record<KnownOpenAIEmbeddingModelId, number> =
 };
 
 export const prompts = {
-  text: (provider: string) =>
-    `Reply with exactly "${provider.toUpperCase()}: Foundry capability checks are running."`,
+  text: 'What is the capital of France?',
   stream: (provider: string) =>
     `Write exactly one short sentence that mentions ${provider} and Foundry proxy routing.`,
   json: `Return a JSON object by copying these supplied field values exactly, without inventing clinical details: ${JSON.stringify(expectedSignal)}`,

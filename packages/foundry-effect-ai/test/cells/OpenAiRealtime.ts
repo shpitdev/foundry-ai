@@ -242,7 +242,11 @@ export const cellsFor = (model: string): Readonly<Record<string, Cell>> => ({
         yield* configure(session, {
           type: 'realtime',
           audio: {
-            input: { format: pcm, turn_detection: null, transcription: { model: 'whisper-1' } },
+            input: {
+              format: pcm,
+              turn_detection: null,
+              transcription: { model: 'gpt-4o-mini-transcribe' },
+            },
           },
         });
         yield* session.send({ type: 'input_audio_buffer.append', audio: audio.toString('base64') });
@@ -251,11 +255,11 @@ export const cellsFor = (model: string): Readonly<Record<string, Cell>> => ({
         const events = yield* until(session, completed);
         expect(events.at(-1)).toMatchObject({
           type: completed,
-          transcript: expect.stringMatching(/hello world/iu),
+          transcript: expect.stringMatching(/hello,? world/iu),
         });
         if (!env.live) {
           expect(joined(events, 'conversation.item.input_audio_transcription.delta')).toMatch(
-            /hello world/iu,
+            /hello,? world/iu,
           );
         }
       }),

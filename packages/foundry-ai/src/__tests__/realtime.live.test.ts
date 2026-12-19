@@ -158,7 +158,7 @@ describe.skipIf(models.length === 0)('realtime', () => {
               outputModalities: ['text'],
               turnDetection: { type: 'disabled' },
               inputAudioFormat: { type: 'audio/pcm', rate: 24000 },
-              inputAudioTranscription: { model: 'whisper-1' },
+              inputAudioTranscription: { model: 'gpt-4o-mini-transcribe' },
             },
           });
           await waitFor('session-updated');

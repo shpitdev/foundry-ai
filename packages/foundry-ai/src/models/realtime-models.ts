@@ -2,16 +2,6 @@ import type { ModelDefinition } from '../types.js';
 import { catalogModelIds, createProviderModelCatalog } from './metadata.js';
 
 const definitions = {
-  'gpt-realtime': {
-    rid: 'ri.language-model-service..language-model.gpt-realtime',
-    modelIdentifier: 'GPT_REALTIME',
-    displayName: 'GPT Realtime',
-    lifecycle: 'experimental',
-    inputTypes: ['OPEN_AI_REALTIME'],
-    trainingCutoffDate: '2023-10-01T00:00:00Z',
-    performance: { cost: 'HIGH', modelClass: 'HEAVYWEIGHT', speed: 'HIGH' },
-    externalUrl: 'https://platform.openai.com/docs/models/gpt-realtime',
-  },
   'gpt-realtime-1.5': {
     rid: 'ri.language-model-service..language-model.gpt-realtime-1-5',
     modelIdentifier: 'GPT_REALTIME_1_5',

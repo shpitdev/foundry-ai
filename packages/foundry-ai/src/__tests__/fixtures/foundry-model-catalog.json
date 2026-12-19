@@ -443,7 +443,7 @@
     "rid": "ri.language-model-service..language-model.gpt-5-1-codex",
     "modelIdentifier": "GPT_5_1_CODEX",
     "displayName": "GPT-5.1 Codex",
-    "lifecycle": "ga",
+    "lifecycle": "sunset",
     "trainingCutoffDate": "2024-09-30T00:00:00Z",
     "performance": {
       "cost": "HIGH",
@@ -456,7 +456,7 @@
     "rid": "ri.language-model-service..language-model.gpt-5-1-codex-mini",
     "modelIdentifier": "GPT_5_1_CODEX_MINI",
     "displayName": "GPT-5.1 Codex mini",
-    "lifecycle": "ga",
+    "lifecycle": "sunset",
     "trainingCutoffDate": "2024-09-30T00:00:00Z",
     "performance": {
       "cost": "LOW",
@@ -856,7 +856,7 @@
     "rid": "ri.language-model-service..language-model.gpt-4-o-mini-transcribe",
     "modelIdentifier": "GPT_4_O_MINI_TRANSCRIBE",
     "displayName": "GPT-4o mini Transcribe",
-    "lifecycle": "experimental",
+    "lifecycle": "sunset",
     "trainingCutoffDate": "2024-06-01T00:00:00Z",
     "performance": {
       "cost": "LOW",
@@ -868,7 +868,7 @@
     "rid": "ri.language-model-service..language-model.gpt-4-o-transcribe",
     "modelIdentifier": "GPT_4_O_TRANSCRIBE",
     "displayName": "GPT-4o Transcribe",
-    "lifecycle": "experimental",
+    "lifecycle": "sunset",
     "trainingCutoffDate": "2024-06-01T00:00:00Z",
     "performance": {
       "cost": "LOW",
@@ -880,7 +880,7 @@
     "rid": "ri.language-model-service..language-model.gpt-4-o-transcribe-diarize",
     "modelIdentifier": "GPT_4_O_TRANSCRIBE_DIARIZE",
     "displayName": "GPT-4o Transcribe Diarize",
-    "lifecycle": "experimental",
+    "lifecycle": "sunset",
     "trainingCutoffDate": "2024-06-01T00:00:00Z",
     "performance": {
       "cost": "LOW",
@@ -892,7 +892,7 @@
     "rid": "ri.language-model-service..language-model.whisper-1",
     "modelIdentifier": "OPENAI_WHISPER_1",
     "displayName": "Whisper 1",
-    "lifecycle": "ga",
+    "lifecycle": "sunset",
     "performance": {
       "cost": "LOW",
       "modelClass": "SPECIALIZED_AUDIO"
@@ -903,7 +903,7 @@
     "rid": "ri.language-model-service..language-model.gpt-realtime",
     "modelIdentifier": "GPT_REALTIME",
     "displayName": "GPT Realtime",
-    "lifecycle": "experimental",
+    "lifecycle": "sunset",
     "trainingCutoffDate": "2023-10-01T00:00:00Z",
     "performance": {
       "cost": "HIGH",
@@ -1157,65 +1157,10 @@
     "externalUrl": "https://developers.openai.com/api/docs/models/gpt-realtime-whisper"
   },
   {
-    "rid": "ri.language-model-service..language-model.llama-4-maverick-17b-128e-instruct",
-    "modelIdentifier": "LLAMA_4_MAVERICK_17B_128E_INSTRUCT",
-    "displayName": "Llama 4 Maverick 17b 128E Instruct",
-    "lifecycle": "ga",
-    "trainingCutoffDate": "2024-08-31T00:00:00Z",
-    "performance": {
-      "cost": "LOW",
-      "modelClass": "LIGHTWEIGHT",
-      "speed": "LOW"
-    },
-    "externalUrl": "https://www.llama.com/docs/model-cards-and-prompt-formats/llama4/",
-    "modelCreator": "META"
-  },
-  {
-    "rid": "ri.language-model-service..language-model.llama-4-scout-17b-16e-instruct",
-    "modelIdentifier": "LLAMA_4_SCOUT_17B_16E_INSTRUCT",
-    "displayName": "Llama 4 Scout 17b 16E Instruct",
-    "lifecycle": "ga",
-    "trainingCutoffDate": "2024-08-31T00:00:00Z",
-    "performance": {
-      "cost": "LOW",
-      "modelClass": "LIGHTWEIGHT",
-      "speed": "HIGH"
-    },
-    "externalUrl": "https://www.llama.com/docs/model-cards-and-prompt-formats/llama4/",
-    "modelCreator": "META"
-  },
-  {
-    "rid": "ri.language-model-service..language-model.nemotron-3-nano-30b",
-    "modelIdentifier": "NEMOTRON_3_NANO_30B",
-    "displayName": "NVIDIA Nemotron 3 Nano 30B",
-    "lifecycle": "ga",
-    "performance": {
-      "cost": "LOW",
-      "modelClass": "REASONING",
-      "speed": "MEDIUM"
-    },
-    "externalUrl": "https://build.nvidia.com/nvidia/nemotron-3-nano-30b-a3b/modelcard",
-    "modelCreator": "NVIDIA"
-  },
-  {
-    "rid": "ri.language-model-service..language-model.nemotron-3-super-120b",
-    "modelIdentifier": "NEMOTRON_3_SUPER_120B",
-    "displayName": "NVIDIA Nemotron 3 Super 120B",
-    "lifecycle": "ga",
-    "trainingCutoffDate": "2025-06-01T00:00:00Z",
-    "performance": {
-      "cost": "LOW",
-      "modelClass": "REASONING",
-      "speed": "MEDIUM"
-    },
-    "externalUrl": "https://build.nvidia.com/nvidia/nemotron-3-super-120b-a12b/modelcard",
-    "modelCreator": "NVIDIA"
-  },
-  {
     "rid": "ri.language-model-service..language-model.gpt-6-3-astra",
     "modelIdentifier": "GPT_6_3_ASTRA",
     "displayName": "GPT-6.3 Astra",
-    "lifecycle": "experimental",
+    "lifecycle": "ga",
     "trainingCutoffDate": "2026-05-18T00:00:00Z",
     "performance": {
       "cost": "HIGH",
@@ -1253,7 +1198,7 @@
     "rid": "ri.language-model-service..language-model.glm-5-4",
     "modelIdentifier": "GLM_5_4",
     "displayName": "Z.ai GLM-5.4",
-    "lifecycle": "experimental",
+    "lifecycle": "ga",
     "performance": {
       "cost": "LOW",
       "modelClass": "REASONING",
@@ -1275,5 +1220,16 @@
     },
     "externalUrl": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
     "modelCreator": "AMAZON"
+  },
+  {
+    "rid": "ri.language-model-service..language-model.gpt-transcribe",
+    "modelIdentifier": "GPT_TRANSCRIBE",
+    "displayName": "GPT Transcribe",
+    "lifecycle": "experimental",
+    "performance": {
+      "cost": "LOW",
+      "modelClass": "SPECIALIZED_AUDIO"
+    },
+    "externalUrl": "https://developers.openai.com/api/docs/models/gpt-transcribe"
   }
 ]

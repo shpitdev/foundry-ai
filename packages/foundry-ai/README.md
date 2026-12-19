@@ -78,7 +78,7 @@ Server environment configuration is the validated runtime path. Palantir TSv1/TS
 
 ## Decisions (GPT-6 Luna)
 
-`openai.decisionModel('gpt-6-luna')` routes AI SDK's `experimental_decide` through Foundry's OpenAI `/decisions` proxy. Verified with `ai` 7.1.0 and `@ai-sdk/openai` 4.0.129; earlier SDK 7 releases had incompatible experimental decision contracts, and an `@ai-sdk/openai` without `decisionModel` throws.
+`openai.decisionModel('gpt-6-luna')` routes AI SDK's `experimental_decide` through Foundry's OpenAI `/decisions` proxy. Verified with `ai` 7.1.14 and `@ai-sdk/openai` 4.0.140; earlier SDK 7 releases had incompatible experimental decision contracts, and an `@ai-sdk/openai` without `decisionModel` throws.
 
 ```ts
 import { experimental_decide as decide } from 'ai';
@@ -101,7 +101,7 @@ Boolean, choice, and score questions are supported. Do not set `providerOptions.
 
 ## Realtime (AI SDK 7 only)
 
-Use `createFoundryRealtime` and `createFoundryRealtimeSetup` from `@shpitdev/foundry-ai/realtime` with `gpt-realtime`, `gpt-realtime-1.5`, `gpt-realtime-2.1`, or `gpt-realtime-2.1-mini`. Install `ai@7` and `@ai-sdk/openai@4`; this subpath uses the SDK's experimental realtime interface and does not support SDK 6.
+Use `createFoundryRealtime` and `createFoundryRealtimeSetup` from `@shpitdev/foundry-ai/realtime` with `gpt-realtime-1.5`, `gpt-realtime-2.1`, or `gpt-realtime-2.1-mini`. Install `ai@7` and `@ai-sdk/openai@4`; this subpath uses the SDK's experimental realtime interface and does not support SDK 6.
 
 Foundry authenticates WebSockets with the current user's access token. It does not use OpenAI's client-secret endpoint. See [realtime setup and live results](./docs/README.md#realtime) for the browser flow and the manual test command.
 

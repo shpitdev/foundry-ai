@@ -3,7 +3,6 @@
  * RID, and the adapter reads nothing else, so the entries are empty.
  */
 export const models = {
-  'gpt-realtime': {},
   'gpt-realtime-1.5': {},
   'gpt-realtime-2.1': {},
   'gpt-realtime-2.1-mini': {},

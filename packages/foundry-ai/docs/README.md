@@ -1,14 +1,26 @@
 # Models and live test status
 
-**December 12, 2026 catalog:** 74 entries: 67 language aliases, three embeddings and four realtime models.
+**December 18, 2026 catalog:** 69 models: 63 language models, three embeddings and three realtime models. GPT-6.3 Astra and GLM-5.4 are now generally available.
 
-Foundry lists 100 models. The catalog excludes 12 marked for retirement, six transcription models, six language models unavailable through the proxy and two unsupported embeddings.
+Foundry listed 97 models on the tested enrollment. We exclude 19 marked for retirement, four language models and two embeddings that the proxy rejected, and three transcription models without a standalone route. [GPT Transcribe](https://www.palantir.com/docs/foundry/aip/supported-llms/#available-audio-models) takes recorded audio only. Foundry returned HTTP 404 for a WAV upload to `/openai/v1/audio/transcriptions`.
+
+**Live results with AI SDK 7.1.14:** 61 of 63 language models answered the text probe. Foundry returned `DisabledForUser` for `gpt-5.2-pro` and `gpt-5.4-pro`. Both remain listed. GPT-6.3 Astra and GLM-5.4 also passed streaming and tool calls. The text probe now asks for the capital of France. Three Grok models refused to repeat the old test phrase but answered the question.
+
+All three embeddings passed. All three realtime models transcribed speech with `gpt-4o-mini-transcribe`, which Foundry plans to retire on June 1, 2027. We also tried `gpt-realtime-whisper` directly. It worked in some sessions, but Foundry rejected others because the model families did not match.
+
+### Before upgrading
+
+| Removed aliases                                | Why                                                                                            | Alternative to try      |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------- | ----------------------- |
+| `gpt-5.1-codex`, `gpt-5.1-codex-mini`          | Foundry lists April 30, 2027 as their retirement date.                                         | `gpt-5.3-codex`         |
+| `gpt-realtime`                                 | Foundry lists February 16, 2027 as its retirement date.                                        | `gpt-realtime-2.1`      |
+| `nemotron-3-nano-30b`, `nemotron-3-super-120b` | Neither appeared in this enrollment. Both returned HTTP 404 on Chat Completions and Responses. | `nemotron-3-ultra-550b` |
+
+### December 12 changes (historical catalog)
 
 Eight previously supported aliases are retiring. Replace `gpt-4.1`, `gpt-4.1-mini`, `gpt-4.1-nano`, `gpt-5`, `gpt-5-nano`, `gpt-5-codex`, `claude-opus-4.5` and `claude-sonnet-4.5` before upgrading. They are no longer in the catalog.
 
-### December 12 additions
-
-All seven models passed live text, streaming and tool calls on the routes below. Foundry also lists Llama 4 Scout and Maverick, but both returned 404 on Chat Completions and Responses.
+All seven additions passed live text, streaming and tool calls on the routes below. Foundry also listed Llama 4 Scout and Maverick, but both returned 404 on Chat Completions and Responses.
 
 | Alias                                          | Route                   | Live limits                                                                            |
 | ---------------------------------------------- | ----------------------- | -------------------------------------------------------------------------------------- |
@@ -167,7 +179,7 @@ Requires `ai@7` and `@ai-sdk/openai@4`. The SDK realtime interface remains exper
 | `gpt-realtime-2.1`      | ✓       | ✓    | ✓                      | ✓            | ✓           |
 | `gpt-realtime-2.1-mini` | ✓       | ✓    | ✓                      | ✓            | ✓           |
 
-Live probes use SDK 7.1.0 and OpenAI 4.0.129 event serialization and parsing over Foundry WebSockets. Audio is generated 24 kHz PCM, then sent to a fresh session which must recognize the spoken phrase without its text history. GPT Realtime 1.5 closed the socket with code 1011 (server error) in the sweep and the first rerun, and on the previous SDK versions, then passed twice. Browser microphone capture, speaker playback, interruptions, and long-running sessions were not tested.
+The December 5 probes used SDK 7.1.0 and OpenAI 4.0.129 event serialization and parsing over Foundry WebSockets. Audio is generated 24 kHz PCM, then sent to a fresh session which must recognize the spoken phrase without its text history. GPT Realtime 1.5 closed the socket with code 1011 (server error) in the sweep and the first rerun, and on the previous SDK versions, then passed twice. Browser microphone capture, speaker playback, interruptions, and long-running sessions were not tested.
 
 See [realtime setup](#realtime-setup) for authentication, examples, and the manual test command.
 
@@ -270,7 +282,7 @@ const model = createFoundryRealtime({ foundryUrl })('gpt-realtime-2.1');
 // experimental_useRealtime({ model, api: { token: '/api/realtime/setup' } })
 ```
 
-Set `inputAudioTranscription: { model: 'whisper-1' }` in the realtime session config to receive the user's speech as `input-transcription-completed` events.
+Set `inputAudioTranscription: { model: 'gpt-4o-mini-transcribe' }` in the realtime session config to receive the user's speech as `input-transcription-completed` events.
 
 For server-side use, [the realtime example](https://github.com/shpitdev/foundry-ai/blob/main/examples/advanced/realtime.ts) shows a direct WebSocket connection. Realtime IDs are excluded from the HTTP language-model survey and rejected by `createFoundryOpenAI`; use the realtime factory instead. API names are used on this endpoint, including the dot in `gpt-realtime-1.5`, rather than model RIDs.
 
@@ -278,7 +290,7 @@ For server-side use, [the realtime example](https://github.com/shpitdev/foundry-
 pnpm run example realtime gpt-realtime-2.1
 pnpm run test:live -- realtime
 LIVE_MODELS=gpt-realtime-1.5 pnpm run test:live -- realtime
-# All four realtime models:
+# All three realtime models:
 LIVE_MODELS=openai pnpm run test:live -- realtime
 ```
 
