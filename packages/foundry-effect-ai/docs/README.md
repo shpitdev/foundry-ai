@@ -1,14 +1,26 @@
 # Models and live test status
 
-**December 12, 2026 catalog:** 74 entries: 67 language aliases, three embeddings and four realtime models.
+**December 18, 2026 catalog:** 69 models: 63 language models, three embeddings and three realtime models. GPT-6.3 Astra and GLM-5.4 are now generally available.
 
-Foundry lists 100 models. The catalog excludes 12 marked for retirement, six transcription models, six language models unavailable through the proxy and two unsupported embeddings.
+Foundry listed 97 models on the tested enrollment. We exclude 19 marked for retirement, four language models and two embeddings that the proxy rejected, and three transcription models without a standalone route. [GPT Transcribe](https://www.palantir.com/docs/foundry/aip/supported-llms/#available-audio-models) takes recorded audio only. Foundry returned HTTP 404 for a WAV upload to `/openai/v1/audio/transcriptions`.
+
+**Live results with Effect 4.2.1:** 61 of 63 language models answered the text probe. Foundry returned `DisabledForUser` for `gpt-5.2-pro` and `gpt-5.4-pro`. Both remain listed. GPT-6.3 Astra and GLM-5.4 also passed streaming and tool calls. Grok 4.6 initially refused the one-word prompt for text and streaming. Both passed on separate reruns.
+
+All three embeddings passed. All three realtime models transcribed speech with `gpt-4o-mini-transcribe`, which Foundry plans to retire on June 1, 2027. We also tried `gpt-realtime-whisper` directly. It worked in some sessions, but Foundry rejected others because the model families did not match.
+
+### Before upgrading
+
+| Removed aliases                                | Why                                                                                            | Alternative to try      |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------- | ----------------------- |
+| `gpt-5.1-codex`, `gpt-5.1-codex-mini`          | Foundry lists April 30, 2027 as their retirement date.                                         | `gpt-5.3-codex`         |
+| `gpt-realtime`                                 | Foundry lists February 16, 2027 as its retirement date.                                        | `gpt-realtime-2.1`      |
+| `nemotron-3-nano-30b`, `nemotron-3-super-120b` | Neither appeared in this enrollment. Both returned HTTP 404 on Chat Completions and Responses. | `nemotron-3-ultra-550b` |
+
+### December 12 changes (historical catalog)
 
 Eight previously supported aliases are retiring. Replace `gpt-4.1`, `gpt-4.1-mini`, `gpt-4.1-nano`, `gpt-5`, `gpt-5-nano`, `gpt-5-codex`, `claude-opus-4.5` and `claude-sonnet-4.5` before upgrading. They are no longer in the catalog.
 
-### December 12 additions
-
-All seven models passed live text, streaming and tool calls on the routes below. Foundry also lists Llama 4 Scout and Maverick, but both returned 404 on Chat Completions and Responses.
+All seven additions passed live text, streaming and tool calls on the routes below. Foundry also listed Llama 4 Scout and Maverick, but both returned 404 on Chat Completions and Responses.
 
 | Alias                                          | Route                   | Live limits                                                                                                            |
 | ---------------------------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------- |
@@ -261,7 +273,7 @@ Every language model runs the same cells from `test/capabilities.ts`. **Text** a
 | `gpt-realtime-2.1`      | ✓       | ✓    | ✓                      | ✓            | ✓           |
 | `gpt-realtime-2.1-mini` | ✓       | ✓    | ✓                      | ✓            | ✓           |
 
-The cells are the AI SDK realtime suite's probes, one session each. **Connect** waits for `session.created`. **Text** asks for `READY`. **Tool result round-trip** has the model call `lookupCode`; `handleToolCalls` runs the toolkit handler and asks for the answer, which must quote the code. **Audio output** asks for a spoken sentence as 24 kHz PCM and checks the audio and its transcript. **Audio input** sends that audio to a fresh session, which must repeat the phrase. **Input transcription** sends a fixed spoken clip and checks the completed `whisper-1` transcript without asking the model to reply. It passed live on all four models. Voice activity detection, microphone capture, playback, interruptions and long sessions are not tested. See [realtime setup](#realtime-setup).
+The December 5 sweep used the AI SDK realtime suite's probes, one session each. **Connect** waits for `session.created`. **Text** asks for `READY`. **Tool result round-trip** has the model call `lookupCode`; `handleToolCalls` runs the toolkit handler and asks for the answer, which must quote the code. **Audio output** asks for a spoken sentence as 24 kHz PCM and checks the audio and its transcript. **Audio input** sends that audio to a fresh session, which must repeat the phrase. **Input transcription** sends a fixed spoken clip and checks the completed `whisper-1` transcript without asking the model to reply. It passed live on all four models. Voice activity detection, microphone capture, playback, interruptions and long sessions are not tested. See [realtime setup](#realtime-setup).
 
 ### Transport
 
@@ -275,7 +287,7 @@ The token must be the current user's own Foundry OAuth token with the `language-
 
 Provide a `Socket.WebSocketConstructor`: `Socket.layerWebSocketConstructorGlobal` from `effect/socket/Socket` works in browsers, Node 22 and later, Deno and Bun. The [package README](../README.md#realtime) has an example.
 
-These tests are manual and excluded from CI. The default live run covers `gpt-realtime-2.1`; `LIVE_MODELS=openai` includes all four realtime models.
+These tests are manual and excluded from CI. The default live run covers `gpt-realtime-2.1`; `LIVE_MODELS=openai` includes all three realtime models.
 
 ## Foundry quirks the adapters handle
 

@@ -17,27 +17,6 @@ const NVIDIA_MODEL_DEFINITIONS = {
     externalUrl: 'https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b/modelcard',
     modelCreator: 'NVIDIA',
   },
-  'nemotron-3-super-120b': {
-    rid: 'ri.language-model-service..language-model.nemotron-3-super-120b',
-    modelIdentifier: 'NEMOTRON_3_SUPER_120B',
-    displayName: 'NVIDIA Nemotron 3 Super 120B',
-    lifecycle: 'ga',
-    trainingCutoffDate: '2025-06-01T00:00:00Z',
-    performance: { cost: 'LOW', modelClass: 'REASONING', speed: 'MEDIUM' },
-    externalUrl: 'https://build.nvidia.com/nvidia/nemotron-3-super-120b-a12b/modelcard',
-    modelCreator: 'NVIDIA',
-    inputTypes: ['GENERIC_CHAT_COMPLETION'],
-  },
-  'nemotron-3-nano-30b': {
-    rid: 'ri.language-model-service..language-model.nemotron-3-nano-30b',
-    modelIdentifier: 'NEMOTRON_3_NANO_30B',
-    displayName: 'NVIDIA Nemotron 3 Nano 30B',
-    lifecycle: 'ga',
-    performance: { cost: 'LOW', modelClass: 'REASONING', speed: 'MEDIUM' },
-    externalUrl: 'https://build.nvidia.com/nvidia/nemotron-3-nano-30b-a3b/modelcard',
-    modelCreator: 'NVIDIA',
-    inputTypes: ['GENERIC_CHAT_COMPLETION'],
-  },
 } as const satisfies Record<string, ModelDefinition>;
 
 export const NVIDIA_MODELS = createProviderModelCatalog('nvidia', NVIDIA_MODEL_DEFINITIONS);

@@ -26,7 +26,7 @@ const ZAI_MODEL_DEFINITIONS = {
     rid: 'ri.language-model-service..language-model.glm-5-4',
     modelIdentifier: 'GLM_5_4',
     displayName: 'Z.ai GLM-5.4',
-    lifecycle: 'experimental',
+    lifecycle: 'ga',
     performance: { cost: 'LOW', modelClass: 'REASONING', speed: 'MEDIUM' },
     externalUrl: 'https://docs.z.ai/guides/llm/glm-5.4',
     modelCreator: 'Z_AI',

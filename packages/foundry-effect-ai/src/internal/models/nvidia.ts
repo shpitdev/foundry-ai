@@ -3,8 +3,4 @@ export const models = {
   'nemotron-3-ultra-550b': {
     rid: 'ri.language-model-service..language-model.nemotron-3-ultra-550b-a55b-nvfp4',
   },
-  'nemotron-3-super-120b': {
-    rid: 'ri.language-model-service..language-model.nemotron-3-super-120b',
-  },
-  'nemotron-3-nano-30b': { rid: 'ri.language-model-service..language-model.nemotron-3-nano-30b' },
 } as const;

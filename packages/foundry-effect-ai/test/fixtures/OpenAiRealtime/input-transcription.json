@@ -48,7 +48,7 @@
             "truncation": "auto",
             "object": "realtime.session",
             "id": "redacted-id-2",
-            "expires_at": 1795314018
+            "expires_at": 1797644167
           },
           "type": "session.created"
         }
@@ -66,7 +66,7 @@
                 },
                 "turn_detection": null,
                 "transcription": {
-                  "model": "whisper-1"
+                  "model": "gpt-4o-mini-transcribe"
                 }
               }
             }
@@ -87,7 +87,7 @@
                 "noise_reduction": null,
                 "transcription": {
                   "language": null,
-                  "model": "whisper-1",
+                  "model": "gpt-4o-mini-transcribe",
                   "prompt": null
                 },
                 "turn_detection": null
@@ -115,7 +115,7 @@
             "truncation": "auto",
             "object": "realtime.session",
             "id": "redacted-id-2",
-            "expires_at": 1795314018
+            "expires_at": 1797644167
           },
           "type": "session.updated"
         }
@@ -183,24 +183,54 @@
           "item_id": "redacted-id-5",
           "type": "conversation.item.input_audio_transcription.delta",
           "content_index": 0,
-          "delta": "Hello World.",
-          "obfuscation": "w3MK"
+          "delta": "Hello",
+          "obfuscation": "wIFzT64rVz8"
+        }
+      },
+      {
+        "received": {
+          "event_id": "redacted-id-9",
+          "item_id": "redacted-id-5",
+          "type": "conversation.item.input_audio_transcription.delta",
+          "content_index": 0,
+          "delta": ",",
+          "obfuscation": "bViHl6RqCdBpF1w"
+        }
+      },
+      {
+        "received": {
+          "event_id": "redacted-id-10",
+          "item_id": "redacted-id-5",
+          "type": "conversation.item.input_audio_transcription.delta",
+          "content_index": 0,
+          "delta": " world",
+          "obfuscation": "EY37YNIIkh"
+        }
+      },
+      {
+        "received": {
+          "event_id": "redacted-id-11",
+          "item_id": "redacted-id-5",
+          "type": "conversation.item.input_audio_transcription.delta",
+          "content_index": 0,
+          "delta": ".",
+          "obfuscation": "4JJFyDBk5jiBoOr"
         }
       },
       {
         "received": {
           "content_index": 0,
-          "event_id": "redacted-id-9",
+          "event_id": "redacted-id-12",
           "item_id": "redacted-id-5",
-          "transcript": "Hello World.",
+          "transcript": "Hello, world.",
           "type": "conversation.item.input_audio_transcription.completed",
           "usage": {
-            "input_tokens": 0,
-            "output_tokens": 0,
-            "total_tokens": 0,
+            "input_tokens": 9,
+            "output_tokens": 6,
+            "total_tokens": 15,
             "type": "tokens",
             "input_token_details": {
-              "audio_tokens": 0,
+              "audio_tokens": 9,
               "text_tokens": 0
             }
           }

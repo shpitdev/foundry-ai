@@ -7,7 +7,7 @@ pnpm add @shpitdev/foundry-ai ai@7 @ai-sdk/xai@5
 # AI SDK 6: use ai@6 with @ai-sdk/xai@3.
 ```
 
-The tested native versions are `5.0.57` for SDK 7 and `3.0.132` for SDK 6; the supported late beta matrix uses `4.0.0-beta.76`. Version 5 dropped the xAI Chat Completions model, which this adapter never used.
+The tested native versions are `5.0.67` for SDK 7 and `3.0.132` for SDK 6; the supported late beta matrix uses `4.0.0-beta.76`. Version 5 dropped the xAI Chat Completions model, which this adapter never used.
 
 ```ts
 import { loadFoundryConfig } from '@shpitdev/foundry-ai';

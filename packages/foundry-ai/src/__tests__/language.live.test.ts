@@ -91,12 +91,12 @@ describe.skipIf(languageModels.length === 0)('language', () => {
     it(`${provider}:${modelId}: Text`, async () => {
       const result = await generateText({
         model: model(),
-        prompt: prompts.text(provider),
+        prompt: prompts.text,
         maxOutputTokens,
         providerOptions: options('baseline'),
       });
 
-      expect(result.text.toLowerCase()).toContain(provider);
+      expect(result.text).toMatch(/\bParis\b/iu);
     });
 
     it(`${provider}:${modelId}: Stream`, async () => {
@@ -294,12 +294,7 @@ function getProviderOptions(
   return undefined;
 }
 
-const OPENAI_MEDIUM_VERBOSITY_MODELS = new Set([
-  'gpt-5.1-codex',
-  'gpt-5.1-codex-mini',
-  'gpt-5.4-mini',
-  'gpt-5.4-nano',
-]);
+const OPENAI_MEDIUM_VERBOSITY_MODELS = new Set(['gpt-5.4-mini', 'gpt-5.4-nano']);
 const OPENAI_LOW_EFFORT_MODELS = new Set(['gpt-5.2', 'gpt-5.4', 'gpt-5.4-mini', 'gpt-5.4-nano']);
 /** Only these accept `minimal`; GPT-6 Luna and newer models reject it. */
 const OPENAI_MINIMAL_EFFORT_MODELS = new Set(['gpt-5-mini']);

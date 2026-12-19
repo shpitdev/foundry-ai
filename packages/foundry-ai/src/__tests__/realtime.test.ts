@@ -28,14 +28,14 @@ describe('Foundry realtime', () => {
 
   it('does not send credentials to a different host, path, model or protocol', () => {
     for (const url of [
-      'wss://attacker.example/language-model-service/ws/v1/open-ai/realtime?model=gpt-realtime',
-      `${foundryUrl}/language-model-service/ws/v1/open-ai/realtime?model=gpt-realtime`,
-      `${foundryUrl.replace('https:', 'wss:')}/v1/realtime?model=gpt-realtime`,
+      'wss://attacker.example/language-model-service/ws/v1/open-ai/realtime?model=gpt-realtime-1.5',
+      `${foundryUrl}/language-model-service/ws/v1/open-ai/realtime?model=gpt-realtime-1.5`,
+      `${foundryUrl.replace('https:', 'wss:')}/v1/realtime?model=gpt-realtime-1.5`,
       `${foundryUrl.replace('https:', 'wss:')}/language-model-service/ws/v1/open-ai/realtime?model=gpt-realtime-2.1`,
     ]) {
-      expect(() => factory('gpt-realtime').getWebSocketConfig({ token: 'secret', url })).toThrow(
-        'does not match',
-      );
+      expect(() =>
+        factory('gpt-realtime-1.5').getWebSocketConfig({ token: 'secret', url }),
+      ).toThrow('does not match');
     }
   });
 
@@ -52,7 +52,7 @@ describe('Foundry realtime', () => {
     }
     for (const token of ['', 'token with spaces', 'secret\nheader']) {
       expect(() =>
-        createFoundryRealtimeSetup({ foundryUrl, model: 'gpt-realtime', token }),
+        createFoundryRealtimeSetup({ foundryUrl, model: 'gpt-realtime-1.5', token }),
       ).toThrow('access token');
     }
     // @ts-expect-error Chat models cannot be used through the realtime factory.
@@ -60,7 +60,7 @@ describe('Foundry realtime', () => {
   });
 
   it('does not pretend to mint a short-lived OpenAI credential', async () => {
-    await expect(factory('gpt-realtime').doCreateClientSecret({})).rejects.toThrow(
+    await expect(factory('gpt-realtime-1.5').doCreateClientSecret({})).rejects.toThrow(
       'Foundry user access token',
     );
   });

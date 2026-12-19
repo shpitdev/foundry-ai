@@ -179,6 +179,7 @@ it('extracts tagged reasoning before parsing structured output', async () => {
   });
 });
 
+const zaiOptions = (reasoningEffort: 'high' | 'none') => ({ zai: { reasoningEffort } });
 const taggedText = '<reasoning>details</reasoning>answer';
 const intact = { text: taggedText, reasoningText: undefined };
 const extracted = { text: 'answer', reasoningText: 'details' };
@@ -188,13 +189,8 @@ it.each([
   ['provider default', { reasoning: 'provider-default' }, undefined, intact],
   ['explicit none', { reasoning: 'none' }, 'none', intact],
   ['standardized high', { reasoning: 'high' }, 'high', extracted],
-  ['provider high', { providerOptions: { zai: { reasoningEffort: 'high' } } }, 'high', extracted],
-  [
-    'provider override',
-    { reasoning: 'high', providerOptions: { zai: { reasoningEffort: 'none' } } },
-    'none',
-    intact,
-  ],
+  ['provider high', { providerOptions: zaiOptions('high') }, 'high', extracted],
+  ['provider override', { reasoning: 'high', providerOptions: zaiOptions('none') }, 'none', intact],
   ['unsupported effort', { reasoning: 'max' }, undefined, intact],
 ] as const)(
   'GLM-5 only extracts tags when reasoning is requested: %s',
@@ -291,7 +287,7 @@ it('returns GLM-5.3 reasoning token usage without extracting reasoning from its 
   const result = await generateText({
     model: createFoundryZai(config)('glm-5.3'),
     prompt: 'Show the reasoning tag as text.',
-    providerOptions: { zai: { reasoningEffort: 'high' } },
+    providerOptions: zaiOptions('high'),
   });
   expect(result.text).toBe(content);
   expect(result.finalStep.reasoning).toEqual([]);

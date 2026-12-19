@@ -43,12 +43,7 @@ fn routes_new_models_by_alias_and_rid() {
         ("inkling-2-small", Provider::Inkling, Route::OpenAiResponses),
         ("glm-5.4", Provider::Zai, Route::OpenAiChatCompletions),
         (
-            "nemotron-3-nano-30b",
-            Provider::Nvidia,
-            Route::OpenAiChatCompletions,
-        ),
-        (
-            "nemotron-3-super-120b",
+            "nemotron-3-ultra-550b",
             Provider::Nvidia,
             Route::OpenAiChatCompletions,
         ),
