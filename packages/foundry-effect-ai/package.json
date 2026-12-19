@@ -1,6 +1,6 @@
 {
   "name": "@shpitdev/foundry-effect-ai",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Palantir Foundry LLM proxy providers for Effect AI.",
   "license": "Apache-2.0",
   "repository": {
