@@ -10,8 +10,10 @@ Pin a git tag:
 
 ```toml
 [dependencies]
-foundry-ai = { git = "https://github.com/shpitdev/foundry-ai", tag = "<tag>" }
+foundry-ai = { git = "https://github.com/shpitdev/foundry-ai", tag = "foundry-ai-rs@0.2.0" }
 ```
+
+Upgrading from 0.1.0? Add `Provider::Amazon` and `Provider::Inkling` to exhaustive matches. Check the [removed model aliases](../foundry-ai/docs/README.md#before-upgrading) before switching tags.
 
 ## Anthropic Messages
 
