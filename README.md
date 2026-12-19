@@ -6,7 +6,7 @@ Thin Palantir Foundry adapters and model catalog for the Vercel AI SDK and Effec
 [![npm](https://img.shields.io/npm/v/%40shpitdev%2Ffoundry-ai/latest)](https://www.npmjs.com/package/@shpitdev/foundry-ai)
 
 - [Install and use the package](./packages/foundry-ai/README.md)
-- [Models and test status](./packages/foundry-ai/docs/README.md)
+- [Model catalog and live results](./packages/foundry-ai/docs/README.md) and [removed aliases](./packages/foundry-ai/docs/README.md#before-upgrading)
 - [Use open-weight models with the AI SDK](./packages/foundry-ai/README.md#open-weight-models)
 - [Foundry LLM proxy reference](./docs/foundry-llm-proxy.md)
 - [Runnable examples](./examples/README.md)
@@ -24,17 +24,10 @@ pnpm install --frozen-lockfile
 pnpm run verify
 ```
 
-`verify` runs release-policy checks, lint, Vitest, typecheck, build, package-content audit, and the Effect package's tree-shaking check through Nx for both packages. CI also tests the packed library with AI SDK 6, SDK 7 stable, and the supported late SDK 7 beta line.
+The published adapters have no direct runtime dependencies. Install `ai` and [only the provider peers you need](./packages/foundry-ai/README.md#install) for the AI SDK, or just `effect` alongside the Effect adapter. The Rust crate has no dependencies.
 
-| Test layer     | Coverage                                            | CI                       |
-| -------------- | --------------------------------------------------- | ------------------------ |
-| Unit           | Config, catalog, adapter behavior                   | Yes                      |
-| Integration    | Offline SDK tool loop, packed-library compatibility | Yes                      |
-| API end-to-end | Manual live Vitest suite against Foundry            | No; requires credentials |
-| Web end-to-end | None                                                | No                       |
+`pnpm run verify` checks the release policy, lint, tests, types, builds, package contents and Effect bundle sizes. It also checks the generated Rust catalog against the TypeScript models. CI tests the packed AI SDK adapter with SDK 6, SDK 7 and the supported SDK 7 beta.
 
-Run `pnpm run test:live` for the default live models (it reads `FOUNDRY_URL` and `FOUNDRY_TOKEN` from Infisical after `infisical login`), or `LIVE_MODELS=gpt-6-luna pnpm run test:live` for one model. `LIVE_MODELS=all` surveys the catalog. The [test status page](./packages/foundry-ai/docs/README.md) explains selection and evidence limits.
-
-Provider factories stay thin: config and catalog exports live at the package root, provider clients use separate subpaths, and applications compose registries with AI SDK `createProviderRegistry`.
+Live tests are manual. After `infisical login`, run `pnpm run test:live` or `pnpm run test:live:effect`. Set `LIVE_MODELS` to a model ID, provider or `all` to change the selection.
 
 Copyright 2026 SHPIT LLC. [Apache-2.0](./LICENSE). See [security reporting](./SECURITY.md).

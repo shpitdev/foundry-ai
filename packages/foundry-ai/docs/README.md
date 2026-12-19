@@ -1,6 +1,8 @@
 # Models and live test status
 
-**December 18, 2026 catalog:** 69 models: 63 language models, three embeddings and three realtime models. GPT-6.3 Astra and GLM-5.4 are now generally available.
+## December 18, 2026 catalog
+
+The AI SDK, Effect and Rust catalogs cover the same 69 models: 63 language models, three embeddings and three realtime models. GPT-6.3 Astra and GLM-5.4 are now generally available.
 
 Foundry listed 97 models on the tested enrollment. We exclude 19 marked for retirement, four language models and two embeddings that the proxy rejected, and three transcription models without a standalone route. [GPT Transcribe](https://www.palantir.com/docs/foundry/aip/supported-llms/#available-audio-models) takes recorded audio only. Foundry returned HTTP 404 for a WAV upload to `/openai/v1/audio/transcriptions`.
 
@@ -8,7 +10,9 @@ Foundry listed 97 models on the tested enrollment. We exclude 19 marked for reti
 
 All three embeddings passed. All three realtime models transcribed speech with `gpt-4o-mini-transcribe`, which Foundry plans to retire on June 1, 2027. We also tried `gpt-realtime-whisper` directly. It worked in some sessions, but Foundry rejected others because the model families did not match.
 
-### Before upgrading
+## Before upgrading
+
+These removals apply to all three catalogs. Check the replacements on your enrollment before switching.
 
 | Removed aliases                                | Why                                                                                            | Alternative to try      |
 | ---------------------------------------------- | ---------------------------------------------------------------------------------------------- | ----------------------- |
@@ -16,11 +20,11 @@ All three embeddings passed. All three realtime models transcribed speech with `
 | `gpt-realtime`                                 | Foundry lists February 16, 2027 as its retirement date.                                        | `gpt-realtime-2.1`      |
 | `nemotron-3-nano-30b`, `nemotron-3-super-120b` | Neither appeared in this enrollment. Both returned HTTP 404 on Chat Completions and Responses. | `nemotron-3-ultra-550b` |
 
-### December 12 changes (historical catalog)
+The December 12 update also removed eight retiring aliases: `gpt-4.1`, `gpt-4.1-mini`, `gpt-4.1-nano`, `gpt-5`, `gpt-5-nano`, `gpt-5-codex`, `claude-opus-4.5` and `claude-sonnet-4.5`.
 
-Eight previously supported aliases are retiring. Replace `gpt-4.1`, `gpt-4.1-mini`, `gpt-4.1-nano`, `gpt-5`, `gpt-5-nano`, `gpt-5-codex`, `claude-opus-4.5` and `claude-sonnet-4.5` before upgrading. They are no longer in the catalog.
+## December 12 additions (historical)
 
-All seven additions passed live text, streaming and tool calls on the routes below. Foundry also listed Llama 4 Scout and Maverick, but both returned 404 on Chat Completions and Responses.
+All seven additions passed text, streaming and tool calls at the time. Foundry also listed Llama 4 Scout and Maverick, but both returned 404 on Chat Completions and Responses.
 
 | Alias                                          | Route                   | Live limits                                                                            |
 | ---------------------------------------------- | ----------------------- | -------------------------------------------------------------------------------------- |
@@ -30,13 +34,11 @@ All seven additions passed live text, streaming and tool calls on the routes bel
 | `glm-5.4`                                      | OpenAI Chat Completions | Images rejected. High effort reported reasoning tokens but no separate reasoning text. |
 | `nemotron-3-nano-30b`, `nemotron-3-super-120b` | OpenAI Chat Completions | Images rejected. Combined JSON and tools failed.                                       |
 
-### December 5 results (historical catalog)
+## December 5 results (historical)
 
-**December 5, 2026 sweep (UTC):** AI SDK 7.1.0 with `@ai-sdk/openai` 4.0.129, `@ai-sdk/anthropic` 4.0.114, `@ai-sdk/google` 4.0.132, `@ai-sdk/xai` 5.0.57, and `@ai-sdk/openai-compatible` 3.0.99, run serially over the full catalog, with an isolated rerun of every result that changed since November. 515 of 543 cases pass. Basic text passed on all 68 language aliases, and all three embeddings passed.
+These tables include models [removed since the sweep](#before-upgrading). We used AI SDK 7.1.0 with `@ai-sdk/openai` 4.0.129, `@ai-sdk/anthropic` 4.0.114, `@ai-sdk/google` 4.0.132, `@ai-sdk/xai` 5.0.57, and `@ai-sdk/openai-compatible` 3.0.99. We ran the full catalog serially and reran every result that changed since November. **515 of 543 cases passed.** Basic text passed on all 68 language aliases, and all three embeddings passed.
 
 [Install and configure](../README.md). Results apply to the tested Foundry account/enrollment, not every stack or production deployment. Each cell is one probe run, or its isolated rerun; a pass shows the request worked then, not that it is reliable. Live checks run manually; CI does not call Foundry. The language-model survey uses an 8,192-token output ceiling, lowered where Foundry lists a smaller limit. Raw reports stay locally under `.memory/`.
-
-## Results
 
 ✓ passed; × probe failed; T rate-limited after SDK retries; R proxy rejected; A disabled for this account; — not tested. These are probe outcomes, not a list of intrinsic model capabilities. A failure can reflect the fixture, budget, serving backend, or proxy.
 
@@ -157,7 +159,7 @@ December 5, 2026 (UTC), on Foundry's Chat Completions route. Every failure was r
 | `glm-5`   | ✓    | ✓      | ✓    | ✓     | ✓            | ×            | R     | ✓         |
 | `glm-5.3` | ✓    | ✓      | ✓    | ✓     | ✓            | ✓            | R     | ×         |
 
-- GLM-5 skipped the tool both times when asked for JSON and a tool in the same request. GLM-5.3 passed the AI SDK probe; the [Effect probe](../../foundry-effect-ai/docs/README.md#zai-glm) got prose instead of JSON.
+- GLM-5 skipped the tool both times when asked for JSON and a tool in the same request. GLM-5.3 passed the AI SDK probe; the [Effect probe](https://github.com/shpitdev/foundry-ai/blob/main/packages/foundry-effect-ai/docs/README.md#zai-glm) got prose instead of JSON.
 - Both image requests returned HTTP 404 `LanguageModelNotAvailable`: the serving backend does not support vision.
 - The reasoning probe used high effort. GLM-5 exposed reasoning text; GLM-5.3 only reported reasoning token usage, which does not count as visible reasoning.
 
@@ -209,7 +211,7 @@ December 5, 2026 (UTC), on `ai` 7.1.0 and `@ai-sdk/openai` 4.0.129 through `expe
 - Foundry rejects public image URLs (`InvalidImageUrl`). The SDK sends file state as data URLs.
 - The SDK allows choice and score questions without `instructions`, but OpenAI requires them and returns HTTP 400. OpenAI also enforces 1–400 questions, 2–10 score levels, and at least two choices.
 
-## Findings
+### Findings
 
 - **Rate limits:** no case returned HTTP 429 in this serial sweep. Earlier sweeps were throttled; rerun 429s in isolation.
 - **Flaky cases:** four sweep failures passed on isolated rerun, and the tables use the reruns: JSON + tools on Grok 4.5, Grok 4.7, and Gemma 4 26B A4B, and GPT Realtime 1.5.

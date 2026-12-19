@@ -1,11 +1,13 @@
-# Chat Completions (generic and xAI)
+# Chat Completions
 
-**Routes:** POST `${foundryUrl}/api/v2/llm/proxy/xai/v1/chat/completions` for xAI. Generic OpenAI-compatible client POSTs `/chat/completions` to its configured base. Foundry serves OpenAI GPT and open-weight Chat models, including Z.ai GLM, at `${foundryUrl}/api/v2/llm/proxy/openai/v1/chat/completions`. See [shared Effect contract](effect-provider-contract.md).
+POST `/api/v2/llm/proxy/openai/v1/chat/completions` for OpenAI, DeepSeek, NVIDIA, Qwen, Moonshot and Z.ai. Foundry rejected xAI Chat; use [Responses](openai-responses.md) for Grok. The xAI comparisons below describe an older upstream SDK, not a supported route.
+
+See the [Effect contract](effect-provider-contract.md) and the [Foundry request encoder](../../src/internal/openai-chat-completions/request.ts).
 
 ## Request and Prompt
 
 - Send `model`, `messages`, optional supported `temperature`, `top_p`, `seed`, `tools`, `tool_choice`, `response_format`. Effect compat uses `max_tokens`; xAI uses `max_completion_tokens`, `reasoning_effort` and (if exposed) `parallel_function_calling`; use explicit dialect flags, not inference from a Foundry RID. SSE adds `stream:true,stream_options:{include_usage:true}` (make usage request configurable for generic hosts that don't implement it).
-- System → `role:"system"` + string; `developer` only for compatible models that require it. User → string or `content` parts `text` / `image_url:{url,detail?}`; images can be data URLs. Compat also has `file` for PDF; xAI peer only encodes supported images for file input. Actual Foundry Chat multimodal support **UNVERIFIED**.
+- System → `role:"system"` + string; `developer` only for compatible models that require it. User → string or `content` parts `text` / `image_url:{url,detail?}`; images can be data URLs. Compat also has `file` for PDF; xAI peer only encodes supported images for file input. See [image input by model](../../../../docs/foundry-llm-proxy.md#behavior-to-account-for).
 - Assistant → one message: concatenate text, use `content:null` when tool-only (xAI peer omits empty text), `tool_calls:[{id,type:"function",function:{name,arguments:JSON.stringify(params)}}]`. Compat can replay reasoning with its original `reasoning` or `reasoning_content` field and preserve call `extra_content`; xAI peer reads `reasoning_content` but does not replay reasoning. Skip provider-executed assistant pairs unless a separate dialect supports replay.
 - Tool result → `{role:"tool",tool_call_id:id,content}`; prefer textual `modelOutput`, else string/JSON stringify `result`. Don't silently drop nontext outputs if the caller expects them; reject unsupported media. Approval response is local, not a Chat message.
 - Function definitions nested as `{type:"function",function:{name,description?,parameters,strict?}}`; named tool choice `{type:"function",function:{name}}`, otherwise `auto`/`none`/`required`; filter `oneOf` first. JSON: `response_format:{type:"json_schema",json_schema:{name,description?,schema,strict}}` using `toCodecOpenAI`; `json_object` is untyped JSON, not schema enforcement. Foundry OpenAI Responses defaults do not automatically apply here.
@@ -27,10 +29,9 @@
 
 ## Foundry specifics
 
-- **Z.ai GLM:** Both RIDs accept `max_tokens` or `max_completion_tokens`, strict JSON Schema, and required or named tool choice. Both reject `parallel_tool_calls` and assistant replay of `reasoning` or `reasoning_content`. A final usage chunk with `choices: []` ends the stream without `[DONE]`. GLM-5 puts reasoning in `<reasoning>` spans inside `content` at high effort; GLM-5.3 reports only reasoning token usage and rejects effort `'none'`. Foundry rejects image input for both. See [live results](../README.md#zai-glm).
+- **GLM-5 and GLM-5.3:** Both RIDs accept `max_tokens` or `max_completion_tokens`, strict JSON Schema, and required or named tool choice. Both reject `parallel_tool_calls` and assistant replay of `reasoning` or `reasoning_content`. A final usage chunk with `choices: []` ends the stream without `[DONE]`. GLM-5 puts reasoning in `<reasoning>` spans inside `content` at high effort; GLM-5.3 reports only reasoning token usage and rejects effort `'none'`. Foundry rejects image input for both. See [live results](../README.md#zai-glm).
 
-- `providers/xai.ts:21–67`, `providers/xai-compat.ts:3–11`, `models/xai-models.ts:5–106`, `models/catalog.ts:20–47`: xAI `chat()` is explicit, default is Responses; aliases resolve to RID, raw targets pass through, known other-provider targets rejected. Bearer + optional `attribution`, `traceParent`, `traceState`. Reject `xai.store:true`, omit `store` on Chat. No Responses request/response rewrites on Chat. Do not silently fall back between routes.
-- **Not supported in last recorded sweep:** all seven xAI Chat text probes returned HTTP 400; Responses worked (`packages/foundry-ai/docs/README.md:77–90`). Current availability for any other enrollment **UNVERIFIED**; keep opt-in and test before claiming Foundry support.
+- The [Foundry Chat adapter](../../src/internal/openai-chat-completions) never replays reasoning. Kimi returns `reasoning_content` but Foundry rejects it on assistant messages. Some models embed reasoning tags in ordinary text. Split those before replay.
 
 ## Port from (reference only)
 
